@@ -8,6 +8,7 @@ Ein statisches Binary, die Web-Oberfläche ist eingebettet.
 - Kopier-Warteschlange (`.part`, fsync, Größenprüfung), Zeitplan (Cron), Verschieben statt Kopieren, Aufräumen, Sample-Dateien werden gelöscht
 - Entpacken von RAR/ZIP/7z (mehrteilig, Passwortliste, Hook für pyLoad)
 - Duplikate und Abgleich der Neuzugänge mit der Bibliothek, Codec-Analyse (ffprobe)
+- Mediathek: alle Kategorien und Ordner im Ziel, gleich klingende Ordner (`Two.and.a.Half.Men` / `Two and a Half Men (2003)`) erkennen und zusammenführen
 - Metadaten-Suche (TMDB, TVDB, AniList, MyAnimeList), Telegram-Meldungen, Jellyfin-Scan
 - Speicherbalken, Login (Basic Auth), Update-Knopf (Release-Asset)
 

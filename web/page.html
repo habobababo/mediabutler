@@ -381,6 +381,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <button data-v="clean" title="Aufräumen" aria-label="Aufräumen"><span class="ic">🧹</span><span class="lbl">Aufräumen</span><span class="badge" id="nc" hidden></span></button>
   <button data-v="dup" title="Duplikate" aria-label="Duplikate"><span class="ic">👯</span><span class="lbl">Duplikate</span><span class="badge" id="nd" hidden></span></button>
   <button data-v="lmatch" title="Abgleich" aria-label="Abgleich"><span class="ic">🔗</span><span class="lbl">Abgleich</span><span class="badge hot" id="nlm" hidden></span></button>
+  <button data-v="lib" title="Mediathek" aria-label="Mediathek"><span class="ic">📚</span><span class="lbl">Mediathek</span><span class="badge hot" id="nl" hidden></span></button>
   <button data-v="ana" title="Analyse" aria-label="Analyse"><span class="ic">📊</span><span class="lbl">Analyse</span></button>
   <span class="grp">System</span>
   <button data-v="sched" title="Zeitplan" aria-label="Zeitplan"><span class="ic">⏰</span><span class="lbl">Zeitplan</span></button>
@@ -597,6 +598,30 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div id="lempty" class="empty card wide" hidden><div class="big">🔗</div><b>Noch kein Abgleich</b><span>Starte den Abgleich, um deine Bibliothek zu prüfen.</span></div>
   <div id="llist"></div>
 </section>
+<section id="v-lib" hidden>
+  <p class="sub" style="margin-bottom:12px">Alle Kategorien und Ordner im Ziel. Gleich klingende Ordner wie <code>Two.and.a.Half.Men</code> und <code>Two and a Half Men (2003)</code> werden als mögliche Doppelte vorgeschlagen und lassen sich zusammenführen.</p>
+  <div class="bar"><div class="chips" id="lcats"></div></div>
+  <div id="ldups"></div>
+  <div class="bar"><input type="search" id="lq" placeholder="🔍 Ordner suchen" style="flex:1 1 220px">
+    <button id="ldup" class="toggle">🔁 Nur Doppelte</button><button id="lmerge" class="primary" disabled>🔗 Zusammenführen</button>
+    <button id="lnone">⬜ Keine</button><button id="lreload">↻ Neu einlesen</button><span id="lsel" class="sub"></span></div>
+  <div class="table"><table>
+    <thead><tr><th></th><th>📁 Ordner</th><th>📦 Inhalt</th><th>💾 Größe</th></tr></thead>
+    <tbody id="lrows"></tbody></table>
+    <div id="lempty" class="empty" hidden><div class="big">📂</div><b id="lemptyt">Keine Ordner</b></div></div>
+</section>
+
+<dialog id="ldlg" style="width:min(560px,calc(100vw - 32px))"><form method="dialog" id="lform">
+  <h2 style="margin:0 0 4px">Ordner zusammenführen</h2>
+  <p class="sub" id="ldet" style="margin:0 0 10px"></p>
+  <label class="l">In welchen Ordner?</label>
+  <div id="lopts" style="margin:6px 0"></div>
+  <label class="l" for="lname">Name des Zielordners</label>
+  <input type="text" id="lname" class="mono" autocomplete="off" required>
+  <p class="sub" style="margin-top:10px">Alle Dateien wandern in diesen Ordner, die übrigen Ordner werden danach entfernt. Liegt eine Datei schon gleich groß im Ziel, wird die doppelte gelöscht. Bei anderer Größe bleibt sie im alten Ordner liegen.</p>
+  <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="lcancel">Abbrechen</button><button class="primary" type="submit" id="lgo">🔗 Zusammenführen</button></div>
+</form></dialog>
+
 <section id="v-ana" hidden>
   <p class="sub" style="margin-bottom:12px">Welche Video-Codecs liegen bei dir, und wie viel Platz würde H.265 theoretisch sparen? Es werden nur die Kopfdaten der Dateien gelesen, nichts wird verändert.</p>
   <div class="bar"><div class="chips" id="ascope"></div></div>
@@ -793,10 +818,10 @@ async function copyText(t,btn){
 
 let view="sort",files=[],cats=[],filter="Alle",hist=[],running=false;
 function show(v){view=v;try{history.replaceState(null,"",v==="sort"?location.pathname+location.search:"#"+v)}catch{}
-  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","ana","sched","set"])$("v-"+s).hidden=s!==v;
+  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","lib","ana","sched","set"])$("v-"+s).hidden=s!==v;
   $("nav").querySelectorAll("button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);if(on)$("vtitle").textContent=b.querySelector(".ic").textContent+" "+b.querySelector(".lbl").textContent});
   $("go").hidden=v!=="sort";$("dk-dup").hidden=v!=="dup";document.querySelector(".dock .sched").hidden=v==="dup";
-  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
+  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,lib:loadLib,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
 $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{show(b.dataset.v);navOpen(false)});
 function navOpen(o){document.body.classList.toggle("navopen",o);$("menu").setAttribute("aria-expanded",o)}
 $("menu").onclick=()=>navOpen(true);$("navclose").onclick=()=>navOpen(false);$("scrim").onclick=()=>navOpen(false);
@@ -1346,6 +1371,64 @@ $("cwipe").onclick=async()=>{
 $("cempty").onclick=async()=>{try{const r=await api("/api/leftovers/empty",{});toast(`${r.deleted} leere Ordner entfernt`,"ok")}catch(e){toast(e.message,"bad")}loadClean()};
 $("creload").onclick=loadClean;
 
+/* Mediathek */
+let lcat="",lib={folders:[],dups:[]},lsel=new Set(),ldupOnly=false;
+try{lcat=localStorage.getItem("lib_cat")||""}catch{}
+async function loadLib(){
+  try{const c=await api("/api/library");if(!c.cats.some(x=>x.name===lcat))lcat=(c.cats[0]||{}).name||"";drawCats(c.cats);
+    $("lrows").innerHTML=`<tr><td colspan="4" class="sub">Lese ${esc(lcat)} ein…</td></tr>`;$("lempty").hidden=true;
+    if(!lcat){lib={folders:[],dups:[]};renderLib();return}
+    const want=lcat,r=await api("/api/library?cat="+encodeURIComponent(want));if(want!==lcat)return;
+    lib=r;drawCats(r.cats);const names=new Set(lib.folders.map(f=>f.name));lsel=new Set([...lsel].filter(n=>names.has(n)));renderLib()}
+  catch(e){toast(e.message,"bad")}}
+function drawCats(cs){
+  $("lcats").innerHTML=cs.map(c=>`<button class="chip${c.name===lcat?" on":""}" data-c="${c.known?esc(c.name):"Alle"}" data-n="${esc(c.name)}">${ICON[c.name]||"📁"} ${esc(c.name)} <i>${c.folders}</i></button>`).join("");
+  $("lcats").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.n===lcat)return;lcat=b.dataset.n;lsel.clear();try{localStorage.setItem("lib_cat",lcat)}catch{}loadLib()})}
+function renderLib(){
+  const inDup=new Map();lib.dups.forEach((g,i)=>g.forEach(n=>inDup.set(n,i)));
+  setBadge("nl",lib.dups.length);
+  $("ldups").innerHTML=lib.dups.length?`<div class="banner warn" style="flex-direction:column;gap:6px">⚠️ <b>${lib.dups.length} mögliche Doppelte in ${esc(lcat)}</b>${lib.dups.map((g,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${g.map(n=>`<code>${esc(n)}</code>`).join(" + ")} <button class="chip" data-g="${i}">🔗 Zusammenführen</button></div>`).join("")}</div>`:"";
+  $("ldups").querySelectorAll("button").forEach(b=>b.onclick=()=>openMerge(lib.dups[b.dataset.g]));
+  const q=$("lq").value.trim().toLowerCase(),qk=q.replace(/[^0-9a-zäöüß]+/g,"");
+  let list=lib.folders.filter(f=>(!ldupOnly||inDup.has(f.name))&&(!q||f.name.toLowerCase().includes(q)||(qk&&f.key.includes(qk))));
+  if(ldupOnly)list.sort((a,b)=>inDup.get(a.name)-inDup.get(b.name)||a.name.localeCompare(b.name));
+  $("ldup").classList.toggle("on",ldupOnly);
+  $("lempty").hidden=list.length>0;$("lemptyt").textContent=ldupOnly?"Keine möglichen Doppelten 🎉":q?"Nichts gefunden":"Keine Ordner";
+  const show=list.slice(0,800);
+  $("lrows").innerHTML=show.map(f=>`<tr data-cat="${esc(lcat)}"><td class="chk"><input type="checkbox" data-n="${esc(f.name)}"${lsel.has(f.name)?" checked":""}></td>
+   <td class="f">📁 ${esc(f.name)}${inDup.has(f.name)?' <span class="tag warn">🔁 doppelt?</span>':""}</td>
+   <td class="t">${f.files} Datei(en)${f.media!==f.files?`, ${f.media} Medien`:""}</td><td class="s">${fmt(f.size)}</td></tr>`).join("")
+   +(list.length>show.length?`<tr><td colspan="4" class="sub">… und ${list.length-show.length} weitere, bitte Suche benutzen</td></tr>`:"");
+  $("lrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?lsel.add(c.dataset.n):lsel.delete(c.dataset.n);libCount()});
+  libCount()}
+function libCount(){$("lmerge").disabled=lsel.size<2;$("lsel").textContent=lsel.size?`${lsel.size} ausgewählt`:"Mindestens 2 Ordner zum Zusammenführen auswählen"}
+let lcur=[];
+function openMerge(names){
+  lcur=names.slice();const fs=lcur.map(n=>lib.folders.find(f=>f.name===n)||{name:n,files:0,size:0});
+  // Vorschlag: Name mit Jahr bzw. mit Leerzeichen statt Punkten, sonst der mit den meisten Dateien
+  const score=f=>(/\((19|20)\d\d\)/.test(f.name)?4:0)+(/[._]/.test(f.name.replace(/\.\.\.$/,""))?0:2)+f.files/1e6;
+  const best=fs.slice().sort((a,b)=>score(b)-score(a))[0];
+  $("ldet").textContent=`${lcur.length} Ordner in ${lcat}, zusammen ${fs.reduce((a,f)=>a+f.files,0)} Datei(en), ${fmt(fs.reduce((a,f)=>a+f.size,0))}`;
+  $("lopts").innerHTML=fs.map((f,i)=>`<label class="opt" style="align-items:center"><input type="radio" name="lt" class="sw" style="width:18px;height:18px;appearance:auto" value="${i}"${f===best?" checked":""}><span><b class="mono">${esc(f.name)}</b><small>${f.files} Datei(en), ${fmt(f.size)}</small></span></label>`).join("");
+  $("lname").value=best.name;
+  $("lopts").querySelectorAll("input").forEach(r=>r.onchange=()=>{$("lname").value=fs[r.value].name});
+  $("ldlg").showModal()}
+$("lform").onsubmit=async e=>{e.preventDefault();const target=$("lname").value.trim();if(!target)return;
+  const others=lcur.filter(n=>n!==target);
+  if(!confirm(`${others.length} Ordner nach "${lcat}/${target}" zusammenführen?\n\n${others.join("\n")}`))return;
+  $("lgo").disabled=true;
+  try{const r=await api("/api/library/merge",{cat:lcat,target,sources:lcur});$("ldlg").close();
+    let m=`Zusammengeführt in ${r.target}: ${r.moved} Datei(en) verschoben`+(r.dupes?`, ${r.dupes} Duplikat(e) gelöscht`:"");
+    if(r.kept.length)toast(m+`\n${r.kept.length} Datei(en) blieben liegen (anderer Inhalt):\n`+r.kept.slice(0,5).join("\n")+(r.kept.length>5?"\n…":""),"bad");else toast(m,"ok");
+    lsel.clear();loadLib()}
+  catch(e){toast(e.message,"bad")}finally{$("lgo").disabled=false}};
+$("lcancel").onclick=()=>$("ldlg").close();
+$("lmerge").onclick=()=>openMerge([...lsel]);
+$("lnone").onclick=()=>{lsel.clear();renderLib()};
+$("ldup").onclick=()=>{ldupOnly=!ldupOnly;renderLib()};
+$("lq").addEventListener("input",renderLib);
+$("lreload").onclick=loadLib;
+
 /* Analyse */
 let ascope="target",ares=null,ashow=100,afilter="Alle",anaWas=false,atimer,P={h264:40,old:60};
 try{const q=JSON.parse(localStorage.getItem("ana_p")||"null");if(q&&q.h264&&q.old)P=q}catch{}
@@ -1687,7 +1770,7 @@ $("fupd").onclick=async()=>{const b=$("fupd");b.disabled=true;
   b.disabled=false};
 setTimeout(()=>updProbe(true),4000);setInterval(()=>updProbe(true),6*3600*1000);
 
-const HV={dl:"dl",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",ana:"ana",sched:"sched",set:"set"};
+const HV={dl:"dl",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",lib:"lib",ana:"ana",sched:"sched",set:"set"};
 function route(){const h=location.hash.slice(1);if(h==="clarify")filter="Klärung";show(HV[h]||"sort")}
 window.addEventListener("hashchange",route);
 const dockEl=document.querySelector(".dock");
