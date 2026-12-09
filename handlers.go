@@ -413,7 +413,11 @@ func (a *App) hStatus(w http.ResponseWriter, r *http.Request) {
 	a.qmu.Unlock()
 	waiting := []M{}
 	for _, b := range a.waitingBatches() {
-		waiting = append(waiting, M{"id": b.ID, "source": b.Source, "files": len(b.Items), "size": b.Size})
+		n := len(b.Items)
+		if b.Merge != nil {
+			n = b.Merge.Files
+		}
+		waiting = append(waiting, M{"id": b.ID, "source": b.Source, "files": n, "size": b.Size})
 	}
 	c := a.cfg()
 	next := ""

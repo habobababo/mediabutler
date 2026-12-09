@@ -46,6 +46,7 @@ type batch struct {
 	Source string
 	Items  []item
 	Size   int64
+	Merge  *mergeTask // Mediathek: Ordner zusammenführen statt kopieren
 }
 
 type App struct {
@@ -422,7 +423,7 @@ func (a *App) enqueue(items []item, source string) (int, bool) {
 	waits := a.job.Running || len(a.pending) > 0
 	a.mu.Unlock()
 	a.qid++
-	a.pending = append(a.pending, &batch{a.qid, source, nw, size})
+	a.pending = append(a.pending, &batch{ID: a.qid, Source: source, Items: nw, Size: size})
 	a.qcond.Broadcast()
 	return len(nw), waits
 }
@@ -465,7 +466,11 @@ func (a *App) queueWorker() {
 		for a.busy() {
 			time.Sleep(2 * time.Second)
 		}
-		a.runJob(b.Items, b.Source)
+		if b.Merge != nil {
+			a.runMerge(b.Merge, b.Source)
+		} else {
+			a.runJob(b.Items, b.Source)
+		}
 		a.qmu.Lock()
 		for i, x := range a.pending {
 			if x == b {

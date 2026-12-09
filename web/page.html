@@ -618,7 +618,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div id="lopts" style="margin:6px 0"></div>
   <label class="l" for="lname">Name des Zielordners</label>
   <input type="text" id="lname" class="mono" autocomplete="off" required>
-  <p class="sub" style="margin-top:10px">Alle Dateien wandern in diesen Ordner, die übrigen Ordner werden danach entfernt. Liegt eine Datei schon gleich groß im Ziel, wird die doppelte gelöscht. Bei anderer Größe bleibt sie im alten Ordner liegen.</p>
+  <p class="sub" style="margin-top:10px">Läuft als Auftrag in der Kopier-Warteschlange (Fortschritt unter ⚡ Läuft). Alle Dateien wandern in diesen Ordner, die übrigen Ordner werden danach entfernt. Liegt eine Datei schon gleich groß im Ziel, wird die doppelte gelöscht. Bei anderer Größe bleibt sie im alten Ordner liegen.</p>
   <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="lcancel">Abbrechen</button><button class="primary" type="submit" id="lgo">🔗 Zusammenführen</button></div>
 </form></dialog>
 
@@ -1372,12 +1372,12 @@ $("cempty").onclick=async()=>{try{const r=await api("/api/leftovers/empty",{});t
 $("creload").onclick=loadClean;
 
 /* Mediathek */
-let lcat="",lib={folders:[],dups:[]},lsel=new Set(),ldupOnly=false;
+let lcat="",lib={folders:[],dups:[],queued:[]},lsel=new Set(),ldupOnly=false;
 try{lcat=localStorage.getItem("lib_cat")||""}catch{}
 async function loadLib(){
   try{const c=await api("/api/library");if(!c.cats.some(x=>x.name===lcat))lcat=(c.cats[0]||{}).name||"";drawCats(c.cats);
     $("lrows").innerHTML=`<tr><td colspan="4" class="sub">Lese ${esc(lcat)} ein…</td></tr>`;$("lempty").hidden=true;
-    if(!lcat){lib={folders:[],dups:[]};renderLib();return}
+    if(!lcat){lib={folders:[],dups:[],queued:[]};renderLib();return}
     const want=lcat,r=await api("/api/library?cat="+encodeURIComponent(want));if(want!==lcat)return;
     lib=r;drawCats(r.cats);const names=new Set(lib.folders.map(f=>f.name));lsel=new Set([...lsel].filter(n=>names.has(n)));renderLib()}
   catch(e){toast(e.message,"bad")}}
@@ -1385,9 +1385,9 @@ function drawCats(cs){
   $("lcats").innerHTML=cs.map(c=>`<button class="chip${c.name===lcat?" on":""}" data-c="${c.known?esc(c.name):"Alle"}" data-n="${esc(c.name)}">${ICON[c.name]||"📁"} ${esc(c.name)} <i>${c.folders}</i></button>`).join("");
   $("lcats").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.n===lcat)return;lcat=b.dataset.n;lsel.clear();try{localStorage.setItem("lib_cat",lcat)}catch{}loadLib()})}
 function renderLib(){
-  const inDup=new Map();lib.dups.forEach((g,i)=>g.forEach(n=>inDup.set(n,i)));
+  const inDup=new Map(),inQ=new Set(lib.queued||[]);lib.dups.forEach((g,i)=>g.forEach(n=>inDup.set(n,i)));
   setBadge("nl",lib.dups.length);
-  $("ldups").innerHTML=lib.dups.length?`<div class="banner warn" style="flex-direction:column;gap:6px">⚠️ <b>${lib.dups.length} mögliche Doppelte in ${esc(lcat)}</b>${lib.dups.map((g,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${g.map(n=>`<code>${esc(n)}</code>`).join(" + ")} <button class="chip" data-g="${i}">🔗 Zusammenführen</button></div>`).join("")}</div>`:"";
+  $("ldups").innerHTML=lib.dups.length?`<div class="banner warn" style="flex-direction:column;gap:6px">⚠️ <b>${lib.dups.length} mögliche Doppelte in ${esc(lcat)}</b>${lib.dups.map((g,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${g.map(n=>`<code>${esc(n)}</code>`).join(" + ")} ${g.some(n=>inQ.has(n))?'<span class="tag">⏳ eingereiht</span>':`<button class="chip" data-g="${i}">🔗 Zusammenführen</button>`}</div>`).join("")}</div>`:"";
   $("ldups").querySelectorAll("button").forEach(b=>b.onclick=()=>openMerge(lib.dups[b.dataset.g]));
   const q=$("lq").value.trim().toLowerCase(),qk=q.replace(/[^0-9a-zäöüß]+/g,"");
   let list=lib.folders.filter(f=>(!ldupOnly||inDup.has(f.name))&&(!q||f.name.toLowerCase().includes(q)||(qk&&f.key.includes(qk))));
@@ -1396,7 +1396,7 @@ function renderLib(){
   $("lempty").hidden=list.length>0;$("lemptyt").textContent=ldupOnly?"Keine möglichen Doppelten 🎉":q?"Nichts gefunden":"Keine Ordner";
   const show=list.slice(0,800);
   $("lrows").innerHTML=show.map(f=>`<tr data-cat="${esc(lcat)}"><td class="chk"><input type="checkbox" data-n="${esc(f.name)}"${lsel.has(f.name)?" checked":""}></td>
-   <td class="f">📁 ${esc(f.name)}${inDup.has(f.name)?' <span class="tag warn">🔁 doppelt?</span>':""}</td>
+   <td class="f">📁 ${esc(f.name)}${inQ.has(f.name)?' <span class="tag">⏳ wird zusammengeführt</span>':inDup.has(f.name)?' <span class="tag warn">🔁 doppelt?</span>':""}</td>
    <td class="t">${f.files} Datei(en)${f.media!==f.files?`, ${f.media} Medien`:""}</td><td class="s">${fmt(f.size)}</td></tr>`).join("")
    +(list.length>show.length?`<tr><td colspan="4" class="sub">… und ${list.length-show.length} weitere, bitte Suche benutzen</td></tr>`:"");
   $("lrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?lsel.add(c.dataset.n):lsel.delete(c.dataset.n);libCount()});
@@ -1418,8 +1418,7 @@ $("lform").onsubmit=async e=>{e.preventDefault();const target=$("lname").value.t
   if(!confirm(`${others.length} Ordner nach "${lcat}/${target}" zusammenführen?\n\n${others.join("\n")}`))return;
   $("lgo").disabled=true;
   try{const r=await api("/api/library/merge",{cat:lcat,target,sources:lcur});$("ldlg").close();
-    let m=`Zusammengeführt in ${r.target}: ${r.moved} Datei(en) verschoben`+(r.dupes?`, ${r.dupes} Duplikat(e) gelöscht`:"");
-    if(r.kept.length)toast(m+`\n${r.kept.length} Datei(en) blieben liegen (anderer Inhalt):\n`+r.kept.slice(0,5).join("\n")+(r.kept.length>5?"\n…":""),"bad");else toast(m,"ok");
+    toast(r.waits?`Eingereiht: ${lcat}/${target} wird nach den laufenden Aufträgen zusammengeführt (siehe ⚡ Läuft)`:`Zusammenführen nach ${lcat}/${target} gestartet (siehe ⚡ Läuft)`,"ok");
     lsel.clear();loadLib()}
   catch(e){toast(e.message,"bad")}finally{$("lgo").disabled=false}};
 $("lcancel").onclick=()=>$("ldlg").close();

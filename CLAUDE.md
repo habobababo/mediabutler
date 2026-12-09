@@ -11,6 +11,6 @@ Self-hosted Web-Tool in Go (stdlib + regexp2), das Downloads in Filme, Serien, A
 ## Aufbau
 - `main.go` Routen, Auth, eingebettete UI (`web/`); `handlers.go` API; `engine.go` Scan, Warteschlange, Kopier-Job, Aufräumen.
 - `names.go` Erkennung/Benennung (Regexe mit regexp2 wegen Lookaround), Test gegen `testdata/golden.json`.
-- `store.go` JSON-Persistenz in DATA_DIR; `cron.go` Zeitplan; `extract.go` 7-Zip; `dupes.go` Duplikate, Abgleich, ffprobe-Analyse; `library.go` Mediathek (Ordner im Ziel anzeigen, Doppelte zusammenführen); `notify.go` Telegram, Wächter, Jellyfin; `meta.go` Metadaten-Suche; `update.go` Selbst-Update.
+- `store.go` JSON-Persistenz in DATA_DIR; `cron.go` Zeitplan; `extract.go` 7-Zip; `dupes.go` Duplikate, Abgleich, ffprobe-Analyse; `library.go` Mediathek (Ordner im Ziel anzeigen, Doppelte zusammenführen; das Zusammenführen läuft als `batch.Merge` in der Kopier-Warteschlange); `notify.go` Telegram, Wächter, Jellyfin; `meta.go` Metadaten-Suche; `update.go` Selbst-Update.
 - Oberfläche: `web/page.html` (Sidebar am Desktop, Icon-Leiste am Handy).
 - Build ohne Netz: `go mod vendor` ist eingecheckt; lokal `GOFLAGS=-mod=mod`.
