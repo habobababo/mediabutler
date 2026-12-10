@@ -16,6 +16,7 @@ type Store struct {
 	mu      sync.Mutex
 	dir     string
 	mem     map[string][]byte
+	stamp   map[string]fstamp // Stand der Datei zu mem, spart erneutes Lesen unveränderter Dateien
 	persist bool
 
 	rules    []Rule
@@ -24,6 +25,11 @@ type Store struct {
 	groupsOK bool
 	paths    map[string]PathOv
 	pathsOK  bool
+}
+
+type fstamp struct {
+	mod  time.Time
+	size int64
 }
 
 type Rule struct {
@@ -108,7 +114,7 @@ func env(k, def string) string {
 }
 
 func NewStore(dir string) *Store {
-	s := &Store{dir: dir, mem: map[string][]byte{}}
+	s := &Store{dir: dir, mem: map[string][]byte{}, stamp: map[string]fstamp{}}
 	if err := os.MkdirAll(dir, 0o755); err == nil {
 		t := filepath.Join(dir, ".w")
 		if os.WriteFile(t, []byte("x"), 0o644) == nil {
@@ -120,16 +126,31 @@ func NewStore(dir string) *Store {
 }
 
 func (s *Store) load(name string, v any) bool {
-	b, err := os.ReadFile(filepath.Join(s.dir, name))
-	if err != nil {
-		s.mu.Lock()
-		b = s.mem[name]
-		s.mu.Unlock()
-		if b == nil {
-			return false
-		}
+	b := s.raw(name)
+	return b != nil && json.Unmarshal(b, v) == nil
+}
+
+// raw liefert den Dateiinhalt; unveränderte Dateien (gleiche Zeit und Größe) kommen aus dem Speicher.
+func (s *Store) raw(name string) []byte {
+	p := filepath.Join(s.dir, name)
+	st, err := os.Stat(p)
+	s.mu.Lock()
+	b, have := s.mem[name]
+	fs, ok := s.stamp[name]
+	s.mu.Unlock()
+	// ohne Datei oder ohne beschreibbaren Datenordner gilt der Stand im Speicher
+	if err != nil || (have && !s.persist) || (ok && fs.mod.Equal(st.ModTime()) && fs.size == st.Size()) {
+		return b
 	}
-	return json.Unmarshal(b, v) == nil
+	nb, err := os.ReadFile(p)
+	if err != nil {
+		return b
+	}
+	b = nb
+	s.mu.Lock()
+	s.mem[name], s.stamp[name] = b, fstamp{st.ModTime(), st.Size()}
+	s.mu.Unlock()
+	return b
 }
 
 func (s *Store) save(name string, v any) {
@@ -140,24 +161,24 @@ func (s *Store) save(name string, v any) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.mem[name] = b
+	delete(s.stamp, name)
 	os.MkdirAll(s.dir, 0o755)
 	tmp := filepath.Join(s.dir, name+".tmp")
 	if err := os.WriteFile(tmp, b, 0o644); err != nil {
 		fmt.Fprintln(os.Stderr, "Speichern fehlgeschlagen:", err)
 		return
 	}
-	if err := os.Rename(tmp, filepath.Join(s.dir, name)); err != nil {
+	p := filepath.Join(s.dir, name)
+	if err := os.Rename(tmp, p); err != nil {
 		fmt.Fprintln(os.Stderr, "Speichern fehlgeschlagen:", err)
+	} else if st, err := os.Stat(p); err == nil {
+		s.stamp[name] = fstamp{st.ModTime(), st.Size()}
 	}
 }
 
 func (s *Store) cfg() Config {
 	c := defaultConfig()
-	var raw map[string]json.RawMessage
-	if s.load("config.json", &raw) { // gespeicherte Werte über die Defaults legen, fehlende Schlüssel behalten ihren Default
-		b, _ := json.Marshal(raw)
-		json.Unmarshal(b, &c)
-	}
+	s.load("config.json", &c) // gespeicherte Werte über die Defaults legen, fehlende Schlüssel behalten ihren Default
 	return c
 }
 

@@ -25,6 +25,15 @@ import (
 	"time"
 )
 
+var (
+	reCDName      = regexp.MustCompile(`(?i)filename\*?=(?:UTF-8'')?"?([^";]+)"?`)
+	reJKReturn    = regexp.MustCompile(`(?i)return\s*['"]?([0-9a-f]{32})['"]?`)
+	reJKHex       = regexp.MustCompile(`(?i)['"]([0-9a-f]{32})['"]`)
+	reHTMLComment = regexp.MustCompile(`(?s)<!--.*?-->`)
+	reStatus200   = regexp.MustCompile(`"status"\s*:\s*200`)
+	reTitleTag    = regexp.MustCompile(`(?is)<title>(.*?)</title>`)
+)
+
 // Download-Manager: HTTP/HTTPS-Links, ddownload.com (Premium per API-Key oder Login), OCH-Parts werden zu Paketen gruppiert.
 // Cookies (Hoster-Login) werden dauerhaft in cookies.json gespeichert.
 
@@ -525,7 +534,7 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 	}
 	if name == "" {
 		if cd := resp.Header.Get("Content-Disposition"); cd != "" {
-			if m := regexp.MustCompile(`(?i)filename\*?=(?:UTF-8'')?"?([^";]+)"?`).FindStringSubmatch(cd); m != nil {
+			if m := reCDName.FindStringSubmatch(cd); m != nil {
 				v, _ := url.PathUnescape(m[1])
 				name = cleanFn(v)
 			}
@@ -641,9 +650,9 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 // ---------- Click'n'Load ----------
 
 func cnlDecrypt(crypted, jk string) ([]string, error) {
-	m := regexp.MustCompile(`(?i)return\s*['"]?([0-9a-f]{32})['"]?`).FindStringSubmatch(jk)
+	m := reJKReturn.FindStringSubmatch(jk)
 	if m == nil {
-		m = regexp.MustCompile(`(?i)['"]([0-9a-f]{32})['"]`).FindStringSubmatch(jk)
+		m = reJKHex.FindStringSubmatch(jk)
 	}
 	if m == nil {
 		return nil, fmt.Errorf("Schlüssel nicht erkannt")
@@ -1269,7 +1278,7 @@ func ddAttrs(tag string) map[string]string {
 
 // parseForm: wie pyLoad parse_html_form. match prüft Tag/Inputs, "" = erstes Formular.
 func parseForm(page string, match func(tag string, in map[string]string) bool) (string, map[string]string, bool) {
-	page = regexp.MustCompile(`(?s)<!--.*?-->`).ReplaceAllString(page, "")
+	page = reHTMLComment.ReplaceAllString(page, "")
 	for _, f := range reDDForm.FindAllStringSubmatch(page, -1) {
 		in := map[string]string{}
 		for _, i := range reDDInput.FindAllStringSubmatch(f[2], -1) {
@@ -1584,7 +1593,7 @@ func (d *dlManager) diagnose(ctx context.Context, link string) []M {
 			}
 			b, _ := io.ReadAll(io.LimitReader(resp.Body, 1<<20))
 			resp.Body.Close()
-			ok := resp.StatusCode == 200 && regexp.MustCompile(`"status"\s*:\s*200`).Match(b)
+			ok := resp.StatusCode == 200 && reStatus200.Match(b)
 			detail := fmt.Sprintf("HTTP %d: %s", resp.StatusCode, mask(cut(string(b), 400)))
 			if ep == "file/direct_link" && !ok {
 				detail += "  (normal bei fremden Dateien, der Download läuft dann über die Cookies)"
@@ -1618,7 +1627,7 @@ func (d *dlManager) diagnose(ctx context.Context, link string) []M {
 		return out
 	}
 	title := ""
-	if mm := regexp.MustCompile(`(?is)<title>(.*?)</title>`).FindStringSubmatch(data); mm != nil {
+	if mm := reTitleTag.FindStringSubmatch(data); mm != nil {
 		title = cut(html.UnescapeString(mm[1]), 120)
 	}
 	marks := []string{}

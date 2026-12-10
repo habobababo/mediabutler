@@ -63,6 +63,9 @@ func firstNonEmpty(l ...string) string {
 	return ""
 }
 
+// metaClient wird geteilt, damit Verbindungen zu den APIs wiederverwendet werden.
+var metaClient = &http.Client{Timeout: 8 * time.Second}
+
 func httpJSON(u string, data any, headers map[string]string) (map[string]any, error) {
 	var rd io.Reader
 	method := "GET"
@@ -79,7 +82,7 @@ func httpJSON(u string, data any, headers map[string]string) (map[string]any, er
 	for k, v := range headers {
 		req.Header.Set(k, v)
 	}
-	resp, err := (&http.Client{Timeout: 8 * time.Second}).Do(req)
+	resp, err := metaClient.Do(req)
 	if err != nil {
 		reason := err.Error()
 		if ue, ok := err.(*url.Error); ok {
@@ -138,6 +141,20 @@ func metaHit(src, title, orig, year, kind, overview, idval, rid string) M {
 	return M{"src": src, "title": t, "orig": strings.TrimSpace(orig), "year": string(y), "kind": kind, "overview": ov, "idval": idval, "id": rid}
 }
 
+// tmdbGet: GET auf die TMDB-API; lange Keys sind Lese-Tokens (Bearer), kurze v3-API-Keys.
+func tmdbGet(path string, p url.Values, key string) (map[string]any, error) {
+	hdr := map[string]string{}
+	if p == nil {
+		p = url.Values{}
+	}
+	if len(key) > 40 {
+		hdr["Authorization"] = "Bearer " + key
+	} else {
+		p.Set("api_key", key)
+	}
+	return httpJSON(tmdbAPI+"/"+path+"?"+p.Encode(), nil, hdr)
+}
+
 func sTMDB(q, kind, year string, c metaConf) ([]M, error) {
 	if c.tmdb == "" {
 		return nil, errPerm{"kein API-Key hinterlegt"}
@@ -147,12 +164,6 @@ func sTMDB(q, kind, year string, c metaConf) ([]M, error) {
 		ep = "search/multi"
 	}
 	p := url.Values{"query": {q}, "language": {"de-DE"}, "include_adult": {"false"}}
-	hdr := map[string]string{}
-	if len(c.tmdb) > 40 {
-		hdr["Authorization"] = "Bearer " + c.tmdb
-	} else {
-		p.Set("api_key", c.tmdb)
-	}
 	if year != "" && ep != "search/multi" {
 		if strings.HasSuffix(ep, "movie") {
 			p.Set("year", year)
@@ -160,7 +171,7 @@ func sTMDB(q, kind, year string, c metaConf) ([]M, error) {
 			p.Set("first_air_date_year", year)
 		}
 	}
-	j, err := httpJSON(tmdbAPI+"/"+ep+"?"+p.Encode(), nil, hdr)
+	j, err := tmdbGet(ep, p, c.tmdb)
 	if err != nil {
 		return nil, err
 	}

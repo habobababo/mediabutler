@@ -20,31 +20,7 @@ p{margin:0}.sub{color:var(--muted)}
 code,.path,input.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}
 [hidden]{display:none!important}
 
-/* Kopfbereich */
-.hero{position:relative;display:grid;grid-template-columns:1fr auto;gap:14px 28px;align-items:center;background:var(--hero);color:var(--ink);border:1px solid var(--line);
  border-radius:14px;padding:22px 24px 20px;margin-bottom:16px}
-.hero .brand{grid-column:1;display:flex;gap:14px;align-items:center;min-width:0}
-.hero .logo{width:64px;height:64px;border-radius:14px;flex:none}
-.hero h1{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.1;margin:0;color:var(--ink)}
-.hero .claim{color:var(--muted);font-size:14px;margin-top:3px}
-.hero .hprog{grid-column:1;max-width:620px;display:flex;flex-direction:column;gap:10px}
-.hp .drow{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;font-size:13.5px}.hp .drow b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hp .dbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}.hp .dbar i{display:block;height:100%;border-radius:5px;background:var(--brand);transition:width .4s}
-.hp.live .dbar i{animation:pulse 1.4s ease-in-out infinite}.hp.idle .drow{color:var(--muted)}
-.hp .hsub{font-size:12.5px;color:var(--muted);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.hero .arrow{color:var(--muted)}
-.pathchip{background:var(--bg);color:var(--ink);border-radius:10px;padding:5px 10px;min-width:0;max-width:100%}
-.pathchip code{word-break:break-all;color:var(--ink)}
-.ver{position:absolute;top:10px;right:16px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
-.stats{grid-column:2;grid-row:1 / span 3;display:flex;gap:10px}
-.hero .disk{grid-column:1;max-width:620px;font-size:13.5px}
-.disk .drow span,.disk .drow b{white-space:nowrap}.disk .drow{display:flex;justify-content:space-between;gap:12px;margin-bottom:5px;opacity:.9}.disk .drow b{font-weight:600}
-.disk .dbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
-.disk .dbar i{display:block;height:100%;width:0;border-radius:5px;background:var(--ok);transition:width .4s}
-.disk.warn .dbar i{background:var(--warn)}.disk.bad .dbar i{background:var(--bad)}
-.stat{background:var(--bg);border-radius:14px;padding:9px 14px;min-width:96px;display:flex;flex-direction:column-reverse}
-.stat b{display:block;font-size:24px;line-height:1.1;font-weight:800}.stat span{font-size:12px;color:var(--muted);white-space:nowrap}
-.stat.alert{background:var(--brand)}.stat.alert b,.stat.alert span{color:var(--brand-ink)}
 
 /* Hinweise */
 .banner{border-radius:12px;padding:10px 14px;margin-bottom:12px;display:flex;gap:10px;align-items:flex-start;font-size:14px}
@@ -91,7 +67,7 @@ body.navopen #scrim{opacity:1;pointer-events:auto}
 .nav .grp:first-child{padding-top:2px}
 .nav button{position:relative;width:100%;min-height:48px;padding:0 12px;display:flex;gap:12px;align-items:center;justify-content:flex-start;border-radius:12px;font-size:19px;line-height:1;background:transparent;border-color:transparent;box-shadow:none;white-space:nowrap}
 .nav button .ic{width:26px;text-align:center;flex:none}
-.nav button .lbl{display:inline;font-size:15.5px;font-weight:600}
+.nav button .lbl{display:inline;font-size:15px;font-weight:600}
 .nav button:hover{background:var(--bg)}
 .nav button.on{background:var(--brand);color:var(--brand-ink)}
 .nav .badge{position:static;margin-left:auto;box-shadow:none}
@@ -101,10 +77,10 @@ body.navopen #scrim{opacity:1;pointer-events:auto}
  .appbar,#scrim{display:none}
  body{padding-left:216px;transition:padding-left .2s}
  .topbar{width:216px;transform:none;transition:width .2s;display:block}
- .nav button{min-height:42px;font-size:17px}.nav button .lbl{font-size:14.5px}
+ .nav button{min-height:42px;font-size:17px}.nav button .lbl{font-size:14px}
  .navhead #navclose{display:none}
  #navtoggle{display:inline-flex;align-items:center;justify-content:center}
- .dock{left:216px;transition:left .2s}
+ body .dock{left:216px;transition:left .2s}
  body.mini{padding-left:68px}
  body.mini .topbar{width:68px;padding-left:8px;padding-right:8px}
  body.mini .dock{left:68px}
@@ -141,7 +117,7 @@ td.f,.path{word-break:break-all}.t{color:var(--muted);font-size:13px;word-break:
 td.s{white-space:nowrap;color:var(--muted)}
 .path{user-select:all}
 select.cat{border-color:var(--cc);color:var(--cc);font-weight:700;background:color-mix(in srgb,var(--cc) 9%,var(--surface))}
-.tag{display:inline-flex;gap:4px;align-items:center;padding:2px 10px;border-radius:999px;font-size:12.5px;font-weight:600;background:var(--soft);color:var(--muted)}
+.tag{display:inline-flex;gap:4px;align-items:center;padding:2px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--soft);color:var(--muted)}
 .tag.cat{color:var(--cc);background:color-mix(in srgb,var(--cc) 14%,var(--surface))}
 #v-dl input:not([type=checkbox]),#v-dl textarea,#dlcfg input:not([type=checkbox]),#dlcfg textarea{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:9px 11px;font:inherit;box-sizing:border-box}
 #dlcfg .l,#v-dl .l{display:block;margin:10px 0 4px;font-size:13px;color:var(--muted)}
@@ -170,13 +146,13 @@ label.l{display:block;font-weight:600;font-size:14px;margin-top:10px}
 .next{margin:6px 0 0;padding-left:18px;color:var(--muted)}
 details{margin-top:10px;color:var(--muted);font-size:14px}summary{cursor:pointer;color:var(--brand);font-weight:600}
 details ol{padding-left:20px;margin:6px 0}
-.err{color:var(--bad);font-size:13.5px;margin-top:6px;white-space:pre-line}
+.err{color:var(--bad);font-size:13px;margin-top:6px;white-space:pre-line}
 
 /* Fortschritts-Leiste unten */
 .dock{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);box-shadow:none;
  padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));z-index:10}
 .dock>div{max-width:1100px;margin:0 auto}
-.sched{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13.5px;margin-bottom:8px}
+.sched{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:13px;margin-bottom:8px}
 .sched .pill{display:inline-flex;gap:6px;align-items:center;background:var(--soft);border-radius:999px;padding:3px 12px}
 .sched .pill.on{background:var(--okbg);color:var(--ok)}
 .row{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted);margin-bottom:4px}
@@ -185,6 +161,10 @@ details ol{padding-left:20px;margin:6px 0}
 .prog{height:14px;background:var(--soft);border-radius:7px;overflow:hidden;margin-bottom:8px}
 .prog i{display:block;height:100%;width:0;border-radius:7px;background:var(--brand);transition:width .3s}
 .prog.thin{height:7px}
+#v-fm.drop .table{outline:3px dashed var(--brand);outline-offset:4px}
+.crumbs{display:flex;flex-wrap:wrap;gap:2px;align-items:center;font-size:14px}.crumbs button{min-height:30px;padding:2px 8px;background:transparent;border-color:transparent;box-shadow:none}.crumbs button:hover{background:var(--soft)}.crumbs span{color:var(--muted)}
+#lrows a.lopen,#fmrows td.f a{color:inherit;text-decoration:none}#lrows a.lopen:hover,#fmrows td.f a:hover{text-decoration:underline}#fmrows td.f .dir{font-weight:600}
+.fmup{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;font-size:13px;margin-top:6px}.fmup .prog{grid-column:1/-1;margin:0}
 .prog.run i{animation:pulse 1.4s ease-in-out infinite}
 .dock .bar{margin:0}
 
@@ -199,16 +179,11 @@ details ol{padding-left:20px;margin:6px 0}
  input[type=checkbox]:not(.sw){width:22px;height:22px}}
 @media (pointer:coarse){button.chip{min-height:38px;font-size:14px;padding:4px 12px}}
 @media (max-width:720px){
- .hero{grid-template-columns:1fr;padding:18px 16px 16px;gap:12px;border-radius:20px}.hero .stats{grid-column:1;grid-row:auto;width:100%}
- .hero{padding:12px 14px;gap:10px;border-radius:16px}.hero .brand{display:none}.hero .ver{position:static;grid-column:1;font-size:11px}
- .stat{flex:1;min-width:0;padding:7px 10px}.stat span{white-space:normal}
- .stat span{font-size:12px;line-height:1.25}
  .bar.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.bar.tools button{padding:6px 8px;white-space:nowrap}
  #presets{flex-wrap:wrap!important;overflow:visible!important}
  .bar.tools #sel{grid-column:1/-1}
  .sched{white-space:nowrap;margin-bottom:6px}.sched>span{min-width:0;overflow:hidden;text-overflow:ellipsis}
  main{padding:10px 12px 24px}
- .stat b{font-size:20px}
  .chips{flex-wrap:wrap;width:100%;gap:8px}.chip{white-space:normal;text-align:left;max-width:100%}
  .table{background:none;border:0;box-shadow:none;overflow:visible}
  table{display:block}tbody{display:block}thead{display:none}
@@ -250,10 +225,10 @@ tr.grow.sg.hasgap td,tr.grow.fg.hasgap td,tr.solo.hasgap td{background:color-mix
 #gprev div{padding:3px 0;border-top:1px solid var(--line)}#gprev div:first-child{border-top:0}#gprev small{display:block;opacity:.65}
 #gdlg select,#gdlg input{width:100%}#gdlg .field{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ctx{position:fixed;z-index:50;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:none;padding:4px}
-.gpath{margin-top:6px;font-size:12.5px;color:var(--muted);word-break:break-all;line-height:1.35}
+.gpath{margin-top:6px;font-size:12px;color:var(--muted);word-break:break-all;line-height:1.35}
 .ctx button.danger{border:0;background:none}.ctx button.danger:hover:not(:disabled){background:var(--badbg)}
 .ctx button{display:block;width:100%;border:0;background:none;text-align:left;padding:8px 14px}
-td.f::before{content:"🎞️ ";opacity:.75}tr.grow td.f::before{content:""}
+
 .badge.live{background:var(--ok);color:var(--brand-ink);animation:pulse 1.4s ease-in-out infinite}.nav .on .badge.live{background:var(--ok);color:var(--brand-ink)}
 @keyframes pulse{50%{opacity:.55}}
 .rtiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
@@ -290,15 +265,15 @@ input[type=range]{accent-color:var(--brand);min-height:0;padding:0;border:0;back
  .astats{grid-template-columns:1fr 1fr}.tile.save{grid-column:1/-1}
  .crow{grid-template-columns:auto 1fr auto;gap:6px 10px}.crow span:nth-child(2){display:none}.crow small{display:none}}
 .dupl{margin-top:6px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:13px}
-.dupm{line-height:1.35;word-break:break-all}.dupm code{font-size:12.5px}
+.dupm{line-height:1.35;word-break:break-all}.dupm code{font-size:12px}
 .dg{padding:14px 16px;max-width:none}.dgh{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .dgf{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px}
 .dgf.sel{background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
 .dgf input{margin-top:3px;flex:none}.dgi{display:flex;flex-direction:column;gap:2px;min-width:0}
-.dgn{font-weight:600;word-break:break-word}.dgp{color:var(--muted);word-break:break-all;font-size:12.5px;background:none;padding:0}
+.dgn{font-weight:600;word-break:break-word}.dgp{color:var(--muted);word-break:break-all;font-size:12px;background:none;padding:0}
 .dgm{font-size:13px;color:var(--muted)}#dk-dup .row{margin-bottom:8px}
 .mpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.mres{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
-.mhit{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:12px;width:100%}.mhit .sub{font-size:12.5px;line-height:1.35}
+.mhit{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:12px;width:100%}.mhit .sub{font-size:12px;line-height:1.35}
 .mon{display:flex;gap:10px;align-items:center;margin:6px 0}
 
 a.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink);font-weight:600;text-decoration:none;min-height:38px}
@@ -320,91 +295,194 @@ input,select,textarea{max-width:100%}
 .opt input[type=checkbox]:focus-visible{outline:2px solid var(--brand)}
 #v-set .card,#v-set .card.wide{max-width:820px;width:100%}
 .sact{display:inline-flex;gap:12px;align-items:center}
-.fupd{padding:5px 12px;min-height:34px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13.5px}
+.fupd{padding:5px 12px;min-height:34px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:13px}
 .fupd.new{background:var(--brand);color:var(--brand-ink);border-color:var(--brand);box-shadow:0 0 0 3px rgba(139,212,156,.25)}
 /* ===== Überarbeitung: Kopfbereich, Navigation, Ruhe ===== */
-.hero{display:grid;grid-template-columns:1fr auto;gap:16px 24px;align-items:center;padding:18px 22px;border-radius:18px;margin-bottom:18px;
  background:radial-gradient(900px 220px at 0% 0%,rgba(139,212,156,.16),transparent 60%),radial-gradient(700px 220px at 100% 100%,rgba(143,184,255,.12),transparent 60%),var(--surface);
  border:1px solid color-mix(in srgb,var(--brand) 22%,var(--line));box-shadow:0 8px 30px rgba(0,0,0,.28)}
-.hero .brand{grid-column:1;gap:14px}
-.hero .logo{width:52px;height:52px;border-radius:14px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
-.hero h1{font-size:24px;letter-spacing:-.02em}
-.hero .claim{font-size:13px;margin-top:1px}
-.hero .ver{top:8px;right:14px;opacity:.6}
-.hero .stats{grid-column:2;grid-row:1;gap:8px}
-.hero .stat{flex-direction:column;align-items:center;min-width:84px;padding:8px 14px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid var(--line);text-align:center}
-.hero .stat b{font-size:26px;font-weight:800;letter-spacing:-.02em;line-height:1.05}
-.hero .stat span{font-size:11.5px;text-transform:uppercase;letter-spacing:.05em}
-.s-ready b{color:var(--c-Serien)}.s-hist b{color:var(--ok)}.s-clar b{color:var(--warn)}
-.hero .stat.alert{background:var(--brand);border-color:var(--brand)}.hero .stat.alert b,.hero .stat.alert span{color:var(--brand-ink)}
-.hero .strip{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.hero .hprog,.hero .disk{grid-column:auto;max-width:none;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px}
-.hero .hprog{gap:8px}
-.hero .disk{opacity:1}
-.hp .dbar,.disk .dbar{height:8px}
-.hp .drow,.disk .drow{margin-bottom:6px}
 @media (max-width:760px){
- .hero{grid-template-columns:1fr;padding:14px;gap:12px;border-radius:16px}
- .hero .stats{grid-column:1;grid-row:auto;display:grid;grid-template-columns:repeat(3,1fr)}
- .hero .stat{min-width:0;padding:7px 6px}.hero .stat b{font-size:22px}.hero .stat span{font-size:10.5px}
- .hero .strip{grid-template-columns:1fr}
- .hero .brand,.hero .ver{display:none}
  .fq{flex-wrap:nowrap}.fq input{min-width:0;flex:1}.fq #reload{flex:none;padding:0 12px}
 }
 /* Navigation */
 .topbar button[data-v]{border-radius:12px;border:1px solid transparent;background:none}
 .topbar button[data-v]:hover{background:var(--soft)}
-.topbar button[data-v].on,.topbar button[data-v][aria-current=page]{background:linear-gradient(90deg,color-mix(in srgb,var(--brand) 85%,#fff 0%),color-mix(in srgb,var(--brand) 70%,var(--c-Serien)));color:var(--brand-ink);box-shadow:0 3px 12px rgba(139,212,156,.25)}
+.topbar button[data-v].on{background:color-mix(in srgb,var(--brand) 16%,transparent);color:var(--ink);box-shadow:inset 3px 0 0 var(--brand)}
 .grp{opacity:.7}
 /* Karten und Tabelle ruhiger */
 .card,.tbox,.bulk{border-radius:16px}
 .table{border-radius:16px;overflow:hidden;border:1px solid var(--line)}
-.table thead th{position:sticky;top:0;background:var(--surface);font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:700}
-.table tbody tr:hover{background:rgba(255,255,255,.025)}
+.table thead th{position:sticky;top:0;background:var(--surface);font-size:12px;color:var(--muted);font-weight:600}
+.table tbody tr:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}
 .chip{background:var(--soft);border:1px solid var(--line)}
 .bulk.series{padding:10px 14px}
 .bulk.series .more{margin-left:4px}
 button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main>
 
-<div class="appbar"><button id="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button><span id="vtitle"></span></div>
+/* ===== Design 3: Statusleiste, Unterreiter, Symbole, Auswahlleisten, heller Modus ===== */
+:root{--r:12px;--fs-s:12px;--fs-m:13px;--fs-b:14px}
+@media (prefers-color-scheme:light){:root{
+ --bg:#f4f5f7;--surface:#ffffff;--ink:#1b1f27;--muted:#5f6776;--line:#e1e4ea;--soft:#eef0f3;
+ --brand:#2f9d57;--brand2:#2f9d57;--brand-ink:#ffffff;--hero:#ffffff;
+ --ok:#23854a;--okbg:#e4f3e9;--warn:#a26c00;--warnbg:#fbf0d9;--bad:#c4344a;--badbg:#fbe6e9;
+ --c-Filme:#c4670f;--c-Serien:#2c6bd3;--c-Anime:#cc3f6c;--c-Dokus:#138a73;--c-:#a87b06;color-scheme:light}
+ button.primary{box-shadow:none}.toast{box-shadow:0 6px 20px rgba(0,0,0,.12)}}
+.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-3px}
+button .i,summary .i,a.btn .i{margin-right:6px}button.icon .i{margin:0}
+button.icon{padding:0;width:40px;justify-content:center;display:inline-flex;align-items:center}
+/* Navigation */
+.navhead b{display:flex;align-items:center;gap:8px}.navhead b img{border-radius:7px}
+.nav button .ic{display:inline-flex;justify-content:center}.nav button .ic .i{width:20px;height:20px;margin:0}
+.nav button.dot .ic{position:relative}.nav button.dot .ic::after{content:"";position:absolute;top:-2px;right:-3px;width:8px;height:8px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--surface)}
+.nav button.dot .badge:not([hidden])~.x{display:none}
+.navfoot{margin-top:18px;padding:10px 12px 0;border-top:1px solid var(--line);font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+body.mini .navfoot{display:none}
+/* Statusleiste */
+.status{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(210px,max-content);gap:10px 18px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:14px}
+.status .hprog{display:flex;flex-direction:column;gap:8px;min-width:0}
+.hp .drow{display:flex;justify-content:space-between;gap:12px;font-size:var(--fs-m)}.hp .drow span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hp .drow b{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hp .dbar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden;margin-top:5px}.hp .dbar i{display:block;height:100%;border-radius:3px;background:var(--brand);transition:width .4s}
+.hp.live .dbar i{animation:pulse 1.4s ease-in-out infinite}.hp.idle .dbar{display:none}.hp.idle .drow{color:var(--muted)}
+.hp .hsub{font-size:var(--fs-s);color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.status .stats{display:flex;gap:6px}
+.status .stat{display:inline-flex;align-items:baseline;gap:6px;min-height:32px;padding:3px 12px;border-radius:999px;background:var(--soft);border:1px solid var(--line);font-size:var(--fs-s);box-shadow:none}
+.status .stat b{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}.status .stat span{color:var(--muted);font-weight:500;white-space:nowrap}
+.s-ready b{color:var(--c-Serien)}.s-clar b{color:var(--warn)}.s-hist b{color:var(--ok)}
+.status .stat.alert{background:var(--warnbg);border-color:var(--warn)}.status .stat.alert span{color:var(--warn)}
+.disk{font-size:var(--fs-s)}.disk .drow{display:flex;justify-content:space-between;gap:8px;color:var(--muted);margin-bottom:5px}
+.disk .drow span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}.disk .drow .i{width:14px;height:14px;margin:0}.disk .drow b{color:var(--ink);font-weight:600;white-space:nowrap}
+.disk .dbar{height:6px;border-radius:3px;background:var(--soft);overflow:hidden}.disk .dbar i{display:block;height:100%;width:0;border-radius:3px;background:var(--ok);transition:width .4s}
+.disk.warn .dbar i{background:var(--warn)}.disk.bad .dbar i{background:var(--bad)}
+@media (max-width:1000px){.status{grid-template-columns:minmax(0,1fr) auto}.status .hprog{grid-column:1/-1}}
+@media (max-width:600px){.status{grid-template-columns:1fr;padding:10px 12px;gap:10px}
+ .status .stats{display:grid;grid-template-columns:repeat(3,1fr)}.status .stat{flex-direction:column;align-items:center;gap:0;border-radius:10px;padding:4px 6px;min-height:0}
+ .status .stat span{font-size:11px}}
+/* Unterreiter */
+.subtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:0 0 16px;overflow-x:auto;scrollbar-width:none}
+.subtabs::-webkit-scrollbar{display:none}
+.subtabs button{display:inline-flex;align-items:center;gap:0;background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:8px 12px;min-height:42px;color:var(--muted);white-space:nowrap;box-shadow:none;font-size:var(--fs-b)}
+.subtabs button:hover:not(:disabled){background:none;color:var(--ink);border-color:transparent;border-bottom-color:var(--line)}
+.subtabs button:active:not(:disabled){transform:none}
+.subtabs button.on,.subtabs button.on:hover:not(:disabled){color:var(--ink);border-bottom-color:var(--brand)}
+.subtabs .badge{margin-left:6px}
+/* Erklärtexte */
+details.intro{margin:-4px 0 12px;font-size:var(--fs-b)}details.intro summary{display:inline-flex;align-items:center;color:var(--muted);font-weight:500;font-size:var(--fs-m);list-style:none}
+details.intro summary::-webkit-details-marker{display:none}details.intro summary:hover{color:var(--ink)}
+details.intro p{margin-top:6px;color:var(--muted);max-width:760px}
+/* Menü (⋯) */
+details.menu{position:relative;margin:0}details.menu summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;cursor:pointer;border:1.5px solid var(--line);border-radius:12px;background:var(--surface);color:var(--ink)}
+details.menu summary:hover,details.menu[open] summary{border-color:var(--brand)}
+@media (pointer:coarse){details.menu summary{width:46px;height:46px}}
+details.menu summary::-webkit-details-marker{display:none}details.menu summary .i{margin:0}
+details.menu>div{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+details.menu>div button{display:flex;align-items:center;width:100%;border:0;background:none;text-align:left;padding:8px 12px;font-weight:500}
+details.menu>div button:hover:not(:disabled){background:var(--soft)}
+/* Auswahlleiste */
+.selbar{position:sticky;bottom:calc(var(--dockh,80px) + 10px);z-index:6;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;
+ background:var(--surface);border:1px solid color-mix(in srgb,var(--brand) 45%,var(--line));border-radius:14px;padding:8px 10px 8px 16px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:pop .15s}
+.selbar>span{font-weight:600;margin-right:auto;font-size:var(--fs-b)}
+.selbar button{display:inline-flex;align-items:center}
+@media (max-width:600px){.selbar{padding:8px}.selbar>span{flex-basis:100%;margin:0 0 2px 4px}.selbar button{flex:1 1 auto;justify-content:center;padding:6px 10px}}
+/* Tabellen */
+.noeps th:nth-child(3),.noeps td:nth-child(3){display:none}
+/* Umschalter */
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}.seg button{border:0;border-radius:0;min-height:37px}
+.seg button.on,.seg button.on:hover:not(:disabled){background:var(--soft);color:var(--brand)}
+/* Mediathek: Kacheln */
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 14px}
+.pcard{cursor:pointer;min-width:0;border-radius:12px;outline:none}
+.pimg{position:relative;aspect-ratio:2/3;border-radius:10px;overflow:hidden;--cc:var(--c-);background:linear-gradient(160deg,color-mix(in srgb,var(--cc) 35%,var(--surface)),color-mix(in srgb,var(--cc) 10%,var(--surface)));border:1px solid var(--line)}
+.pcard[data-cat=Filme] .pimg,.pimg[data-cat=Filme]{--cc:var(--c-Filme)}.pcard[data-cat=Serien] .pimg,.pimg[data-cat=Serien]{--cc:var(--c-Serien)}
+.pcard[data-cat=Anime] .pimg,.pimg[data-cat=Anime]{--cc:var(--c-Anime)}.pcard[data-cat=Dokus] .pimg,.pimg[data-cat=Dokus]{--cc:var(--c-Dokus)}
+.pimg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pini{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;letter-spacing:.02em;color:color-mix(in srgb,var(--cc) 70%,var(--ink))}
+.pcard:hover .pimg,.pcard:focus-visible .pimg{border-color:var(--brand);transform:translateY(-2px)}.pimg{transition:transform .15s,border-color .15s}
+.pcard.sel .pimg{outline:3px solid var(--brand);outline-offset:2px}
+.pchk{position:absolute;top:6px;left:6px;width:30px;height:30px;border-radius:8px;background:color-mix(in srgb,var(--surface) 85%,transparent);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s}
+.pcard:hover .pchk,.pcard.sel .pchk,.pgrid:has(.sel) .pchk{opacity:1}@media (hover:none){.pchk{opacity:1}}
+.pbadge{position:absolute;left:6px;bottom:6px;right:6px;width:max-content;max-width:calc(100% - 12px);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700;background:color-mix(in srgb,var(--surface) 90%,transparent);color:var(--ink)}
+.pbadge.warn{background:var(--warn);color:#1b1f27}.pbadge.ok{background:var(--ok);color:#0b0d10}
+.pt{padding:7px 2px 0;min-width:0}.pt b{display:block;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.pt small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+@media (max-width:600px){.pgrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px 10px}.pini{font-size:26px}.pt b{font-size:13px}}
+/* Detailansicht */
+dialog.big{width:min(860px,calc(100vw - 24px));max-height:calc(100vh - 40px);padding:22px}
+.ihead{position:relative;display:grid;grid-template-columns:170px 1fr;gap:20px;align-items:start}
+.ihead .pimg{border-radius:12px}.iinfo{min-width:0;padding-right:36px}.iinfo h2{font-size:22px;line-height:1.2}.plot{margin-top:10px;font-size:14px;line-height:1.55;max-height:9.5em;overflow:auto}
+.ix{position:absolute;top:-8px;right:-8px}
+.ih{font-size:15px;margin:22px 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.season{padding:10px 0;border-top:1px solid var(--line)}.season .sh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.season .sh span{color:var(--muted)}
+.season.gap .sh span{color:var(--warn);font-weight:600}.season.none .sh span{color:var(--bad);font-weight:600}
+.eps{display:flex;flex-wrap:wrap;gap:4px}.eps i{font-style:normal;min-width:28px;height:24px;padding:0 4px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.eps i.h{background:var(--okbg);color:var(--ok)}.eps i.m{background:transparent;color:var(--warn);border:1.5px dashed var(--warn)}
+.ifiles{margin-top:18px;color:inherit}.ifiles summary{color:var(--ink);font-size:14px}.if{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-top:1px solid var(--line);font-size:12px}.if .mono{word-break:break-all;font-family:ui-monospace,Menlo,Consolas,monospace}.if .sub{white-space:nowrap}
+@media (max-width:600px){dialog.big{padding:16px}.ihead{grid-template-columns:96px 1fr;gap:12px}.iinfo{padding-right:28px}.iinfo h2{font-size:18px}.plot{font-size:13px}}
+#fmrows tr{--cc:var(--line)}
+@media (max-width:720px){
+ #fmrows tr,#lrows tr{grid-template-columns:30px minmax(0,1fr) auto;align-items:center;gap:4px 10px;padding:10px 12px;border-left-width:1px}
+ #fmrows td.chk,#lrows td.chk{grid-row:1/span 2}
+ #fmrows td.f{grid-column:2/-1;font-weight:600}#lrows td.f{grid-column:2;grid-row:1;font-weight:600}
+ #fmrows td.s{grid-column:auto;font-size:12px}#fmrows td.s:last-child{text-align:right}
+ #lrows td.t{grid-column:2/-1;font-size:12px}#lrows td.t:empty{display:none}#lrows td.s{grid-column:3;grid-row:1;text-align:right;font-size:12px}
+ #fmrows tr:has(a[data-up]){display:block}}
+td.s{font-variant-numeric:tabular-nums}th{white-space:nowrap}
+#rows td.f{word-break:normal;overflow-wrap:anywhere}.fn{font-weight:600;line-height:1.35}.fo{font-size:12px;color:var(--muted);word-break:break-all;margin:2px 0 4px;font-weight:400}
+.arr{color:var(--brand);font-weight:700}
+/* Befehlssuche */
+.cmdbtn{display:flex;align-items:center;gap:8px;width:100%;margin:0 0 10px;min-height:38px;padding:0 10px;border-radius:10px;background:var(--soft);border:1px solid var(--line);color:var(--muted);font-weight:500;font-size:13px}
+.cmdbtn .i{margin:0}.cmdbtn .lbl{flex:1;text-align:left}body.mini .cmdbtn{justify-content:center;padding:0}body.mini .cmdbtn .lbl,body.mini .cmdbtn kbd{display:none}
+kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 5px;background:var(--surface);color:var(--muted)}
+#cmdopen2{flex:none;width:44px;height:44px}@media (min-width:900px){#cmdopen2{display:none}}
+#cmdk{width:min(600px,calc(100vw - 24px));padding:0;margin-top:12vh;overflow:hidden}
+#cmdq{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px;min-height:56px;background:var(--surface)}
+#cmdq:focus-visible{outline:none}
+#cmdl{max-height:min(420px,55vh);overflow:auto;padding:6px}
+.cmd{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}
+.cmd small{color:var(--muted);font-size:12px;white-space:nowrap}.cmd.on{background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.cmdfoot{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.cmdfoot kbd{margin-right:2px}
+@media (pointer:coarse){.cmdfoot{display:none}}
+.eact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+/* Einstellungen: Sprungleiste, ungespeichert */
+.jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:6px 0 10px;margin-bottom:6px}
+.jump::-webkit-scrollbar{display:none}.jump .chip{white-space:nowrap;flex:none}.jump .chip .i{width:15px;height:15px;margin-right:2px}
+#v-set .card{scroll-margin-top:64px}@media (max-width:899px){.jump{top:60px}#v-set .card{scroll-margin-top:124px}}
+button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after{color:var(--brand-ink)}#rows td.t{word-break:normal;overflow-wrap:anywhere}th.chk,td.chk,#ltable th:first-child{width:44px}
+@media (max-width:720px){.table{border:0;background:none;border-radius:0;overflow:visible}}
+.card header .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;color:var(--brand)}.card header .ico .i{width:20px;height:20px;margin:0}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol><symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></symbol><symbol id="i-arrowup" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol></defs></svg>
+<main>
+
+<div class="appbar"><button id="menu" aria-label="Menü öffnen" aria-expanded="false">☰</button><span id="vtitle"></span><button id="cmdopen2" class="icon" aria-label="Suchen und springen"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></button></div>
 <div id="scrim"></div>
-<div class="topbar"><div class="navhead"><b>🎬 MediaButler</b><button id="navclose" aria-label="Menü schließen">✕</button><button id="navtoggle" aria-label="Seitenleiste ein- oder ausklappen" title="Seitenleiste ein- oder ausklappen">«</button></div><nav class="nav" id="nav" aria-label="Bereiche">
+<div class="topbar"><div class="navhead"><b><img src="/icon-64.png" alt="" width="26" height="26"> MediaButler</b><button id="navclose" aria-label="Menü schließen"><svg class="i" aria-hidden="true"><use href="#i-x"/></svg></button><button id="navtoggle" aria-label="Seitenleiste ein- oder ausklappen" title="Seitenleiste ein- oder ausklappen">«</button></div><button class="cmdbtn" id="cmdopen" title="Suchen und springen (Strg+K)"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg><span class="lbl">Suchen …</span><kbd>Strg K</kbd></button><nav class="nav" id="nav" aria-label="Bereiche">
   <span class="grp">Medien</span>
-  <button data-v="dl" title="Downloads" aria-label="Downloads"><span class="ic">⬇️</span><span class="lbl">Downloads</span><span class="badge live" id="ndl" hidden></span></button>
-  <button data-v="sort" title="Sortieren" aria-label="Sortieren"><span class="ic">📥</span><span class="lbl">Sortieren</span><span class="badge hot" id="ns" hidden></span></button>
-  <button data-v="run" title="Läuft" aria-label="Läuft"><span class="ic">⚡</span><span class="lbl">Läuft</span><span class="badge live" id="nr" hidden></span></button>
-  <button data-v="ext" title="Entpacken" aria-label="Entpacken"><span class="ic">📦</span><span class="lbl">Entpacken</span><span class="badge" id="ne" hidden></span></button>
-  <button data-v="hist" title="Verschoben" aria-label="Verschoben"><span class="ic">✅</span><span class="lbl">Verschoben</span><span class="badge" id="nh" hidden></span></button>
+  <button data-v="dl" title="Downloads" aria-label="Downloads"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><span class="lbl">Downloads</span><span class="badge live" id="ndl" hidden></span></button>
+  <button data-v="sort" title="Sortieren" aria-label="Sortieren"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-inbox"/></svg></span><span class="lbl">Sortieren</span><span class="badge hot" id="ns" hidden></span></button>
+  <button data-v="run" title="Aktivität" aria-label="Aktivität"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-activity"/></svg></span><span class="lbl">Aktivität</span><span class="badge live" id="nr" hidden></span></button>
   <span class="grp">Bibliothek</span>
-  <button data-v="clean" title="Aufräumen" aria-label="Aufräumen"><span class="ic">🧹</span><span class="lbl">Aufräumen</span><span class="badge" id="nc" hidden></span></button>
-  <button data-v="dup" title="Duplikate" aria-label="Duplikate"><span class="ic">👯</span><span class="lbl">Duplikate</span><span class="badge" id="nd" hidden></span></button>
-  <button data-v="lmatch" title="Abgleich" aria-label="Abgleich"><span class="ic">🔗</span><span class="lbl">Abgleich</span><span class="badge hot" id="nlm" hidden></span></button>
-  <button data-v="lib" title="Mediathek" aria-label="Mediathek"><span class="ic">📚</span><span class="lbl">Mediathek</span><span class="badge hot" id="nl" hidden></span></button>
-  <button data-v="ana" title="Analyse" aria-label="Analyse"><span class="ic">📊</span><span class="lbl">Analyse</span></button>
+  <button data-v="lib" title="Mediathek" aria-label="Mediathek"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-book"/></svg></span><span class="lbl">Mediathek</span><span class="badge hot" id="nl" hidden></span></button>
+  <button data-v="clean" title="Aufräumen" aria-label="Aufräumen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-wind"/></svg></span><span class="lbl">Aufräumen</span><span class="badge" id="nc" hidden></span></button>
   <span class="grp">System</span>
-  <button data-v="sched" title="Zeitplan" aria-label="Zeitplan"><span class="ic">⏰</span><span class="lbl">Zeitplan</span></button>
-  <button data-v="set" title="Einstellungen" aria-label="Einstellungen"><span class="ic">⚙️</span><span class="lbl">Einstellungen</span></button>
-</nav></div>
+  <button data-v="set" title="Einstellungen" aria-label="Einstellungen"><span class="ic"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg></span><span class="lbl">Einstellungen</span></button>
+</nav><div class="navfoot" title="Version und Build">{{VERSION}}</div></div>
 
-<header class="hero">
-  <span class="ver" title="Version und Prüfsumme der laufenden app.py">{{VERSION}}</span>
-  <div class="brand"><img class="logo" src="/icon-192.png" alt="" width="52" height="52">
-    <div><h1>MediaButler</h1><div class="claim">Sortiert, entpackt und serviert deine Medien.</div></div></div>
+<header class="status">
+  <div class="hprog" id="hprog" aria-live="polite"></div>
   <div class="stats">
-    <div class="stat s-ready"><b id="st-ready">0</b><span>bereit</span></div>
-    <div class="stat s-clar" id="st-clar-box"><b id="st-clar">0</b><span>brauchen dich</span></div>
-    <div class="stat s-hist"><b id="st-hist">0</b><span>verschoben</span></div>
+    <button class="stat s-ready" data-go="sort" title="Bereit zum Kopieren"><b id="st-ready">0</b><span>bereit</span></button>
+    <button class="stat s-clar" id="st-clar-box" data-go="clarify" title="Brauchen eine Entscheidung"><b id="st-clar">0</b><span>brauchen dich</span></button>
+    <button class="stat s-hist" data-go="hist" title="Verlauf"><b id="st-hist">0</b><span>verschoben</span></button>
   </div>
-  <div class="strip">
-    <div class="hprog" id="hprog" aria-live="polite"></div>
-    <div class="disk" id="disk" hidden title="Belegung des Ziel-Speichers">
-      <div class="drow"><span>💾 Speicher</span><b id="disk-txt"></b></div>
-      <div class="dbar"><i id="disk-bar"></i></div>
-    </div>
+  <div class="disk" id="disk" hidden title="Belegung des Ziel-Speichers">
+    <div class="drow"><span><svg class="i" aria-hidden="true"><use href="#i-drive"/></svg> Speicher</span><b id="disk-txt"></b></div>
+    <div class="dbar"><i id="disk-bar"></i></div>
   </div>
 </header>
+<nav class="subtabs" data-g="dl" hidden><button data-t="dl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Downloads</button><button data-t="ext"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Entpacken <span class="badge" id="ne" hidden></span></button></nav>
+<nav class="subtabs" data-g="run" hidden><button data-t="run"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Läuft</button><button data-t="hist"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Verlauf <span class="badge" id="nh" hidden></span></button></nav>
+<nav class="subtabs" data-g="lib" hidden><button data-t="lib"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Übersicht</button><button data-t="fm"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Dateien <span class="badge live" id="nfm" hidden></span></button><button data-t="dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Duplikate <span class="badge" id="nd" hidden></span></button><button data-t="lmatch"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Abgleich <span class="badge hot" id="nlm" hidden></span></button><button data-t="ana"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Analyse</button></nav>
+<nav class="subtabs" data-g="set" hidden><button data-t="set"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>Einstellungen</button><button data-t="sched"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Zeitplan</button></nav>
 <div id="warn"></div>
 <div id="warn2"></div>
 
@@ -424,9 +502,9 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div id="ambar" class="bulk" hidden></div>
   <div id="bulk" class="bulk" hidden><b id="bn"></b><div class="chips" id="bchips"></div><button id="gbtn">👥 Neue Gruppe</button><button id="dbtn" class="danger">🗑️ Löschen</button><button id="fbtn">📂 Zielordner ändern</button><button id="mbtn" hidden>🗓️ Jahr &amp; TMDB</button></div>
   <div class="table"><table>
-    <thead><tr><th style="width:40px"><input type="checkbox" id="master" aria-label="Alle"></th><th>🎞️ Datei</th><th style="width:170px">🏷️ Kategorie</th><th>📍 Wird abgelegt als</th><th>💾 Größe</th></tr></thead>
+    <thead><tr><th style="width:40px"><input type="checkbox" id="master" aria-label="Alle"></th><th>Datei</th><th style="width:170px">Kategorie</th><th>Wird abgelegt als</th><th>Größe</th></tr></thead>
     <tbody id="rows"></tbody></table>
-    <div id="empty" class="empty" hidden><div class="big">🎉</div><b>Alles sortiert</b>Im Quellordner liegt nichts mehr, was sortiert werden muss.</div></div>
+    <div id="empty" class="empty" hidden><div class="big">🎉</div><b>Alles sortiert</b>Im Quellordner liegt nichts mehr, was sortiert werden muss.<div class="eact"><button data-go="dl">Zu den Downloads</button><button data-go="fm">Dateien hochladen</button></div></div></div>
 </section>
 
 <div id="ctx" class="ctx" hidden><button id="ctxgrp">👥 Neue Gruppe</button><button id="ctxdis">↩️ Gruppe auflösen</button><button id="ctxedit">✏️ Ziel bearbeiten</button><button id="ctxdel" class="danger">🗑️ Löschen</button></div>
@@ -489,9 +567,9 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div class="bar" id="dlgbar" hidden><button class="primary" id="dlmerge"></button><button id="dlsel0">Auswahl aufheben</button></div>
   <div id="dlpk"></div>
   <div id="dlhist" class="card wide" hidden></div>
-  <div id="dlempty" class="empty card wide" hidden><div class="big">⬇️</div><b>Keine Downloads</b>Links unten einfügen oder per Click'n'Load aus dem Browser senden.</div>
+  <div id="dlempty" class="empty card wide" hidden><div class="big">⬇️</div><b>Keine Downloads</b>Links unten einfügen oder per Click'n'Load aus dem Browser senden.<div class="eact"><button class="primary" data-focus="dlin">Links einfügen</button></div></div>
   <div class="card wide">
-    <header><span class="ico">⬇️</span><div><h2>Links hinzufügen</h2><p class="sub">Einen oder mehrere Links einfügen (HTTP, HTTPS, ddownload.com). Teile wie <code>.part01.rar</code> werden automatisch zu einem Paket gruppiert.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><div><h2>Links hinzufügen</h2><p class="sub">Einen oder mehrere Links einfügen (HTTP, HTTPS, ddownload.com). Teile wie <code>.part01.rar</code> werden automatisch zu einem Paket gruppiert.</p></div></header>
     <textarea id="dlin" rows="4" class="mono" placeholder="https://ddownload.com/…&#10;https://…" style="width:100%"></textarea>
     <div class="bar"><input id="dlpkg" placeholder="Paketname (optional)" style="flex:1 1 200px"><button class="primary" id="dladd">➕ Hinzufügen</button><button id="dlclr">🧹 Fertige entfernen</button><a class="btn" href="/api/dl/plugin.zip" download title="Chrome, Edge, Brave, Opera: entpacken, unter Erweiterungen im Entwicklermodus laden">🧩 Browser-Plugin laden</a><span id="dlsum" class="sub"></span></div>
   </div>
@@ -514,16 +592,16 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
       <div class="bar" style="justify-content:center;margin:14px 0 0"><button id="rtosort">📥 Zu Sortieren</button></div></div>
   </div>
   <div class="card rcard" id="rwaitcard" hidden>
-    <header><span class="ico">⏳</span><div><h2>Warteschlange</h2><p class="sub" id="rwaitsub"></p></div><button class="danger" id="rwaitclear" style="margin-left:auto">🗑️ Leeren</button></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h2>Warteschlange</h2><p class="sub" id="rwaitsub"></p></div><button class="danger" id="rwaitclear" style="margin-left:auto">🗑️ Leeren</button></header>
     <div id="rwait"></div>
   </div>
   <div class="card rcard" id="ranacard" hidden>
-    <header><span class="ico">📊</span><div><h2>Codec-Analyse läuft</h2><p class="sub" id="ranatxt"></p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><div><h2>Codec-Analyse läuft</h2><p class="sub" id="ranatxt"></p></div></header>
     <div class="prog run"><i id="ranabar"></i></div>
   </div>
   <div id="rqwrap" hidden>
     <div class="bar" id="rchips"></div>
-    <div class="table"><table><thead><tr><th>🚦 Status</th><th>📍 Wird abgelegt als</th><th>💾 Größe</th></tr></thead><tbody id="rrows"></tbody></table></div>
+    <div class="table"><table><thead><tr><th>Status</th><th>Wird abgelegt als</th><th>Größe</th></tr></thead><tbody id="rrows"></tbody></table></div>
     <p class="sub" id="rhid" style="margin-top:8px"></p>
   </div>
 </section>
@@ -531,17 +609,17 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
 <section id="v-ext" hidden>
   <div id="exno" class="banner bad" hidden>⚠️ <span>7-Zip fehlt im Container. Bitte neu bauen: <code>docker compose up -d --build</code></span></div>
   <div class="card">
-    <header><span class="ico">📦</span><div><h2>Entpacken</h2><p class="sub">RAR (auch .part01.rar, .r00) und ZIP (auch .z01) werden im Quellordner entpackt. Erst danach erscheinen die Dateien unter „Sortieren“.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></span><div><h2>Entpacken</h2><p class="sub">RAR (auch .part01.rar, .r00) und ZIP (auch .z01) werden im Quellordner entpackt. Erst danach erscheinen die Dateien unter „Sortieren“.</p></div></header>
     <div class="bar" style="margin-top:8px"><button id="exscan">↻ Jetzt nach Archiven suchen</button></div>
   </div>
   <div id="exlist"></div>
   <div class="card">
-    <header><span class="ico">🔑</span><div><h2>Passwörter</h2><p class="sub">Werden der Reihe nach ausprobiert. Fehlt eins, bekommst du eine Meldung hier und per Telegram und kannst es dort direkt beantworten.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-key"/></svg></span><div><h2>Passwörter</h2><p class="sub">Werden der Reihe nach ausprobiert. Fehlt eins, bekommst du eine Meldung hier und per Telegram und kannst es dort direkt beantworten.</p></div></header>
     <div id="expws"></div>
     <div class="bar" style="margin-top:8px"><input id="expwnew" type="text" placeholder="Neues Passwort" autocomplete="off" autocapitalize="off" spellcheck="false" style="flex:1 1 200px"><button id="expwadd" class="primary">Hinzufügen</button></div>
   </div>
   <div class="card" id="exdonecard" hidden>
-    <header><span class="ico">✅</span><div><h2>Zuletzt entpackt</h2></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg></span><div><h2>Zuletzt entpackt</h2></div></header>
     <div id="exdone"></div>
   </div>
 </section>
@@ -550,23 +628,23 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div class="bar"><input type="search" id="hq" placeholder="🔍 Titel oder Pfad suchen" style="flex:1 1 240px">
     <button id="hclear" class="danger">🗑️ Verlauf leeren</button></div>
   <div class="table"><table>
-    <thead><tr><th>🕒 Wann</th><th>🏷️ Kategorie</th><th>📍 Liegt jetzt hier</th><th>💾 Größe</th><th></th></tr></thead>
+    <thead><tr><th>Wann</th><th>Kategorie</th><th>Liegt jetzt hier</th><th>Größe</th><th></th></tr></thead>
     <tbody id="hrows"></tbody></table>
-    <div id="hempty" class="empty" hidden><div class="big">📭</div><b>Noch nichts verschoben</b>Hier siehst du später, wohin jede Datei gewandert ist.</div></div>
+    <div id="hempty" class="empty" hidden><div class="big">📭</div><b>Noch nichts verschoben</b>Hier siehst du später, wohin jede Datei gewandert ist.<div class="eact"><button data-go="sort">Zum Sortieren</button></div></div></div>
 </section>
 
 <section id="v-clean" hidden>
-  <p class="sub" style="margin-bottom:12px">Das liegt noch im Quellordner. <span class="tag ok">löschbar</span> sind Reste ohne Medien. Alles andere ist geschützt und lässt sich nur mit Extra-Bestätigung löschen.</p>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Das liegt noch im Quellordner. <span class="tag ok">löschbar</span> sind Reste ohne Medien. Alles andere ist geschützt und lässt sich nur mit Extra-Bestätigung löschen.</p></details>
   <div class="bar"><button id="cdelall" class="danger">🧹 Alle Reste löschen</button>
     <button id="cempty">Leere Ordner entfernen</button><button id="cwipe" class="danger">Alles löschen…</button><button id="creload">↻ Neu einlesen</button></div>
   <div class="table"><table>
-    <thead><tr><th>📁 Name</th><th>📦 Inhalt</th><th>🚦 Status</th><th></th></tr></thead>
+    <thead><tr><th>Name</th><th>Inhalt</th><th>Status</th><th></th></tr></thead>
     <tbody id="crows"></tbody></table>
     <div id="cempty2" class="empty" hidden><div class="big">✨</div><b>Blitzblank</b>Der Quellordner ist leer.</div></div>
 </section>
 
 <section id="v-dup" hidden>
-  <p class="sub" style="margin-bottom:12px">Sucht in der Bibliothek nach Dateien, die doppelt oder fast gleich vorhanden sind: gleicher Titel, gleiche Dateigröße oder ähnlicher Name. Der Scan läuft nur, wenn du ihn startest. Gelöscht wird nur, was du markierst.</p>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Sucht in der Bibliothek nach Dateien, die doppelt oder fast gleich vorhanden sind: gleicher Titel, gleiche Dateigröße oder ähnlicher Name. Der Scan läuft nur, wenn du ihn startest. Gelöscht wird nur, was du markierst.</p></details>
   <div class="bar"><button class="primary" id="dstart">👯 Duplikate suchen</button><button id="dstop" class="danger" hidden>Abbrechen</button><span id="dmeta" class="sub"></span></div>
   <div id="dmount" class="banner bad" hidden>⚠️ <span>Das Ziel ist nicht erreichbar. Ist das NFS-Share eingebunden?</span></div>
   <div id="derr" class="banner bad" hidden></div>
@@ -590,7 +668,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
 </section>
 
 <section id="v-lmatch" hidden>
-  <p class="sub" style="margin-bottom:12px">Gleicht alle Titel-Ordner in deiner Bibliothek mit TMDB, TVDB, AniList und Jikan ab. Bei einem eindeutigen Treffer kannst du Name, Jahr und ID im Ordnernamen (und in den Dateinamen darin) übernehmen. Zweifelsfälle bleiben zur Prüfung stehen. Es wird nichts ohne deine Bestätigung umbenannt.</p>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Gleicht alle Titel-Ordner in deiner Bibliothek mit TMDB, TVDB, AniList und Jikan ab. Bei einem eindeutigen Treffer kannst du Name, Jahr und ID im Ordnernamen (und in den Dateinamen darin) übernehmen. Zweifelsfälle bleiben zur Prüfung stehen. Es wird nichts ohne deine Bestätigung umbenannt.</p></details>
   <div class="bar"><div class="chips" id="lscope"></div></div>
   <div class="bar"><button class="primary" id="lstart">🔗 Bibliothek abgleichen</button><button id="lstop" class="danger" hidden>Abbrechen</button><label class="sub"><input type="checkbox" id="lforce"> Alles neu prüfen</label><span id="lmeta" class="sub"></span></div>
   <div id="lprog" class="card wide" hidden><div class="row"><span id="ltxt"></span><b id="lpct">0 %</b></div><div class="prog run"><i id="lpb"></i></div></div>
@@ -599,17 +677,24 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div id="llist"></div>
 </section>
 <section id="v-lib" hidden>
-  <p class="sub" style="margin-bottom:12px">Alle Kategorien und Ordner im Ziel. Gleich klingende Ordner wie <code>Two.and.a.Half.Men</code> und <code>Two and a Half Men (2003)</code> werden als mögliche Doppelte vorgeschlagen und lassen sich zusammenführen.</p>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Alle Kategorien und Ordner im Ziel. Gleich klingende Ordner wie <code>Two.and.a.Half.Men</code> und <code>Two and a Half Men (2003)</code> werden als mögliche Doppelte vorgeschlagen und lassen sich zusammenführen. Bei Serien zeigt 📺 Folgen fehlende Staffeln und Folgen: mit TMDB-/TVDB-ID (im Ordnernamen oder aus dem 🔗 Abgleich) gegen die ausgestrahlten Folgen, sonst nur Lücken zwischen den vorhandenen.</p></details>
   <div class="bar"><div class="chips" id="lcats"></div></div>
   <div id="ldups"></div>
   <div class="bar"><input type="search" id="lq" placeholder="🔍 Ordner suchen" style="flex:1 1 220px">
-    <button id="ldup" class="toggle">🔁 Nur Doppelte</button><button id="lmerge" class="primary" disabled>🔗 Zusammenführen</button>
-    <button id="lnone">⬜ Keine</button><button id="lreload">↻ Neu einlesen</button><span id="lsel" class="sub"></span></div>
-  <div class="table"><table>
-    <thead><tr><th></th><th>📁 Ordner</th><th>📦 Inhalt</th><th>💾 Größe</th></tr></thead>
-    <tbody id="lrows"></tbody></table>
-    <div id="lempty" class="empty" hidden><div class="big">📂</div><b id="lemptyt">Keine Ordner</b></div></div>
+    <button id="ldup" class="toggle">Nur Doppelte</button><button id="lgap" class="toggle">Nur mit Lücken</button><span class="seg" id="lview"><button data-m="grid" class="icon" title="Kacheln" aria-label="Kacheln"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg></button><button data-m="list" class="icon" title="Liste" aria-label="Liste"><svg class="i" aria-hidden="true"><use href="#i-list"/></svg></button></span><button id="lreload" class="icon" title="Neu einlesen" aria-label="Neu einlesen"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg></button></div>
+  <div class="pgrid" id="lgrid" hidden></div>
+  <div class="table" id="ltable"><table>
+    <thead><tr><th></th><th>Ordner</th><th>Folgen</th><th>Inhalt</th><th>Größe</th></tr></thead>
+    <tbody id="lrows"></tbody></table></div>
+  <div id="libempty" class="empty card wide" hidden><div class="big">📂</div><b id="lemptyt">Keine Ordner</b></div>
+  <div class="selbar" id="lselbar" hidden><span id="lsel"></span><button id="lmerge" class="primary"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Zusammenführen</button><button id="lnone" class="ghost">Auswahl aufheben</button></div>
 </section>
+
+<dialog id="cmdk" aria-label="Suchen und springen"><input type="search" id="cmdq" placeholder="Bereich, Aktion oder Titel suchen …" autocomplete="off" aria-controls="cmdl">
+  <div id="cmdl" role="listbox"></div>
+  <div class="cmdfoot"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span><span><kbd>/</kbd> Suchfeld der Seite</span><span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>6</kbd> Bereiche</span><span><kbd>Esc</kbd> schließen</span></div></dialog>
+
+<dialog id="idlg" class="big"><div id="idet"></div></dialog>
 
 <dialog id="ldlg" style="width:min(560px,calc(100vw - 32px))"><form method="dialog" id="lform">
   <h2 style="margin:0 0 4px">Ordner zusammenführen</h2>
@@ -622,8 +707,25 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
   <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="lcancel">Abbrechen</button><button class="primary" type="submit" id="lgo">🔗 Zusammenführen</button></div>
 </form></dialog>
 
+<section id="v-fm" hidden>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Ordner durchsuchen, Dateien hoch- und herunterladen. Ordner werden als ZIP heruntergeladen. Dateien zum Hochladen einfach in die Liste ziehen. Hochgeladenes in den Downloads (Quelle) sortiert MediaButler danach wie gewohnt.</p></details>
+  <div class="bar"><div class="chips" id="fmroots"></div></div>
+  <div class="bar"><div class="crumbs" id="fmcrumbs"></div><span id="fmcnt" class="sub" style="margin-left:auto"></span></div>
+  <div class="bar"><input type="search" id="fmq" placeholder="🔍 In diesem Ordner suchen" style="flex:1 1 200px">
+    <button id="fmup" class="primary"><svg class="i" aria-hidden="true"><use href="#i-upload"/></svg>Hochladen</button>
+    <details class="menu"><summary class="btn" aria-label="Weitere Aktionen"><svg class="i" aria-hidden="true"><use href="#i-more"/></svg></summary><div>
+      <button id="fmupd"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Ordner hochladen</button><button id="fmmk"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg>Neuer Ordner</button><button id="fmreload"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Neu laden</button></div></details>
+    <input type="file" id="fmfile" multiple hidden><input type="file" id="fmdir" webkitdirectory hidden></div>
+  <div id="fmups" class="card wide" hidden></div>
+  <div class="table"><table>
+    <thead><tr><th class="chk"><input type="checkbox" id="fmall" aria-label="Alle auswählen"></th><th>Name</th><th>Größe</th><th>Geändert</th></tr></thead>
+    <tbody id="fmrows"></tbody></table>
+    <div id="fmempty" class="empty" hidden><div class="big">📂</div><b id="fmemptyt">Ordner ist leer</b><span>Dateien hierher ziehen oder „Hochladen“ wählen.</span></div></div>
+  <div class="selbar" id="fmselbar" hidden><span id="fmsel"></span><button id="fmdl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Herunterladen</button><button id="fmren"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Umbenennen</button><button id="fmdel" class="danger"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button><button id="fmnone" class="ghost">Auswahl aufheben</button></div>
+</section>
+
 <section id="v-ana" hidden>
-  <p class="sub" style="margin-bottom:12px">Welche Video-Codecs liegen bei dir, und wie viel Platz würde H.265 theoretisch sparen? Es werden nur die Kopfdaten der Dateien gelesen, nichts wird verändert.</p>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Welche Video-Codecs liegen bei dir, und wie viel Platz würde H.265 theoretisch sparen? Es werden nur die Kopfdaten der Dateien gelesen, nichts wird verändert.</p></details>
   <div class="bar"><div class="chips" id="ascope"></div></div>
   <div class="bar"><button class="primary" id="astart">🔍 Analyse starten</button><button id="astop" class="danger" hidden>Abbrechen</button><span id="ameta" class="sub"></span></div>
   <div id="anoff" class="banner warn" hidden>⚠️ <span>ffprobe ist nicht installiert. Im Docker-Image ist es enthalten, bitte neu bauen: <code>docker compose up -d --build</code></span></div>
@@ -665,7 +767,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
 
 <section id="v-sched" hidden>
   <div class="card">
-    <header><span class="ico">⏰</span><div><h2>Automatischer Zeitplan</h2><p class="sub">Sortiert und kopiert zu festen Zeiten von allein.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg></span><div><h2>Automatischer Zeitplan</h2><p class="sub">Sortiert und kopiert zu festen Zeiten von allein.</p></div></header>
     <label class="opt"><input type="checkbox" id="en"><span><b>Zeitplan einschalten</b><small>Dateien ohne klare Zuordnung bleiben liegen, bis du sie zuordnest.</small></span></label>
     <label class="l" for="cron">Wann soll es laufen?</label>
     <div class="chips" id="presets" style="margin:6px 0 8px"></div>
@@ -677,7 +779,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <div id="nop" class="banner warn" hidden>⚠️ Einstellungen gehen beim Neustart verloren. Binde ein Volume auf /data ein.</div>
   </div>
   <div class="card">
-    <header><span class="ico">▶️</span><div><h2>Letzter Lauf</h2></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg></span><div><h2>Letzter Lauf</h2></div></header>
     <p id="last" class="sub" style="margin-bottom:10px"></p>
     <button id="runnow">Jetzt alle fertigen Dateien verarbeiten</button><span id="runmsg" class="sub" style="margin-left:8px"></span>
   </div>
@@ -686,12 +788,12 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
 <section id="v-set" hidden>
   <div id="nop2" class="banner warn" hidden>⚠️ <span>Einstellungen gehen beim Neustart verloren. Binde ein Volume auf /data ein.</span></div>
   <div class="card">
-    <header><span class="ico">📦</span><div><h2>Entpacken</h2><p class="sub">Gilt für RAR-, ZIP- und 7z-Archive im Quellordner (Übersicht im Reiter „Entpacken“).</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg></span><div><h2>Entpacken</h2><p class="sub">Gilt für RAR-, ZIP- und 7z-Archive im Quellordner (Übersicht im Reiter „Entpacken“).</p></div></header>
     <label class="opt"><input type="checkbox" id="exauto"><span><b>Automatisch entpacken</b><small>Fertig geladene Archive werden von allein entpackt. Aus: nur per Knopfdruck.</small></span></label>
     <label class="opt"><input type="checkbox" id="exdel"><span><b>Archive nach dem Entpacken löschen</b><small>Alle Teile werden gelöscht, sobald alles fehlerfrei entpackt wurde.</small></span></label>
   </div>
   <div class="card">
-    <header><span class="ico">🗂️</span><div><h2>Verarbeitung</h2><p class="sub">Gilt fürs manuelle Kopieren und für den Zeitplan.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-sliders"/></svg></span><div><h2>Verarbeitung</h2><p class="sub">Gilt fürs manuelle Kopieren und für den Zeitplan.</p></div></header>
     <label class="opt"><input type="checkbox" id="mv"><span><b>Quelle nach dem Kopieren löschen</b><small>Dateien werden verschoben statt kopiert.</small></span></label>
     <label class="opt"><input type="checkbox" id="cu"><span><b>Reste danach aufräumen</b><small>Ordner ohne Medien werden automatisch gelöscht.</small></span></label>
     <label class="opt"><input type="checkbox" id="jf"><span><b>Jellyfin-Benennung</b><small>Ordner und Dateien werden umbenannt: „Titel (Jahr)“ bzw. „Serie/Season 01/Serie S01E02“. Aus: Originalnamen bleiben.</small></span></label>
@@ -706,7 +808,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <div class="bar" style="margin-top:12px"><button class="primary" id="save2">Speichern</button><span id="saved2" class="sub"></span></div>
   </div>
   <div class="card">
-    <header><span class="ico">✈️</span><div><h2>Telegram</h2><p class="sub">Bekomme eine Nachricht, wenn etwas passiert.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-send"/></svg></span><div><h2>Telegram</h2><p class="sub">Bekomme eine Nachricht, wenn etwas passiert.</p></div></header>
     <label class="opt"><input type="checkbox" id="tge"><span><b>Benachrichtigungen einschalten</b></span></label>
     <div class="field">
       <input type="password" id="tgtok" class="mono tok" autocomplete="off" aria-label="Bot-Token">
@@ -732,10 +834,10 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <div class="bar" style="margin-top:12px"><button class="primary" id="tgsave">Speichern</button><button id="tgtest">Test: normal</button><button id="tgtest2">Test: dringend</button><span id="tgmsg" class="sub"></span></div>
   </div>
   <div class="card">
-    <header><span class="ico">📺</span><div><h2>Gemerkte Serien</h2><p class="sub">Eigene Namen, Jahr und TMDB-ID. Im Tab Sortieren auf eine erkannte Serie tippen, um eine anzulegen.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span><div><h2>Gemerkte Serien</h2><p class="sub">Eigene Namen, Jahr und TMDB-ID. Im Tab Sortieren auf eine erkannte Serie tippen, um eine anzulegen.</p></div></header>
     <div id="rules"></div>
   </div>
-    <div class="card wide" id="dlcfg"><header><span class="ico">⬇️</span><div><h2>Downloads</h2><p class="sub">Zielordner, ddownload.com-Zugang und gespeicherte Cookies.</p></div></header>
+    <div class="card wide" id="dlcfg"><header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><div><h2>Downloads</h2><p class="sub">Zielordner, ddownload.com-Zugang und gespeicherte Cookies.</p></div></header>
     <label class="l" for="dl-dir">Zielordner für Downloads (am besten innerhalb des Quellordners, dann sortiert und entpackt MediaButler danach selbst)</label>
     <input id="dl-dir" class="mono" style="width:100%">
     <label class="l" for="dl-par">Gleichzeitige Downloads</label>
@@ -756,7 +858,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <p class="sub" style="margin-top:10px">Click'n'Load: Port <code id="dlcnl">9666</code> veröffentlichen oder das Chrome-Plugin aus dem Ordner <code>chrome-extension/</code> nutzen (leitet Click'n'Load an diesen Server um).</p>
   </div>
 <div class="card">
-    <header><span class="ico">🔎</span><div><h2>Metadaten-Quellen</h2><p class="sub">Zum Suchen von Name, Jahr und ID im Gruppen- und Umbenennen-Dialog. Die ID landet als <code>[tmdbid-…]</code> bzw. <code>[tvdbid-…]</code> im Ordnernamen, so erkennt Jellyfin die Serie sicher.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-search"/></svg></span><div><h2>Metadaten-Quellen</h2><p class="sub">Zum Suchen von Name, Jahr und ID im Gruppen- und Umbenennen-Dialog. Die ID landet als <code>[tmdbid-…]</code> bzw. <code>[tvdbid-…]</code> im Ordnernamen, so erkennt Jellyfin die Serie sicher.</p></div></header>
     <label class="mon"><input type="checkbox" id="mauto"> Neue Titel automatisch abgleichen (eindeutiger Treffer wird übernommen, sonst Meldung)</label>
     <label class="mon"><input type="checkbox" id="mon-tmdb"> TMDB (Filme, Serien)</label>
     <label class="mon"><input type="checkbox" id="mon-tvdb"> TVDB (Serien, Filme)</label>
@@ -770,7 +872,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <div id="mres" class="sub"></div>
   </div>
   <div class="card">
-    <header><span class="ico">⬆️</span><div><h2>Update</h2><p class="sub" id="updsub">Holt die neueste app.py aus GitHub. Danach startet MediaButler neu.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-arrowup"/></svg></span><div><h2>Update</h2><p class="sub" id="updsub">Holt die neueste app.py aus GitHub. Danach startet MediaButler neu.</p></div></header>
     <div id="updwarn" class="banner warn" hidden></div>
     <label class="l" for="updrepo">GitHub-Repo</label>
     <input type="text" id="updrepo" class="mono" placeholder="habobababo/mediabutler" autocomplete="off" autocapitalize="off">
@@ -780,7 +882,7 @@ button.primary{box-shadow:0 3px 12px rgba(139,212,156,.22)}
     <div id="updres" class="sub"></div>
   </div>
   <div class="card">
-    <header><span class="ico">🖥️</span><div><h2>System</h2><p class="sub">Wird in der docker-compose.yml festgelegt.</p></div></header>
+    <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-server"/></svg></span><div><h2>System</h2><p class="sub">Wird in der docker-compose.yml festgelegt.</p></div></header>
     <div id="sysinfo"></div>
   </div>
 </section>
@@ -805,6 +907,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 const fmt=b=>{const u=["B","KB","MB","GB","TB"];let i=0;while(b>=1024&&i<4){b/=1024;i++}return b.toFixed(i?1:0)+" "+u[i]};
 const fdate=t=>{const[a,b]=t.split(" ");const d=a.split("-");return `${d[2]}.${d[1]}.${d[0]} ${b.slice(0,5)}`};
 const ICON={Filme:"🎬",Serien:"📺",Anime:"🌸",Dokus:"🌍"};
+const ICONS=new Proxy({},{get:(_,n)=>`<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`});
 function toast(msg,kind=""){const t=document.createElement("div");t.className="toast "+kind;t.textContent=msg;$("toasts").appendChild(t);setTimeout(()=>t.remove(),kind==="bad"?6000:3200)}
 function setBadge(id,n){const b=$(id);b.hidden=!n;b.textContent=n||""}
 async function api(u,body){
@@ -817,19 +920,27 @@ async function copyText(t,btn){
   toast("Pfad kopiert","ok")}
 
 let view="sort",files=[],cats=[],filter="Alle",hist=[],running=false;
-function show(v){view=v;try{history.replaceState(null,"",v==="sort"?location.pathname+location.search:"#"+v)}catch{}
-  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","lib","ana","sched","set"])$("v-"+s).hidden=s!==v;
-  $("nav").querySelectorAll("button").forEach(b=>{const on=b.dataset.v===v;b.classList.toggle("on",on);if(on)$("vtitle").textContent=b.querySelector(".ic").textContent+" "+b.querySelector(".lbl").textContent});
+const GROUPS={dl:["dl","ext"],run:["run","hist"],lib:["lib","fm","dup","lmatch","ana"],set:["set","sched"]},lastSub={};
+const grpOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||v;
+const scrollPos={};
+function show(v){if(GROUPS[v]&&lastSub[v]&&!GROUPS[v].includes(view))v=lastSub[v];const g=grpOf(v);lastSub[g]=v;scrollPos[view]=window.scrollY;view=v;try{history.replaceState(null,"",v==="sort"?location.pathname+location.search:"#"+v)}catch{}
+  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","lib","fm","ana","sched","set"])$("v-"+s).hidden=s!==v;
+  $("nav").querySelectorAll("button").forEach(b=>{const on=b.dataset.v===g;b.classList.toggle("on",on);b.toggleAttribute("aria-current",on);if(on)$("vtitle").textContent=b.querySelector(".lbl").textContent});
+  document.querySelectorAll(".subtabs").forEach(t=>{const vis=t.dataset.g===g;t.hidden=!vis;t.querySelectorAll("button").forEach(b=>{const on=b.dataset.t===v;b.classList.toggle("on",on);if(on&&vis&&b!==t.firstElementChild)$("vtitle").textContent+=" · "+b.textContent.trim()})});
+  const y=scrollPos[v]||0;window.scrollTo({top:y});if(y)setTimeout(()=>{if(view===v)window.scrollTo({top:y})},350);
   $("go").hidden=v!=="sort";$("dk-dup").hidden=v!=="dup";document.querySelector(".dock .sched").hidden=v==="dup";
-  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,lib:loadLib,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
+  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,lib:loadLib,fm:loadFm,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
 $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{show(b.dataset.v);navOpen(false)});
+document.querySelectorAll(".subtabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll(".status .stat").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="clarify"){filter="Klärung";show("sort");loadFiles()}else show(g)});
 function navOpen(o){document.body.classList.toggle("navopen",o);$("menu").setAttribute("aria-expanded",o)}
 $("menu").onclick=()=>navOpen(true);$("navclose").onclick=()=>navOpen(false);$("scrim").onclick=()=>navOpen(false);
 document.addEventListener("keydown",e=>{if(e.key==="Escape")navOpen(false)});
 try{if(localStorage.getItem("nav_mini")==="1")document.body.classList.add("mini")}catch{}
 const miniSync=()=>{$("navtoggle").textContent=document.body.classList.contains("mini")?"»":"«"};miniSync();
 $("navtoggle").onclick=()=>{const m=document.body.classList.toggle("mini");try{localStorage.setItem("nav_mini",m?"1":"0")}catch{}miniSync()};
-setInterval(()=>{$("menu").toggleAttribute("data-dot",!!document.querySelector("#nav .badge.hot:not([hidden])"))},1500);
+setInterval(()=>{$("menu").toggleAttribute("data-dot",!!document.querySelector("#nav .badge.hot:not([hidden]),.subtabs .badge.hot:not([hidden])"));
+  document.querySelectorAll(".subtabs").forEach(t=>{const b=$("nav").querySelector(`[data-v="${t.dataset.g}"]`);if(b)b.classList.toggle("dot",!!t.querySelector(".badge.hot:not([hidden]),.badge.live:not([hidden])"))})},1500);
 
 
 /* Bibliotheks-Abgleich */
@@ -1147,9 +1258,16 @@ const visible=()=>files.filter(f=>(filter==="Alle"||(filter==="Klärung"?!f.cate
 const catOpts=(first)=>`<option value="">${first}</option>`+cats.map(c=>`<option value="${c}">${ICON[c]} ${c}</option>`).join("");
 function row(f,short,extra="",cls=""){const i=files.indexOf(f),name=short&&f.path.includes("/")?f.path.slice(f.path.indexOf("/")+1):f.path;return `<tr class="${cls}" data-cat="${esc(f.category)}">
    <td class="chk"><input type="checkbox" data-i="${i}" ${checked(f)?"checked":""} aria-label="markieren"></td>
-   <td class="f" title="${esc(f.path)}">${esc(name)}${autoTag(f)?" "+autoTag(f):""}${extra}${dupTags(f)}</td>
+   <td class="f" title="${esc(f.path)}"><div class="fn">${esc(headline(f))}</div><div class="fo">${esc(name)}</div>${autoTag(f)?" "+autoTag(f):""}${extra}${dupTags(f)}</td>
    <td class="c"><select class="cat" data-i="${i}" aria-label="Kategorie">${f.category?"":'<option value="" selected>Kategorie wählen…</option>'}${cats.map(c=>`<option value="${c}" ${c===f.category?"selected":""}>${ICON[c]} ${c}</option>`).join("")}</select></td>
-   <td class="t">${f.category?esc(f.target):'<span class="tag warn">❓ Unklar</span> Wohin gehört das?'}</td><td class="s">${fmt(f.size)}</td></tr>`}
+   <td class="t">${f.category?tgtHtml(f.target):'<span class="tag warn">❓ Unklar</span> Wohin gehört das?'}</td><td class="s">${fmt(f.size)}</td></tr>`}
+// Kopfzeile: erkannter Titel (Serie · S01E02, Film (Jahr)), darunter klein der Originalname
+const pad2=n=>String(n).padStart(2,"0");
+function headline(f){const se=f.series;
+  if(se&&se.name)return`${se.name}${se.year?` (${se.year})`:""} · S${pad2(se.season)}E${pad2(se.ep)}${se.eps&&se.eps.length>1?"–E"+pad2(se.eps[se.eps.length-1]):""}`;
+  if(f.category&&f.target){const p=f.target.split("/");if(p.length>2)return p[1]}
+  const b=f.path.split("/").pop();return b.replace(/\.[^.]+$/,"").replace(/[._]+/g," ")}
+function tgtHtml(t){const i=t.lastIndexOf("/");return`<span class="arr">→</span> ${i>0?`<span class="sub">${esc(t.slice(0,i+1))}</span>`:""}${esc(t.slice(i+1))}`}
 function refreshGroups(){
   $("rows").querySelectorAll("input[data-g]").forEach(c=>{const fs=groups[c.dataset.g];
     c.checked=fs.every(checked);c.indeterminate=fs.some(checked)&&!fs.every(checked)})}
@@ -1372,14 +1490,19 @@ $("cempty").onclick=async()=>{try{const r=await api("/api/leftovers/empty",{});t
 $("creload").onclick=loadClean;
 
 /* Mediathek */
-let lcat="",lib={folders:[],dups:[],queued:[]},lsel=new Set(),ldupOnly=false;
-try{lcat=localStorage.getItem("lib_cat")||""}catch{}
+let lcat="",lib={folders:[],dups:[],queued:[]},lsel=new Set(),ldupOnly=false,lgapOnly=false,lepT,lmode="grid";
+try{lcat=localStorage.getItem("lib_cat")||"";lmode=localStorage.getItem("lib_mode")||"grid"}catch{}
+const ltitle=n=>n.replace(/\s*\[[^\]]*\]/g,"").replace(/\s*\((19|20)\d\d\)\s*$/,"").replace(/[._]+/g," ").trim()||n;
+const lini=n=>ltitle(n).split(/\s+/).filter(w=>/^[\p{L}\d]/u.test(w)).slice(0,2).map(w=>w[0].toUpperCase()).join("");
+const posterURL=(cat,n)=>`/api/library/poster?cat=${encodeURIComponent(cat)}&name=${encodeURIComponent(n)}`;
 async function loadLib(){
   try{const c=await api("/api/library");if(!c.cats.some(x=>x.name===lcat))lcat=(c.cats[0]||{}).name||"";drawCats(c.cats);
-    $("lrows").innerHTML=`<tr><td colspan="4" class="sub">Lese ${esc(lcat)} ein…</td></tr>`;$("lempty").hidden=true;
+    if(lib.cat!==lcat){$("lrows").innerHTML=`<tr><td colspan="5" class="sub">Lese ${esc(lcat)} ein…</td></tr>`;$("lgrid").innerHTML=`<p class="sub">Lese ${esc(lcat)} ein…</p>`}$("libempty").hidden=true;
     if(!lcat){lib={folders:[],dups:[],queued:[]};renderLib();return}
     const want=lcat,r=await api("/api/library?cat="+encodeURIComponent(want));if(want!==lcat)return;
-    lib=r;drawCats(r.cats);const names=new Set(lib.folders.map(f=>f.name));lsel=new Set([...lsel].filter(n=>names.has(n)));renderLib()}
+    lib=r;lib.cat=want;drawCats(r.cats);const names=new Set(lib.folders.map(f=>f.name));lsel=new Set([...lsel].filter(n=>names.has(n)));renderLib();
+    // Folgenlisten werden im Hintergrund geholt: nachladen, solange noch welche offen sind
+    clearTimeout(lepT);if(r.ep_pending>0||r.poster_pending>0)lepT=setTimeout(()=>{if(view==="lib"&&want===lcat)loadLib()},4000)}
   catch(e){toast(e.message,"bad")}}
 function drawCats(cs){
   $("lcats").innerHTML=cs.map(c=>`<button class="chip${c.name===lcat?" on":""}" data-c="${c.known?esc(c.name):"Alle"}" data-n="${esc(c.name)}">${ICON[c.name]||"📁"} ${esc(c.name)} <i>${c.folders}</i></button>`).join("");
@@ -1390,18 +1513,66 @@ function renderLib(){
   $("ldups").innerHTML=lib.dups.length?`<div class="banner warn" style="flex-direction:column;gap:6px">⚠️ <b>${lib.dups.length} mögliche Doppelte in ${esc(lcat)}</b>${lib.dups.map((g,i)=>`<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">${g.map(n=>`<code>${esc(n)}</code>`).join(" + ")} ${g.some(n=>inQ.has(n))?'<span class="tag">⏳ eingereiht</span>':`<button class="chip" data-g="${i}">🔗 Zusammenführen</button>`}</div>`).join("")}</div>`:"";
   $("ldups").querySelectorAll("button").forEach(b=>b.onclick=()=>openMerge(lib.dups[b.dataset.g]));
   const q=$("lq").value.trim().toLowerCase(),qk=q.replace(/[^0-9a-zäöüß]+/g,"");
-  let list=lib.folders.filter(f=>(!ldupOnly||inDup.has(f.name))&&(!q||f.name.toLowerCase().includes(q)||(qk&&f.key.includes(qk))));
+  let list=lib.folders.filter(f=>(!ldupOnly||inDup.has(f.name))&&(!lgapOnly||(f.eps&&f.eps.nmiss>0))&&(!q||f.name.toLowerCase().includes(q)||(qk&&f.key.includes(qk))));
   if(ldupOnly)list.sort((a,b)=>inDup.get(a.name)-inDup.get(b.name)||a.name.localeCompare(b.name));
-  $("ldup").classList.toggle("on",ldupOnly);
-  $("lempty").hidden=list.length>0;$("lemptyt").textContent=ldupOnly?"Keine möglichen Doppelten 🎉":q?"Nichts gefunden":"Keine Ordner";
-  const show=list.slice(0,800);
+  $("ldup").classList.toggle("on",ldupOnly);$("lgap").classList.toggle("on",lgapOnly);$("ltable").classList.toggle("noeps",!lib.folders.some(f=>f.eps));
+  const gaps=lib.folders.filter(f=>f.eps&&f.eps.nmiss>0).length;$("lgap").hidden=!lib.folders.some(f=>f.eps);$("lgap").textContent=`Nur mit Lücken${gaps?" ("+gaps+")":""}`;
+  $("libempty").hidden=list.length>0;$("lgrid").hidden=lmode!=="grid"||!list.length;$("ltable").hidden=lmode==="grid"||!list.length;
+  $("lview").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===lmode));$("lemptyt").textContent=ldupOnly?"Keine möglichen Doppelten 🎉":lgapOnly?"Keine Lücken gefunden 🎉":q?"Nichts gefunden":"Keine Ordner";
+  const show=list.slice(0,800),more=list.length>show.length?`… und ${list.length-show.length} weitere, bitte Suche benutzen`:"";
+  if(lmode==="grid"){
+    $("lgrid").innerHTML=show.map(f=>{const e=f.eps,yr=f.year?f.year:"",info=e?`${e.seasons} Staffel${e.seasons===1?"":"n"} · ${e.eps} Folgen`:`${f.media||f.files} Datei(en) · ${fmt(f.size)}`;
+      const badge=inQ.has(f.name)?'<span class="pbadge">⏳ wird zusammengeführt</span>':inDup.has(f.name)?'<span class="pbadge warn">doppelt?</span>':e&&e.nmiss?`<span class="pbadge warn">${e.nmiss} fehlen</span>`:e&&e.src!=="lokal"?'<span class="pbadge ok">✓ vollständig</span>':"";
+      return`<div class="pcard${lsel.has(f.name)?" sel":""}" data-cat="${esc(lcat)}" data-n="${esc(f.name)}" tabindex="0"><div class="pimg"><span class="pini">${esc(lini(f.name))}</span>${f.poster?`<img loading="lazy" src="${posterURL(lcat,f.name)}" alt="" onerror="this.remove()">`:""}
+        <label class="pchk" title="Auswählen"><input type="checkbox" data-n="${esc(f.name)}"${lsel.has(f.name)?" checked":""}></label>${badge}</div>
+        <div class="pt"><b title="${esc(f.name)}">${esc(ltitle(f.name))}</b><small>${[yr,info].filter(Boolean).join(" · ")}</small></div></div>`}).join("")+(more?`<p class="sub" style="grid-column:1/-1">${more}</p>`:"");
+    $("lgrid").querySelectorAll(".pcard").forEach(c=>{c.onclick=e=>{if(!e.target.closest(".pchk"))openItem(c.dataset.n)};c.onkeydown=e=>{if(e.key==="Enter")openItem(c.dataset.n)}});
+    $("lgrid").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?lsel.add(c.dataset.n):lsel.delete(c.dataset.n);c.closest(".pcard").classList.toggle("sel",c.checked);libCount()});
+    libCount();return}
   $("lrows").innerHTML=show.map(f=>`<tr data-cat="${esc(lcat)}"><td class="chk"><input type="checkbox" data-n="${esc(f.name)}"${lsel.has(f.name)?" checked":""}></td>
-   <td class="f">📁 ${esc(f.name)}${inQ.has(f.name)?' <span class="tag">⏳ wird zusammengeführt</span>':inDup.has(f.name)?' <span class="tag warn">🔁 doppelt?</span>':""}</td>
-   <td class="t">${f.files} Datei(en)${f.media!==f.files?`, ${f.media} Medien`:""}</td><td class="s">${fmt(f.size)}</td></tr>`).join("")
-   +(list.length>show.length?`<tr><td colspan="4" class="sub">… und ${list.length-show.length} weitere, bitte Suche benutzen</td></tr>`:"");
+   <td class="f"><a href="#" class="lopen" data-n="${esc(f.name)}" title="Details anzeigen">📁 ${esc(f.name)}</a>${inQ.has(f.name)?' <span class="tag">⏳ wird zusammengeführt</span>':inDup.has(f.name)?' <span class="tag warn">🔁 doppelt?</span>':""}</td>
+   <td class="t">${epCell(f.eps)}</td><td class="t">${f.files} Datei(en)${f.media!==f.files?`, ${f.media} Medien`:""}</td><td class="s">${fmt(f.size)}</td></tr>`).join("")
+   +(more?`<tr><td colspan="5" class="sub">${more}</td></tr>`:"");
+  $("lrows").querySelectorAll("a.lopen").forEach(a=>a.onclick=e=>{e.preventDefault();openItem(a.dataset.n)});
   $("lrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?lsel.add(c.dataset.n):lsel.delete(c.dataset.n);libCount()});
   libCount()}
-function libCount(){$("lmerge").disabled=lsel.size<2;$("lsel").textContent=lsel.size?`${lsel.size} ausgewählt`:"Mindestens 2 Ordner zum Zusammenführen auswählen"}
+function openFm(cat,name){fmroot="target";fmpath=cat+"/"+name;fmsel.clear();$("fmq").value="";fmSave();show("fm")}
+$("lview").querySelectorAll("button").forEach(b=>b.onclick=()=>{lmode=b.dataset.m;try{localStorage.setItem("lib_mode",lmode)}catch{}renderLib()});
+// Detailansicht eines Titels
+async function openItem(name){
+  const cat=lcat;$("idet").innerHTML=`<p class="sub">Lade ${esc(ltitle(name))}…</p>`;if(!$("idlg").open)$("idlg").showModal();
+  let d;try{d=await api(`/api/library/item?cat=${encodeURIComponent(cat)}&name=${encodeURIComponent(name)}`)}catch(e){$("idet").innerHTML=`<p class="err">${esc(e.message)}</p>`;return}
+  const inf=d.info||{},title=inf.title||ltitle(name),year=inf.year||d.year||"";
+  const meta=[(inf.genres||[]).slice(0,3).join(", "),inf.rating?`★ ${inf.rating}`:"",inf.runtime?`${inf.runtime} min`:""].filter(Boolean).join(" · ");
+  const idTag=d.id?`<span class="tag">${d.id.startsWith("tvdb:")?"TVDB "+esc(d.id.slice(5)):"TMDB "+esc(d.id)}</span>`:'<span class="tag warn" title="Ohne ID gibt es keine Metadaten und nur eine Lückenprüfung. Im Reiter Abgleich lässt sich eine zuordnen.">keine ID</span>';
+  const vids=d.files.filter(f=>f.video).length;
+  let seas="";
+  if(d.seasons&&d.seasons.length){
+    seas=`<h3 class="ih">Staffeln${d.eps&&d.eps.nmiss?` <span class="tag warn">${d.eps.nmiss} fehlen</span>`:d.eps&&d.eps.src!=="lokal"?' <span class="tag ok">✓ vollständig</span>':""} <small class="sub">${d.eps?(d.eps.src==="lokal"?"nur Lücken geprüft":"geprüft mit "+esc(d.eps.src)):""}</small></h3>`+
+      d.seasons.map(x=>{const have=new Set(x.have),n=Math.max(x.total,...x.have,0),cells=[];
+        for(let e=1;e<=n;e++)cells.push(`<i class="${have.has(e)?"h":"m"}" title="S${String(x.s).padStart(2,"0")}E${String(e).padStart(2,"0")} ${have.has(e)?"vorhanden":"fehlt"}">${e}</i>`);
+        const lbl=x.s===0?"Specials":`Staffel ${x.s}`,cnt=x.total?`${x.have.length} / ${x.total}`:`${x.have.length}`;
+        return`<div class="season${x.missing.length?" gap":""}${!x.have.length?" none":""}"><div class="sh"><b>${lbl}</b><span>${x.have.length?cnt:"fehlt ganz"}</span></div>${cells.length?`<div class="eps">${cells.join("")}</div>`:""}</div>`}).join("")}
+  const files=`<details class="ifiles"${d.movie||!d.seasons?" open":""}><summary>Dateien (${d.files.length}${vids&&vids!==d.files.length?`, ${vids} Videos`:""}) · ${fmt(d.size)}</summary>`+
+    d.files.slice(0,500).map(f=>`<div class="if"><span class="mono">${esc(f.path)}</span><span class="sub">${fmt(f.size)}</span></div>`).join("")+(d.files.length>500?`<p class="sub">… ${d.files.length-500} weitere</p>`:"")+`</details>`;
+  $("idet").innerHTML=`<div class="ihead"><div class="pimg" data-cat="${esc(cat)}"><span class="pini">${esc(lini(name))}</span>${d.poster?`<img src="${posterURL(cat,name)}" alt="" onerror="this.remove()">`:""}</div>
+    <div class="iinfo"><h2>${esc(title)}${year?` <small class="sub">(${esc(year)})</small>`:""}</h2>${meta?`<div class="sub">${esc(meta)}</div>`:""}
+      ${inf.plot?`<p class="plot">${esc(inf.plot)}</p>`:""}
+      <div class="chips" style="margin-top:8px">${idTag}<span class="tag">${esc(cat)}</span><span class="tag mono" title="Ordnername">${esc(name)}</span></div>
+      <div class="bar" style="margin:12px 0 0"><button id="iofm">${ICONS.folder}Im Dateimanager</button><button id="iren">${ICONS.edit}Umbenennen</button><button id="iclose" class="ghost" style="margin-left:auto">Schließen</button></div></div>
+    <button class="icon ghost ix" id="ix" aria-label="Schließen">${ICONS.x}</button></div>${seas}${files}`;
+  $("iclose").onclick=$("ix").onclick=()=>$("idlg").close();
+  $("iofm").onclick=()=>{$("idlg").close();openFm(cat,name)};
+  $("iren").onclick=async()=>{const n=prompt("Neuer Ordnername:",name);if(!n||n===name)return;
+    try{await api("/api/fm/rename",{root:"target",path:cat+"/"+name,name:n});toast("Umbenannt","ok");$("idlg").close();loadLib()}catch(e){toast(e.message,"bad")}}}
+$("idlg").addEventListener("click",e=>{if(e.target===$("idlg"))$("idlg").close()});
+function epCell(e){
+  if(!e)return"";
+  const head=`${e.seasons} Staffel${e.seasons===1?"":"n"} · ${e.eps} Folge${e.eps===1?"":"n"}`,src=e.src==="lokal"?"nur Lücken geprüft, keine ID":"geprüft mit "+e.src;
+  if(!e.nmiss)return`${head}<br><span class="tag${e.src==="lokal"?"":" ok"}" title="${esc(src)}">✓ ${e.src==="lokal"?"keine Lücken":"vollständig"}</span>${e.ended?' <span class="tag">abgeschlossen</span>':""}`;
+  const m=e.missing||[],more=m.length>6?` … +${m.length-6}`:"";
+  return`${head}<br><span class="tag warn" title="${esc(src+"\nFehlt: "+m.join(", "))}">⚠️ ${e.nmiss} fehlen</span><div class="gpath">${esc(m.slice(0,6).join(", "))}${more}</div>`}
+function libCount(){$("lselbar").hidden=!lsel.size;$("lmerge").disabled=lsel.size<2;$("lsel").textContent=`${lsel.size} ausgewählt`+(lsel.size<2?" · zum Zusammenführen mindestens 2":"")}
 let lcur=[];
 function openMerge(names){
   lcur=names.slice();const fs=lcur.map(n=>lib.folders.find(f=>f.name===n)||{name:n,files:0,size:0});
@@ -1425,8 +1596,136 @@ $("lcancel").onclick=()=>$("ldlg").close();
 $("lmerge").onclick=()=>openMerge([...lsel]);
 $("lnone").onclick=()=>{lsel.clear();renderLib()};
 $("ldup").onclick=()=>{ldupOnly=!ldupOnly;renderLib()};
+$("lgap").onclick=()=>{lgapOnly=!lgapOnly;renderLib()};
 $("lq").addEventListener("input",renderLib);
 $("lreload").onclick=loadLib;
+
+/* Dateien */
+let fmroot="target",fmpath="",fm={entries:[],roots:[]},fmsel=new Set(),fmups=[],fmBusy=false;
+try{const x=JSON.parse(localStorage.getItem("fm_loc")||"null");if(x){fmroot=x.r;fmpath=x.p}}catch{}
+const fmJoin=n=>fmpath?fmpath+"/"+n:n;
+const fmURL=(n,inline)=>`/api/fm/download?root=${fmroot}&path=${encodeURIComponent(fmJoin(n))}${inline?"&inline=1":""}`;
+const FMIC={mkv:"🎞️",mp4:"🎞️",avi:"🎞️",m4v:"🎞️",mov:"🎞️",ts:"🎞️",wmv:"🎞️",srt:"💬",ass:"💬",sub:"💬",nfo:"📝",txt:"📝",jpg:"🖼️",jpeg:"🖼️",png:"🖼️",webp:"🖼️",rar:"📦",zip:"📦","7z":"📦",mp3:"🎵",flac:"🎵",part:"⏳",mbdl:"⏳"};
+const fmExt=n=>(n.match(/\.([^.]+)$/)||[,""])[1].toLowerCase();
+const fmView=n=>/^(mp4|m4v|webm|mov|jpg|jpeg|png|webp|gif|txt|nfo|srt|pdf|mp3)$/.test(fmExt(n));
+async function loadFm(){
+  try{const want=fmroot+"|"+fmpath,r=await api(`/api/fm/list?root=${fmroot}&path=${encodeURIComponent(fmpath)}`);
+    if(want!==fmroot+"|"+fmpath)return;fm=r;fmpath=r.path;const names=new Set(r.entries.map(e=>e.name));fmsel=new Set([...fmsel].filter(n=>names.has(n)));renderFm()}
+  catch(e){toast(e.message,"bad");if(fmpath){fmpath=fmpath.split("/").slice(0,-1).join("/");fmSave();loadFm()}}}
+function fmSave(){try{localStorage.setItem("fm_loc",JSON.stringify({r:fmroot,p:fmpath}))}catch{}}
+function fmGo(root,p){if(root!==fmroot||p!==fmpath){fmroot=root;fmpath=p;fmsel.clear();$("fmq").value="";fmSave()}loadFm()}
+function renderFm(){
+  $("fmroots").innerHTML=fm.roots.map(x=>`<button class="chip${x.id===fmroot?" on":""}" data-c="Alle" data-r="${x.id}" title="${esc(x.path)}">${x.id==="target"?"📚":"⬇️"} ${esc(x.label)}</button>`).join("");
+  $("fmroots").querySelectorAll("button").forEach(b=>b.onclick=()=>fmGo(b.dataset.r,""));
+  const parts=fmpath?fmpath.split("/"):[];
+  $("fmcrumbs").innerHTML=`<button data-p="" title="Oberste Ebene" aria-label="Oberste Ebene"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>${esc((fm.roots.find(x=>x.id===fmroot)||{}).label||"")}</button>`+parts.map((x,i)=>`<span>/</span><button data-p="${esc(parts.slice(0,i+1).join("/"))}">${esc(x)}</button>`).join("");
+  $("fmcrumbs").querySelectorAll("button").forEach(b=>b.onclick=()=>fmGo(fmroot,b.dataset.p));
+  const q=$("fmq").value.trim().toLowerCase(),list=fm.entries.filter(e=>!q||e.name.toLowerCase().includes(q)),show=list.slice(0,1500);
+  const up=fmpath?`<tr><td></td><td class="f" colspan="3"><a href="#" data-up="1" class="dir">⬆️ ..</a></td></tr>`:"";
+  $("fmrows").innerHTML=up+show.map(e=>`<tr><td class="chk"><input type="checkbox" data-n="${esc(e.name)}"${fmsel.has(e.name)?" checked":""}></td>
+    <td class="f">${e.dir?`<a href="#" class="dir" data-d="${esc(e.name)}">📁 ${esc(e.name)}</a>`:`<a href="${fmURL(e.name)}" download>${FMIC[fmExt(e.name)]||"📄"} ${esc(e.name)}</a>${fmView(e.name)?` <a href="${fmURL(e.name,1)}" target="_blank" rel="noopener" title="Im Browser öffnen">👁️</a>`:""}`}${e.link?' <span class="tag">↪ Link</span>':""}</td>
+    <td class="s">${e.dir?"":fmt(e.size)}</td><td class="s">${e.mtime?new Date(e.mtime*1000).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"}):""}</td></tr>`).join("")
+    +(list.length>show.length?`<tr><td colspan="4" class="sub">… und ${list.length-show.length} weitere, bitte Suche benutzen</td></tr>`:"");
+  $("fmrows").querySelectorAll("a[data-d]").forEach(a=>a.onclick=e=>{e.preventDefault();fmGo(fmroot,fmJoin(a.dataset.d))});
+  const u=$("fmrows").querySelector("a[data-up]");if(u)u.onclick=e=>{e.preventDefault();fmGo(fmroot,parts.slice(0,-1).join("/"))};
+  $("fmrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?fmsel.add(c.dataset.n):fmsel.delete(c.dataset.n);fmCount()});
+  $("fmempty").hidden=list.length>0;$("fmemptyt").textContent=q?"Nichts gefunden":"Ordner ist leer";
+  fmCount()}
+function fmCount(){const n=fmsel.size;$("fmselbar").hidden=!n;$("fmren").disabled=n!==1;
+  $("fmall").checked=n>0&&n===fm.entries.length;
+  const sz=fm.entries.filter(e=>fmsel.has(e.name)&&!e.dir).reduce((a,e)=>a+e.size,0);
+  $("fmsel").textContent=`${n} ausgewählt${sz?" · "+fmt(sz):""}`;$("fmcnt").textContent=`${fm.entries.length} Einträge`}
+$("fmnone").onclick=()=>{fmsel.clear();renderFm()};
+document.querySelectorAll("details.menu").forEach(d=>{d.addEventListener("click",e=>{if(e.target.closest("button"))d.open=false})});
+document.addEventListener("click",e=>document.querySelectorAll("details.menu[open]").forEach(d=>{if(!d.contains(e.target))d.open=false}));
+$("fmall").onchange=()=>{fmsel=$("fmall").checked?new Set(fm.entries.map(e=>e.name)):new Set();renderFm()};
+$("fmq").addEventListener("input",renderFm);
+$("fmreload").onclick=loadFm;
+$("fmdl").onclick=()=>{let i=0;for(const n of fmsel){const a=document.createElement("a");a.href=fmURL(n);a.download="";document.body.appendChild(a);setTimeout(()=>{a.click();a.remove()},i++*400)}};
+$("fmmk").onclick=async()=>{const n=prompt("Name des neuen Ordners:");if(!n)return;
+  try{await api("/api/fm/mkdir",{root:fmroot,path:fmpath,name:n});toast("Ordner angelegt","ok");loadFm()}catch(e){toast(e.message,"bad")}};
+$("fmren").onclick=async()=>{const old=[...fmsel][0],n=prompt("Neuer Name:",old);if(!n||n===old)return;
+  try{await api("/api/fm/rename",{root:fmroot,path:fmJoin(old),name:n});fmsel.clear();toast("Umbenannt","ok");loadFm()}catch(e){toast(e.message,"bad")}};
+$("fmdel").onclick=async()=>{const l=[...fmsel],dirs=fm.entries.filter(e=>e.dir&&fmsel.has(e.name)).length;
+  if(!confirm(`${l.length} Eintrag/Einträge endgültig löschen?${dirs?`\n\nDarunter ${dirs} Ordner mit ihrem gesamten Inhalt!`:""}\n\n${l.slice(0,15).join("\n")}${l.length>15?"\n…":""}`))return;
+  try{const r=await api("/api/fm/delete",{root:fmroot,paths:l.map(fmJoin)});fmsel.clear();
+    r.errors&&r.errors.length?toast(`${r.deleted} gelöscht, ${r.errors.length} Fehler: ${r.errors[0]}`,"bad"):toast(`${r.deleted} gelöscht`,"ok");loadFm()}
+  catch(e){toast(e.message,"bad")}};
+// Hochladen: nacheinander per XHR (Fortschritt), Rohdaten im Body
+$("fmup").onclick=()=>$("fmfile").click();$("fmupd").onclick=()=>$("fmdir").click();
+$("fmfile").onchange=e=>{fmQueue([...e.target.files].map(f=>({f,name:f.name})));e.target.value=""};
+$("fmdir").onchange=e=>{fmQueue([...e.target.files].map(f=>({f,name:f.webkitRelativePath||f.name})));e.target.value=""};
+function fmQueue(items){if(!items.length)return;for(const it of items)fmups.push({...it,root:fmroot,path:fmpath,done:0,state:"wartet"});drawUps();if(!fmBusy)fmNext()}
+function drawUps(){const act=fmups.filter(u=>u.state==="wartet"||u.state==="läuft").length;setBadge("nfm",act);
+  $("fmups").hidden=!fmups.length;
+  $("fmups").innerHTML=`<div class="row"><b>⬆️ Hochladen: ${fmups.filter(u=>u.state==="fertig").length} von ${fmups.length} fertig</b>${act?"":'<button id="fmupclr" class="chip">Liste leeren</button>'}</div>`+
+    fmups.slice(-30).map(u=>`<div class="fmup"><span class="mono" style="word-break:break-all">${esc(u.name)}</span><span class="sub">${u.state==="läuft"?Math.round(u.done/(u.f.size||1)*100)+" %":u.state==="fehler"?"❌ "+esc(u.err):u.state==="fertig"?"✅ "+fmt(u.f.size):u.state}</span>${u.state==="läuft"?`<div class="prog thin"><i style="width:${(u.done/(u.f.size||1)*100).toFixed(1)}%"></i></div>`:""}</div>`).join("");
+  const c=$("fmupclr");if(c)c.onclick=()=>{fmups=[];drawUps()}}
+function fmSend(u,overwrite){return new Promise(res=>{const x=new XMLHttpRequest();
+  x.open("POST",`/api/fm/upload?root=${u.root}&path=${encodeURIComponent(u.path)}&name=${encodeURIComponent(u.name)}${overwrite?"&overwrite=1":""}`);
+  x.setRequestHeader("Content-Type","application/octet-stream");
+  let t=0;x.upload.onprogress=e=>{u.done=e.loaded;if(Date.now()-t>300){t=Date.now();drawUps()}};
+  x.onload=()=>{let j={};try{j=JSON.parse(x.responseText)}catch{}res({code:x.status,j})};x.onerror=()=>res({code:0,j:{error:"Verbindung abgebrochen"}});x.send(u.f)})}
+async function fmNext(){const u=fmups.find(x=>x.state==="wartet");if(!u){fmBusy=false;drawUps();if(view==="fm")loadFm();return}
+  fmBusy=true;u.state="läuft";drawUps();
+  let r=await fmSend(u,false);
+  if(r.code===409&&r.j.exists&&confirm(`"${u.name}" gibt es schon. Ersetzen?`)){u.done=0;r=await fmSend(u,true)}
+  if(r.code===200)u.state="fertig";else{u.state="fehler";u.err=r.j.error||("Fehler "+r.code)}
+  if(view==="fm"&&u.root===fmroot&&u.path===fmpath&&r.code===200&&!fmups.some(x=>x.state==="wartet"))loadFm();
+  fmNext()}
+window.addEventListener("beforeunload",e=>{if(fmBusy){e.preventDefault();e.returnValue=""}});
+// Ziehen und Ablegen (auch Ordner)
+async function fmWalk(entry,pre,out){
+  if(entry.isFile){await new Promise(r=>entry.file(f=>{out.push({f,name:pre+f.name});r()},r))}
+  else if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const e of batch)await fmWalk(e,pre+entry.name+"/",out)}while(batch.length)}}
+const fmv=$("v-fm");
+fmv.addEventListener("dragover",e=>{if([...e.dataTransfer.types].includes("Files")){e.preventDefault();fmv.classList.add("drop")}});
+fmv.addEventListener("dragleave",e=>{if(!fmv.contains(e.relatedTarget))fmv.classList.remove("drop")});
+fmv.addEventListener("drop",async e=>{e.preventDefault();fmv.classList.remove("drop");const out=[],its=[...e.dataTransfer.items].map(i=>i.webkitGetAsEntry&&i.webkitGetAsEntry());
+  if(its.every(Boolean)){for(const it of its)await fmWalk(it,"",out)}else for(const f of e.dataTransfer.files)out.push({f,name:f.name});fmQueue(out)});
+
+
+/* Suchen und springen (Strg+K) */
+const CMDS=()=>{const out=[],sub={};
+  document.querySelectorAll(".subtabs").forEach(t=>t.querySelectorAll("button").forEach((b,i)=>{sub[b.dataset.t]=i?b.textContent.trim():""}));
+  $("nav").querySelectorAll("button").forEach(b=>{const g=b.dataset.v,l=b.querySelector(".lbl").textContent;
+    for(const v of(GROUPS[g]||[g]))out.push({k:"Bereich",t:sub[v]?`${l} › ${sub[v]}`:l,ic:"",run:()=>show(v)})});
+  const act=(t,fn,cond=true)=>{if(cond)out.push({k:"Aktion",t,run:fn})};
+  act("Ausgewählte Dateien kopieren",()=>{show("sort");setTimeout(()=>$("go").click(),300)},!$("go").disabled);
+  act("Dateiliste neu einlesen",()=>{show("sort");$("reload").click()});
+  act("Links für Downloads einfügen",()=>{show("dl");setTimeout(()=>$("dlin").focus(),300)});
+  act("Dateien hochladen (Downloads)",()=>{fmroot="source";fmpath="";fmSave();show("fm");setTimeout(()=>$("fmfile").click(),300)});
+  act("Duplikate suchen",()=>{show("dup");setTimeout(()=>$("dstart").click(),300)});
+  act("Bibliothek abgleichen",()=>{show("lmatch");setTimeout(()=>$("lstart").click(),300)});
+  act("Codec-Analyse starten",()=>{show("ana");setTimeout(()=>$("astart").click(),300)});
+  act("Mediathek: nur Serien mit Lücken",()=>{show("lib");lgapOnly=true;renderLib()});
+  act("Auf Updates prüfen",()=>$("fupd").click());
+  act("Seitenleiste ein- oder ausklappen",()=>$("navtoggle").click());
+  (cmdNames||[]).forEach(f=>{const y=(f.name.match(/\((19|20)\d\d\)/)||[""])[0];out.push({k:f.cat,t:ltitle(f.name)+(y?" "+y:""),s:f.name,title:1,run:async()=>{
+    if(lcat!==f.cat){lcat=f.cat;try{localStorage.setItem("lib_cat",lcat)}catch{}}show("lib");openItem(f.name)}})});
+  return out};
+let cmdList=[],cmdSel=0,cmdNames=null,cmdNamesT=0;
+function cmdOpen(){$("cmdq").value="";cmdDraw();$("cmdk").showModal();$("cmdq").focus();
+  if(Date.now()-cmdNamesT>60000){cmdNamesT=Date.now();api("/api/library/names").then(r=>{cmdNames=r.items;if($("cmdk").open)cmdDraw()}).catch(()=>{})}}
+function cmdDraw(){const q=$("cmdq").value.trim().toLowerCase(),words=q.split(/\s+/).filter(Boolean);
+  const all=CMDS(),score=c=>{const t=(c.t+" "+(c.s||"")+" "+c.k).toLowerCase();if(!words.every(w=>t.includes(w)))return-1;return(c.t.toLowerCase().startsWith(words[0]||"")?2:0)+(c.k==="Bereich"?1:0)};
+  cmdList=all.map(c=>[score(c),c]).filter(x=>x[0]>=0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(c=>q||!c.title).slice(0,40);cmdSel=0;
+  $("cmdl").innerHTML=cmdList.length?cmdList.map((c,i)=>`<div class="cmd${i===cmdSel?" on":""}" role="option" data-i="${i}"><span>${esc(c.t)}</span><small>${esc(c.k)}</small></div>`).join(""):'<p class="sub" style="padding:10px 12px">Nichts gefunden</p>';
+  $("cmdl").querySelectorAll(".cmd").forEach(d=>{d.onclick=()=>cmdRun(+d.dataset.i);d.onmousemove=()=>{if(cmdSel!==+d.dataset.i){cmdSel=+d.dataset.i;cmdMark()}}})}
+function cmdMark(){$("cmdl").querySelectorAll(".cmd").forEach((d,i)=>d.classList.toggle("on",i===cmdSel));const o=$("cmdl").querySelector(".cmd.on");if(o)o.scrollIntoView({block:"nearest"})}
+function cmdRun(i){const c=cmdList[i];if(!c)return;$("cmdk").close();navOpen(false);c.run()}
+$("cmdq").addEventListener("input",cmdDraw);
+$("cmdq").addEventListener("keydown",e=>{if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();cmdSel=(cmdSel+(e.key==="ArrowDown"?1:-1)+cmdList.length)%Math.max(1,cmdList.length);cmdMark()}
+  else if(e.key==="Enter"){e.preventDefault();cmdRun(cmdSel)}});
+$("cmdk").addEventListener("click",e=>{if(e.target===$("cmdk"))$("cmdk").close()});
+$("cmdopen").onclick=cmdOpen;$("cmdopen2").onclick=cmdOpen;
+document.addEventListener("keydown",e=>{
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("cmdk").open?$("cmdk").close():cmdOpen();return}
+  const t=e.target instanceof Element?e.target:document.body;
+  if(dlgOpen()||t.closest("input,select,textarea,[contenteditable]"))return;
+  const dg=(e.code||"").match(/^(?:Digit|Numpad)([1-6])$/);
+  if(e.altKey&&dg){const b=$("nav").querySelectorAll("button")[+dg[1]-1];if(b){e.preventDefault();show(b.dataset.v)}return}
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey){const sec=$("v-"+view),inp=sec&&sec.querySelector("input[type=search]");if(inp){e.preventDefault();inp.focus();inp.select()}}});
 
 /* Analyse */
 let ascope="target",ares=null,ashow=100,afilter="Alle",anaWas=false,atimer,P={h264:40,old:60};
@@ -1524,9 +1823,20 @@ const collect=()=>({enabled:$("en").checked,cron:$("cron").value,move_after:$("m
   tg_enabled:$("tge").checked,tg_token:$("tgtok").value,tg_chat:$("tgchat").value,tg_start:$("tgs").checked,tg_done:$("tgd").checked,tg_unclear:$("tgu").checked,
   tg_new:$("tgn").checked,tg_progress:$("tgp").checked,tg_errors:$("tgr").checked,tg_silent:$("tgq").checked,public_url:$("puburl").value});
 async function saveAll(out){for(const id of["saved","saved2","tgmsg"])$(id).textContent="";try{
-  const s=await api("/api/settings",collect());nextList(s.next,s.error);tokHint(s.tg_token_set);toast("Gespeichert","ok");poll()}
+  const s=await api("/api/settings",collect());nextList(s.next,s.error);tokHint(s.tg_token_set);
+  document.querySelectorAll("#save,#save2,#tgsave").forEach(b=>b.classList.remove("dirty"));out.innerHTML='<span class="okc">✓ Gespeichert</span>';setTimeout(()=>{if(out.textContent==="✓ Gespeichert")out.textContent=""},4000);poll()}
   catch(e){out.textContent=e.message;toast(e.message,"bad")}}
-$("save").onclick=()=>saveAll($("saved"));$("save2").onclick=()=>saveAll($("saved2"));$("tgsave").onclick=()=>saveAll($("tgmsg"));
+$("save").onclick=()=>saveAll($("saved"));
+document.addEventListener("click",e=>{const b=e.target.closest(".eact button");if(!b)return;
+  if(b.dataset.go){if(b.dataset.go==="fm"){fmroot="source";fmpath="";fmSave()}show(b.dataset.go)}
+  if(b.dataset.focus){const el=$(b.dataset.focus);el.scrollIntoView({behavior:"smooth",block:"center"});el.focus()}});
+// Ungespeicherte Änderungen am Speichern-Knopf der Karte anzeigen
+document.querySelectorAll("#save,#save2,#tgsave").forEach(b=>{const c=b.closest(".card");if(c)c.addEventListener("input",e=>{if(!e.target.closest("button"))b.classList.add("dirty")})});
+// Sprungleiste zu den Abschnitten der Einstellungen
+(()=>{const sec=$("v-set"),nav=document.createElement("nav");nav.className="jump";nav.setAttribute("aria-label","Abschnitte");
+  sec.querySelectorAll(".card>header h2").forEach((h,i)=>{const c=h.closest(".card");c.id=c.id||"set-"+i;const b=document.createElement("button");b.className="chip";
+    b.innerHTML=(h.closest("header").querySelector(".ico")||{innerHTML:""}).innerHTML+esc(h.textContent);b.onclick=()=>c.scrollIntoView({behavior:"smooth",block:"start"});nav.appendChild(b)});
+  sec.prepend(nav)})();$("save2").onclick=()=>saveAll($("saved2"));$("tgsave").onclick=()=>saveAll($("tgmsg"));
 async function sendTest(urgent){$("tgmsg").textContent="Sende…";
   try{await api("/api/telegram/test",{token:$("tgtok").value,chat:$("tgchat").value,urgent});$("tgmsg").textContent="";toast(urgent?"Dringender Test gesendet":"Test gesendet","ok")}
   catch(e){$("tgmsg").textContent="";toast("Telegram: "+e.message,"bad")}}
@@ -1769,11 +2079,11 @@ $("fupd").onclick=async()=>{const b=$("fupd");b.disabled=true;
   b.disabled=false};
 setTimeout(()=>updProbe(true),4000);setInterval(()=>updProbe(true),6*3600*1000);
 
-const HV={dl:"dl",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",lib:"lib",ana:"ana",sched:"sched",set:"set"};
+const HV={dl:"dl",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",lib:"lib",fm:"fm",ana:"ana",sched:"sched",set:"set"};
 function route(){const h=location.hash.slice(1);if(h==="clarify")filter="Klärung";show(HV[h]||"sort")}
 window.addEventListener("hashchange",route);
 const dockEl=document.querySelector(".dock");
-new ResizeObserver(()=>{document.querySelector("main").style.paddingBottom=dockEl.offsetHeight+24+"px"}).observe(dockEl);
+new ResizeObserver(()=>{document.querySelector("main").style.paddingBottom=dockEl.offsetHeight+24+"px";document.documentElement.style.setProperty("--dockh",dockEl.offsetHeight+"px")}).observe(dockEl);
 route();poll();
 api("/api/history").then(r=>{setBadge("nh",r.items.length);$("st-hist").textContent=r.items.length});
 api("/api/leftovers").then(r=>setBadge("nc",r.dirs.length));

@@ -27,12 +27,15 @@ type libCat struct {
 }
 
 type libDir struct {
-	Name  string `json:"name"`
-	Key   string `json:"key"`
-	Year  string `json:"year"`
-	Files int    `json:"files"`
-	Media int    `json:"media"`
-	Size  int64  `json:"size"`
+	Name   string `json:"name"`
+	Key    string `json:"key"`
+	Year   string `json:"year"`
+	Files  int    `json:"files"`
+	Media  int    `json:"media"`
+	Size   int64  `json:"size"`
+	ID     string `json:"id,omitempty"`     // TMDB-Zahl oder "tvdb:123"
+	Eps    *epGap `json:"eps,omitempty"`    // Serien: Staffeln, Folgen, Lücken
+	Poster bool   `json:"poster,omitempty"` // Bild im Ordner oder geladen
 }
 
 type mergeResult struct {
@@ -113,15 +116,36 @@ func (a *App) libPath(cat string, name ...string) (string, error) {
 func libKey(name string) string { return skey(reLibTags.ReplaceAllString(name, "")) }
 
 func dirStats(p string) (files, media int, size int64) {
-	filepath.WalkDir(p, func(_ string, d fs.DirEntry, err error) error {
+	r := dirScan(p, nil)
+	return r.files, r.media, r.size
+}
+
+type scanRes struct {
+	files, media int
+	size         int64
+	eps          bool   // Folgen erkannt
+	poster       string // Bild im Ordner selbst (poster.jpg, folder.jpg …)
+}
+
+// dirScan zählt Dateien, Medien und Größe; mit have werden auch Staffel/Folge der Videos gesammelt.
+func dirScan(p string, have epHave) (r scanRes) {
+	filepath.WalkDir(p, func(fp string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
 			return nil
 		}
 		if i, e := d.Info(); e == nil {
-			files++
-			size += i.Size()
-			if videoExt[lowerExt(d.Name())] {
-				media++
+			r.files++
+			r.size += i.Size()
+			if ext := lowerExt(d.Name()); videoExt[ext] {
+				r.media++
+				if have != nil && !subExt[ext] && !reSample.MatchString(d.Name()) {
+					if s, l, ok := epFromName(d.Name()); ok {
+						have.add(s, l)
+						r.eps = true
+					}
+				}
+			} else if r.poster == "" && filepath.Dir(fp) == p && rePoster.MatchString(d.Name()) {
+				r.poster = fp
 			}
 		}
 		return nil
@@ -148,6 +172,12 @@ func (a *App) libDirs(cat string) ([]libDir, [][]string, error) {
 			dirs = append(dirs, libDir{Name: e.Name(), Key: libKey(e.Name()), Year: y})
 		}
 	}
+	series := libKind(cat) != "movie"
+	items := a.lmLoad().Items // ID aus dem Bibliothek-Abgleich, wenn der Ordnername keine hat
+	pk := posterKind(cat)
+	for i := range dirs {
+		dirs[i].ID = a.folderID(cat, dirs[i].Name, items)
+	}
 	sort.Slice(dirs, func(i, j int) bool { return strings.ToLower(dirs[i].Name) < strings.ToLower(dirs[j].Name) })
 	var wg sync.WaitGroup
 	sem := make(chan struct{}, 8) // NFS: parallel zählen
@@ -156,7 +186,22 @@ func (a *App) libDirs(cat string) ([]libDir, [][]string, error) {
 		go func(d *libDir) {
 			defer wg.Done()
 			sem <- struct{}{}
-			d.Files, d.Media, d.Size = dirStats(filepath.Join(root, d.Name))
+			var have epHave
+			if series {
+				have = epHave{}
+			}
+			sr := dirScan(filepath.Join(root, d.Name), have)
+			d.Files, d.Media, d.Size = sr.files, sr.media, sr.size
+			d.Poster = sr.poster != "" || (d.ID != "" && exists(a.posterCache(pk, d.ID)))
+			if sr.eps {
+				var off *epOff
+				if d.ID != "" {
+					if o := a.epGet(d.ID); o != nil && o.Err == "" {
+						off = o
+					}
+				}
+				d.Eps = epGaps(have, off)
+			}
 			<-sem
 		}(&dirs[i])
 	}
@@ -494,7 +539,21 @@ func (a *App) libRoutes(get, post func(string, http.HandlerFunc)) {
 			for n := range a.queuedMerge(cat) {
 				queued = append(queued, n)
 			}
+			var ids []string
+			for _, d := range dirs {
+				if d.Eps != nil && d.ID != "" {
+					ids = append(ids, d.ID)
+				}
+			}
 			out["folders"], out["dups"], out["queued"] = dirs, dups, queued
+			out["ep_pending"] = a.epFetchLater(ids)
+			var pj []posterJob
+			for _, d := range dirs {
+				if !d.Poster && d.ID != "" {
+					pj = append(pj, posterJob{posterKind(cat), d.ID})
+				}
+			}
+			out["poster_pending"] = a.posterFetchLater(pj)
 		}
 		js(w, 200, out)
 	})

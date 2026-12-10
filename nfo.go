@@ -113,14 +113,7 @@ func (a *App) nfoDetails(id string, movie bool) nfoInfo {
 		if movie {
 			kind = "movie"
 		}
-		p := url.Values{"language": {"de-DE"}}
-		hdr := map[string]string{}
-		if len(c.tmdb) > 40 {
-			hdr["Authorization"] = "Bearer " + c.tmdb
-		} else {
-			p.Set("api_key", c.tmdb)
-		}
-		j, err := httpJSON(tmdbAPI+"/"+kind+"/"+url.PathEscape(id)+"?"+p.Encode(), nil, hdr)
+		j, err := tmdbGet(kind+"/"+url.PathEscape(id), url.Values{"language": {"de-DE"}, "append_to_response": {"external_ids"}}, c.tmdb)
 		if err != nil {
 			return n
 		}

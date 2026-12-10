@@ -26,6 +26,7 @@ var (
 	reSeasonT  = regexp.MustCompile(`^Season \d+$`)
 	reEPS      = regexp.MustCompile(`[Ss](\d{1,2})[Ee](\d{1,3})((?:-[Ee]\d{1,3})*)`)
 	reEpTail   = regexp.MustCompile(`[Ee](\d{1,3})`)
+	reSlashes  = regexp.MustCompile(`[\\/]+`)
 )
 
 const chunkSize = 4 * 1024 * 1024
@@ -79,8 +80,12 @@ type App struct {
 	scanDue  bool
 	scanPath map[string]bool
 
-	diskT time.Time
-	diskV map[string]any
+	eps     epStore
+	posters posterQueue
+	detail  detailCache
+	diskMu  sync.Mutex
+	diskT   time.Time
+	diskV   map[string]any
 }
 
 type jobState struct {
@@ -207,7 +212,7 @@ func (a *App) targetFor(rel, cat string) string {
 
 func cleanFolder(s string) ([]string, error) {
 	var parts []string
-	for _, y := range regexp.MustCompile(`[\\/]+`).Split(strings.TrimSpace(s), -1) {
+	for _, y := range reSlashes.Split(strings.TrimSpace(s), -1) {
 		if x := safe(y); x != "" {
 			parts = append(parts, x)
 		}
@@ -860,6 +865,8 @@ func (a *App) cleanupLeftovers() int {
 // ---------- Datenträger ----------
 
 func (a *App) diskInfo() map[string]any {
+	a.diskMu.Lock()
+	defer a.diskMu.Unlock()
 	if time.Since(a.diskT) < 20*time.Second {
 		return a.diskV
 	}

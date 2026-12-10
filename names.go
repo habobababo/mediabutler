@@ -225,7 +225,7 @@ type epInfo struct {
 
 func epsFromTail(first string, tail string) []int {
 	out := []int{atoi(first)}
-	for _, m := range regexp.MustCompile(`[Ee](\d{1,3})`).FindAllStringSubmatch(tail, -1) {
+	for _, m := range reEpTail.FindAllStringSubmatch(tail, -1) {
 		out = append(out, atoi(m[1]))
 	}
 	return out
