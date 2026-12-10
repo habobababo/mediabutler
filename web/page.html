@@ -441,6 +441,8 @@ kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--l
 .cmd small{color:var(--muted);font-size:12px;white-space:nowrap}.cmd.on{background:color-mix(in srgb,var(--brand) 16%,transparent)}
 .cmdfoot{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.cmdfoot kbd{margin-right:2px}
 @media (pointer:coarse){.cmdfoot{display:none}}
+.rbox{margin-top:6px;color:inherit;font-size:inherit}.rbox>summary{color:var(--ink);font-weight:600;padding:6px 0}.rbox.none>summary{color:var(--muted);font-weight:500;pointer-events:none;list-style:none}
+.rbox #rq{width:100%;margin:6px 0 4px}.rbox #rules{max-height:420px;overflow:auto;padding-right:4px}
 .eact{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 /* Einstellungen: Sprungleiste, ungespeichert */
 .jump{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;background:var(--bg);padding:6px 0 10px;margin-bottom:6px}
@@ -835,7 +837,9 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
   </div>
   <div class="card">
     <header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg></span><div><h2>Gemerkte Serien</h2><p class="sub">Eigene Namen, Jahr und TMDB-ID. Im Tab Sortieren auf eine erkannte Serie tippen, um eine anzulegen.</p></div></header>
-    <div id="rules"></div>
+    <details class="rbox" id="rbox"><summary id="rsum">Gemerkte Serien</summary>
+      <input type="search" id="rq" placeholder="Gemerkte Serien durchsuchen" autocomplete="off" hidden>
+      <div id="rules"></div></details>
   </div>
     <div class="card wide" id="dlcfg"><header><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg></span><div><h2>Downloads</h2><p class="sub">Zielordner, ddownload.com-Zugang und gespeicherte Cookies.</p></div></header>
     <label class="l" for="dl-dir">Zielordner für Downloads (am besten innerhalb des Quellordners, dann sortiert und entpackt MediaButler danach selbst)</label>
@@ -1227,9 +1231,13 @@ $("fform").onsubmit=ev=>{ev.preventDefault();saveFolder($("fpath").value,"Zielor
 let rulesCache=[];
 async function loadRules(){try{rulesCache=(await api("/api/rules")).rules}catch{}}
 function drawRules(){
-  $("rules").innerHTML=rulesCache.length?rulesCache.map((r,i)=>`<div class="rule"><div><b>${esc(r.name)}${r.year?` (${esc(r.year)})`:""}</b>
+  const n=rulesCache.length,q=($("rq").value||"").trim().toLowerCase();
+  $("rsum").textContent=n?`${n} gemerkte Serie${n===1?"":"n"}`:"Noch keine Serien gemerkt";$("rbox").classList.toggle("none",!n);
+  $("rq").hidden=n<8;
+  const list=rulesCache.map((r,i)=>[r,i]).filter(([r])=>!q||(r.name+" "+r.detected+" "+(r.tmdb||"")).toLowerCase().includes(q)).sort((a,b)=>a[0].name.localeCompare(b[0].name,"de"));
+  $("rules").innerHTML=!n?'<p class="sub">Noch keine Serien gemerkt.</p>':!list.length?'<p class="sub">Nichts gefunden.</p>':list.map(([r,i])=>`<div class="rule"><div><b>${esc(r.name)}${r.year?` (${esc(r.year)})`:""}</b>
     <span class="sub">erkannt als „${esc(r.detected)}“ · ${r.category?ICON[r.category]+" "+r.category:"Kategorie automatisch"}${r.tmdb?` · ${/^tvdb:/.test(r.tmdb)?"tvdbid-"+esc(r.tmdb.slice(5)):"tmdbid-"+esc(r.tmdb)}`:""}</span></div>
-    <button class="danger" data-r="${i}">Entfernen</button></div>`).join(""):'<p class="sub">Noch keine Serien gemerkt.</p>';
+    <button class="danger" data-r="${i}">Entfernen</button></div>`).join("");
   $("rules").querySelectorAll("button").forEach(b=>b.onclick=async()=>{
     try{rulesCache=(await api("/api/rules/delete",{key:rulesCache[b.dataset.r].key})).rules;drawRules();toast("Entfernt","ok")}catch(e){toast(e.message,"bad")}})}
 const dupN=()=>files.filter(f=>f.dup&&f.dup.n).length;
@@ -1830,6 +1838,10 @@ $("save").onclick=()=>saveAll($("saved"));
 document.addEventListener("click",e=>{const b=e.target.closest(".eact button");if(!b)return;
   if(b.dataset.go){if(b.dataset.go==="fm"){fmroot="source";fmpath="";fmSave()}show(b.dataset.go)}
   if(b.dataset.focus){const el=$(b.dataset.focus);el.scrollIntoView({behavior:"smooth",block:"center"});el.focus()}});
+// Gemerkte Serien: eingeklappt, Zustand merken, durchsuchbar
+try{$("rbox").open=localStorage.getItem("rules_open")==="1"}catch{}
+$("rbox").addEventListener("toggle",()=>{try{localStorage.setItem("rules_open",$("rbox").open?"1":"0")}catch{}});
+$("rq").addEventListener("input",drawRules);
 // Ungespeicherte Änderungen am Speichern-Knopf der Karte anzeigen
 document.querySelectorAll("#save,#save2,#tgsave").forEach(b=>{const c=b.closest(".card");if(c)c.addEventListener("input",e=>{if(!e.target.closest("button"))b.classList.add("dirty")})});
 // Sprungleiste zu den Abschnitten der Einstellungen
