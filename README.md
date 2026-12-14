@@ -12,7 +12,7 @@ Ein statisches Binary, die Web-Oberfläche ist eingebettet.
 - Fehlende Staffeln und Folgen je Serie: mit TMDB-/TVDB-ID (Ordnername oder Abgleich) gegen die ausgestrahlten Folgen, sonst Lücken zwischen den vorhandenen
 - Mediathek als Posterwand (Bilder aus dem Ordner oder von TMDB/TVDB) mit Detailansicht: Beschreibung, Staffeln mit vorhandenen und fehlenden Folgen, Dateien
 - Suchen und springen mit Strg+K (Bereiche, Aktionen, Titel), `/` fokussiert das Suchfeld, Alt+1…6 wechselt den Bereich; heller und dunkler Modus nach Systemeinstellung
-- Dateimanager (Mediathek → Dateien): Quelle und Ziel durchsuchen, Dateien und Ordner hochladen (auch per Ziehen), herunterladen (fortsetzbar, Ordner als ZIP), Ordner anlegen, umbenennen, löschen
+- Dateimanager (Mediathek → Dateien): Quelle und Ziel durchsuchen, Dateien und Ordner hochladen (auch per Ziehen), herunterladen (fortsetzbar, Ordner als ZIP), Ordner anlegen, umbenennen, löschen, Film oder Serie (TMDB/TVDB) zuweisen
 - Metadaten-Suche (TMDB, TVDB, AniList, MyAnimeList), Telegram-Meldungen, Jellyfin-Scan
 - Speicherbalken, Login (Basic Auth), Update-Knopf (Release-Asset)
 

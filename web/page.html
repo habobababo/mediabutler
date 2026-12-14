@@ -553,6 +553,22 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
   <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="mcancel">Abbrechen</button><button class="primary" type="submit">Speichern</button></div>
 </form></dialog>
 
+<dialog id="adlg"><form method="dialog" id="aform">
+  <h2 style="margin:0 0 4px">Film oder Serie zuweisen</h2>
+  <p class="sub" id="adet" style="margin:0 0 12px;overflow-wrap:anywhere"></p>
+  <label class="l" for="acat">Kategorie</label>
+  <select id="acat"></select>
+  <label class="l" for="aname">Name</label>
+  <input type="text" id="aname" autocomplete="off" required>
+  <div class="mpick"><button type="button" data-mp="a">🔎 Online suchen</button><span class="sub" id="amsg"></span></div><div class="mres" id="ares"></div>
+  <div class="field"><div><label class="l" for="ayear">Jahr (optional)</label><input type="text" id="ayear" inputmode="numeric" maxlength="4" placeholder="1996"></div>
+  <div><label class="l" for="atmdb">ID (optional)</label><input type="text" id="atmdb" placeholder="12609 oder tvdb:81189" title="TMDB-ID oder tvdb:ID"></div></div>
+  <p class="sub" style="margin:12px 0 4px">Neuer Ordner:</p>
+  <div id="aprev" class="mono" style="overflow-wrap:anywhere"></div>
+  <p class="sub" style="margin-top:10px">Der Ordner wird umbenannt und bei anderer Kategorie verschoben. Eine einzelne Filmdatei bekommt einen eigenen Ordner.</p>
+  <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="acancel">Abbrechen</button><button class="primary" id="asave" type="submit">Zuweisen</button></div>
+</form></dialog>
+
 <dialog id="fdlg"><form method="dialog" id="fform">
   <h2 style="margin:0 0 4px">Zielordner ändern</h2>
   <p class="sub" id="fdet" style="margin:0 0 12px"></p>
@@ -723,7 +739,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <thead><tr><th class="chk"><input type="checkbox" id="fmall" aria-label="Alle auswählen"></th><th>Name</th><th>Größe</th><th>Geändert</th></tr></thead>
     <tbody id="fmrows"></tbody></table>
     <div id="fmempty" class="empty" hidden><div class="big">📂</div><b id="fmemptyt">Ordner ist leer</b><span>Dateien hierher ziehen oder „Hochladen“ wählen.</span></div></div>
-  <div class="selbar" id="fmselbar" hidden><span id="fmsel"></span><button id="fmdl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Herunterladen</button><button id="fmren"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Umbenennen</button><button id="fmdel" class="danger"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button><button id="fmnone" class="ghost">Auswahl aufheben</button></div>
+  <div class="selbar" id="fmselbar" hidden><span id="fmsel"></span><button id="fmdl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Herunterladen</button><button id="fmren"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Umbenennen</button><button id="fmassign"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Film/Serie zuweisen</button><button id="fmdel" class="danger"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button><button id="fmnone" class="ghost">Auswahl aufheben</button></div>
 </section>
 
 <section id="v-ana" hidden>
@@ -994,6 +1010,10 @@ async function loadAcc(force){try{const r=await api("/api/dl/accounts"+(force?"?
   b.innerHTML=`<b>👑 Aktive Premium-Accounts</b>`+r.accounts.map(a=>`<div class="amit"><span class="tag ${!a.ok?"bad":a.premium===false?"warn":"ok"}">${!a.ok?"⛔":a.premium===false?"⚠️":"✅"} ${esc(a.host)}</span> <span class="sub">${esc(a.mode)} · ${esc(a.text||"")}${a.traffic!=null?" · Traffic übrig: "+esc(String(a.traffic)):""}</span></div>`).join("")+`<button class="rn" id="accr" style="margin-top:8px">↻ Neu prüfen</button>`;
   $("accr").onclick=()=>loadAcc(true)}catch{}}
 const spd=n=>n>0?fmt(n)+"/s":"";
+// Fehlergründe eines Pakets, gleiche Meldungen zusammengefasst
+const dlErrs=p=>{const m=new Map();p.items.forEach(i=>{if(i.err&&i.status!=="fertig")m.set(i.err,(m.get(i.err)||0)+1)});
+  const l=[...m].sort((a,b)=>b[1]-a[1]);if(!l.length)return"";
+  return `<div class="err" style="overflow-wrap:anywhere">${l.slice(0,3).map(([t,n])=>`⚠️ ${p.total>1?`${n} ${n===1?"Teil":"Teile"}: `:""}${esc(t)}`).join("\n")}${l.length>3?`\n… ${l.length-3} weitere Meldung(en) unter „Teile zeigen“`:""}</div>`};
 async function loadDl(cfg){try{const r=await api("/api/dl");
   setBadge("ndl",r.active);
   const gb=$("dlgbar");gb.hidden=!dlSel.size;$("dlmerge").textContent=`📦 ${dlSel.size} Paket(e) zusammenfassen`;
@@ -1008,7 +1028,7 @@ async function loadDl(cfg){try{const r=await api("/api/dl");
     const cl=p.status==="fertig"?"ok":p.status==="fehler"?"bad":p.status==="pausiert"?"warn":"";
     return `<div class="card wide dlp" data-p="${esc(p.name)}"><div class="exh"><label class="pk"><input type="checkbox" data-sel="${esc(p.name)}" ${dlSel.has(p.name)?"checked":""}> <b>📦 ${esc(p.name)}</b></label><span class="tag ${cl}">${DLI[p.status]||""} ${p.status}</span></div>
      <div class="prog thin ${p.status==="lädt"?"run":""}"><i style="width:${pct}%"></i></div>
-     <div class="sub">${p.finished}/${p.total} Teile · ${fmt(p.done)}${p.size?" von "+fmt(p.size):""}${p.speed?" · "+spd(p.speed):""}</div>
+     <div class="sub">${p.finished}/${p.total} Teile · ${fmt(p.done)}${p.size?" von "+fmt(p.size):""}${p.speed?" · "+spd(p.speed):""}</div>${dlErrs(p)}
      <div class="bar" style="margin:8px 0 0"><button data-act="resume" data-pkg="${esc(p.name)}">▶️ Starten</button><button data-act="pause" data-pkg="${esc(p.name)}">⏸️ Pause</button><button data-act="retry" data-pkg="${esc(p.name)}">↻ Neu versuchen</button><button class="danger" data-act="remove" data-pkg="${esc(p.name)}">🗑️ Entfernen</button><button data-ren="${esc(p.name)}">✏️ Umbenennen</button><button data-tgp="${esc(p.name)}">${open?"▾ Teile verbergen":"▸ Teile zeigen"}</button></div>
      ${open?`<div class="table" style="margin-top:8px"><table><tbody>${p.items.map(i=>`<tr><td class="f">${esc(i.name||i.url)}${i.err?`<div class="sub" style="color:var(--bad,#e58)">${esc(i.err)}</div>`:""}</td><td>${DLI[i.status]||""} ${i.status}</td><td class="s">${i.size?fmt(i.done)+" / "+fmt(i.size):""} ${spd(i.speed)}</td><td><button data-act="${i.status==="lädt"?"pause":"retry"}" data-id="${i.id}">${i.status==="lädt"?"⏸️":"↻"}</button><button data-mv="${i.id}" title="In anderes Paket verschieben">📦</button><button data-act="remove" data-id="${i.id}">🗑️</button></td></tr>`).join("")}</tbody></table></div>`:""}</div>`}).join("");
  }catch{}}
@@ -1639,7 +1659,7 @@ function renderFm(){
   $("fmrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?fmsel.add(c.dataset.n):fmsel.delete(c.dataset.n);fmCount()});
   $("fmempty").hidden=list.length>0;$("fmemptyt").textContent=q?"Nichts gefunden":"Ordner ist leer";
   fmCount()}
-function fmCount(){const n=fmsel.size;$("fmselbar").hidden=!n;$("fmren").disabled=n!==1;
+function fmCount(){const n=fmsel.size;$("fmselbar").hidden=!n;$("fmren").disabled=n!==1;$("fmassign").hidden=fmroot!=="target"||!fmpath;$("fmassign").disabled=n!==1;
   $("fmall").checked=n>0&&n===fm.entries.length;
   const sz=fm.entries.filter(e=>fmsel.has(e.name)&&!e.dir).reduce((a,e)=>a+e.size,0);
   $("fmsel").textContent=`${n} ausgewählt${sz?" · "+fmt(sz):""}`;$("fmcnt").textContent=`${fm.entries.length} Einträge`}
@@ -1654,6 +1674,31 @@ $("fmmk").onclick=async()=>{const n=prompt("Name des neuen Ordners:");if(!n)retu
   try{await api("/api/fm/mkdir",{root:fmroot,path:fmpath,name:n});toast("Ordner angelegt","ok");loadFm()}catch(e){toast(e.message,"bad")}};
 $("fmren").onclick=async()=>{const old=[...fmsel][0],n=prompt("Neuer Name:",old);if(!n||n===old)return;
   try{await api("/api/fm/rename",{root:fmroot,path:fmJoin(old),name:n});fmsel.clear();toast("Umbenannt","ok");loadFm()}catch(e){toast(e.message,"bad")}};
+// Zuweisen: gilt immer für den ganzen Titel (zweite Ebene), auch wenn darin eine Staffel oder Datei markiert ist
+let acur=null;
+$("fmassign").onclick=()=>{const sel=[...fmsel][0];if(!sel)return;
+  const [cat,name]=fmJoin(sel).split("/"),e=fm.entries.find(x=>x.name===sel),file=!fmpath.includes("/")&&e&&!e.dir;
+  const m=name.match(/^(.*?)(?:\s*\((\d{4})\))?(?:\s*\[(tmdb|tvdb)id-(\d+)\])?$/)||[,name];
+  acur={cat,name,mv:file||cat==="Filme"};const known=["Filme","Serien","Anime","Dokus"],cl=known.includes(cat)?known:[cat,...known];
+  $("acat").innerHTML=cl.map(c=>`<option${c===(file?"Filme":cat)?" selected":""}>${esc(c)}</option>`).join("");$("acat").disabled=!!file;
+  $("adet").textContent=`${file?"Datei":"Ordner"}: ${cat}/${name}`;
+  let t=file?name.replace(/\.[^.]+$/,""):m[1],y=file?"":m[2]||"";
+  // Release-Namen ("Film.2020.German.1080p") auf Titel und Jahr kürzen
+  if(!y){const r=t.match(/^(.+?)[ ._(\[]+((?:19|20)\d\d)(?=[ ._)\]]|$)/);if(r){t=r[1];y=r[2]}else t=t.replace(/[ ._-]+(S\d{1,2}(E\d+)?|Staffel|Season|German|\d{3,4}p)(?=[ ._-]|$).*$/i,"")}
+  $("aname").value=/ /.test(t)?t.trim():t.replace(/[._]+/g," ").trim();$("ayear").value=y;$("atmdb").value=!file&&m[4]?(m[3]==="tvdb"?"tvdb:":"")+m[4]:"";
+  $("amsg").textContent="";$("ares").innerHTML="";aPrev();$("adlg").showModal()};
+function aPrev(){const n=$("aname").value.trim(),y=$("ayear").value.trim(),i=$("atmdb").value.trim().match(/^(?:(tmdb|tvdb)(?:id)?\s*[:\-_ ]?\s*)?(\d{1,10})$/i);
+  $("aprev").textContent=n?`${$("acat").value}/${n}${y?` (${y})`:""}${i?` [${(i[1]||"tmdb").toLowerCase()}id-${i[2]}]`:""}`:"–"}
+["aname","ayear","atmdb"].forEach(x=>$(x).addEventListener("input",aPrev));
+// Film- und Serien-IDs sind bei TMDB getrennt: nach dem Wechsel passt die alte ID nicht mehr
+$("acat").onchange=()=>{const mv=$("acat").value==="Filme";if(mv!==acur.mv){acur.mv=mv;$("atmdb").value=""}$("ares").innerHTML="";$("amsg").textContent="";aPrev()};
+$("acancel").onclick=()=>$("adlg").close();
+$("aform").onsubmit=async e=>{e.preventDefault();$("asave").disabled=true;
+  try{const r=await api("/api/library/assign",{cat:acur.cat,name:acur.name,to:$("acat").value,title:$("aname").value,year:$("ayear").value,id:$("atmdb").value});
+    $("adlg").close();fmsel.clear();toast("Zugewiesen: "+r.folder,"ok");if(r.note)alert(r.note);
+    // stand man im umbenannten Ordner, zum neuen wechseln
+    if(fmpath.includes("/"))fmGo("target",$("acat").value+"/"+r.folder);else loadFm()}
+  catch(x){$("amsg").textContent="⚠️ "+x.message;toast(x.message,"bad")}finally{$("asave").disabled=false}};
 $("fmdel").onclick=async()=>{const l=[...fmsel],dirs=fm.entries.filter(e=>e.dir&&fmsel.has(e.name)).length;
   if(!confirm(`${l.length} Eintrag/Einträge endgültig löschen?${dirs?`\n\nDarunter ${dirs} Ordner mit ihrem gesamten Inhalt!`:""}\n\n${l.slice(0,15).join("\n")}${l.length>15?"\n…":""}`))return;
   try{const r=await api("/api/fm/delete",{root:fmroot,paths:l.map(fmJoin)});fmsel.clear();
@@ -2017,7 +2062,7 @@ $("ddel").onclick=async()=>{
 /* Metadaten-Suche */
 async function metaSearch(p){
   const name=$(p+"name").value.trim();if(name.length<2){toast("Erst einen Namen eingeben.","bad");return}
-  const cat=$(p+"cat").value,kind=cat==="Anime"?"anime":cat==="Dokus"?"all":"tv";
+  const cat=$(p+"cat").value,kind=cat==="Filme"?"movie":cat==="Anime"?"anime":cat==="Dokus"?"all":"tv";
   $(p+"msg").textContent="Suche …";$(p+"res").innerHTML="";
   try{const r=await api("/api/meta/search",{q:name,kind,year:$(p+"year").value});
     const errs=Object.entries(r.errors).map(([k,e])=>`${r.names[k]}: ${e}`).join(" · ");

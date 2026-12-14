@@ -226,8 +226,8 @@ func (a *App) lmRun(cats map[string]bool, force bool) {
 	}
 }
 
-// lmApply benennt Ordner und Dateien darin um. -> neuer Ordnername
-func (a *App) lmApply(it LibItem, name, year, idval string) (string, error) {
+// lmApply benennt Ordner und Dateien darin um, toCat != it.Cat verschiebt in die andere Kategorie. -> neuer Ordnername
+func (a *App) lmApply(it LibItem, toCat, name, year, idval string) (string, error) {
 	base := showName(pretty(name), year)
 	newFolder := base
 	if t := idTag(idval); t != "" {
@@ -241,13 +241,16 @@ func (a *App) lmApply(it LibItem, name, year, idval string) (string, error) {
 	}
 	oldBase := showName(it.Title, it.Year)
 	oldDir := filepath.Join(a.target, it.Cat, it.Folder)
-	newDir := filepath.Join(a.target, it.Cat, newFolder)
+	newDir := filepath.Join(a.target, toCat, newFolder)
 	if _, err := os.Stat(oldDir); err != nil {
 		return "", fmt.Errorf("Ordner nicht mehr vorhanden.")
 	}
-	if newFolder != it.Folder {
+	if newDir != oldDir {
 		if _, err := os.Stat(newDir); err == nil {
 			return "", fmt.Errorf("Zielordner existiert schon: %s. Bitte Duplikate prüfen.", newFolder)
+		}
+		if err := os.MkdirAll(filepath.Dir(newDir), 0o775); err != nil {
+			return "", err
 		}
 		if err := os.Rename(oldDir, newDir); err != nil {
 			return "", err
@@ -275,10 +278,19 @@ func (a *App) lmApply(it LibItem, name, year, idval string) (string, error) {
 	}
 	// Regel anlegen, damit neue Folgen im selben Ordner landen
 	key := skey(it.Title)
-	if it.Cat == "Filme" {
+	if toCat == "Filme" {
 		key = movieKey(it.Title, it.Year)
 	}
 	a.autoAddRule(AutoItem{Key: key, Detected: it.Title}, name, year, idval)
+	if toCat != it.Cat && toCat != "Filme" { // künftige Folgen ebenfalls in die neue Kategorie
+		rules := append([]Rule{}, a.getRules()...)
+		for i := range rules {
+			if rules[i].Key == key {
+				rules[i].Category = toCat
+			}
+		}
+		a.setRules(rules)
+	}
 	a.libInvalidate()
 	return newFolder, nil
 }
@@ -339,7 +351,7 @@ func (a *App) lmRoutes(get, post func(string, http.HandlerFunc)) {
 			js(w, 400, M{"error": "Kein eindeutiger Vorschlag."})
 			return
 		}
-		nf, err := a.lmApply(it, name, year, idv)
+		nf, err := a.lmApply(it, it.Cat, name, year, idv)
 		if err != nil {
 			js(w, 400, M{"error": err.Error()})
 			return
@@ -358,7 +370,7 @@ func (a *App) lmRoutes(get, post func(string, http.HandlerFunc)) {
 			if it.Status != "fix" {
 				continue
 			}
-			nf, err := a.lmApply(it, it.PName, it.PYear, it.PID)
+			nf, err := a.lmApply(it, it.Cat, it.PName, it.PYear, it.PID)
 			if err != nil {
 				fail = append(fail, it.Folder+": "+err.Error())
 				continue

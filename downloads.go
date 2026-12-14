@@ -525,11 +525,11 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 		have = 0
 		flag |= os.O_TRUNC
 	default:
-		d.fail(it, ctx, fmt.Errorf("HTTP %d", resp.StatusCode))
+		d.fail(it, ctx, pageError(resp, fmt.Sprintf("Der Server lehnt den Download ab (HTTP %d)", resp.StatusCode)))
 		return
 	}
 	if strings.Contains(strings.ToLower(resp.Header.Get("Content-Type")), "text/html") {
-		d.fail(it, ctx, fmt.Errorf("Der Server lieferte eine Webseite statt der Datei (Link abgelaufen oder Login nötig)."))
+		d.fail(it, ctx, pageError(resp, "Der Server lieferte eine Webseite statt der Datei (Link abgelaufen oder Login nötig)"))
 		return
 	}
 	if name == "" {
@@ -1136,6 +1136,66 @@ func (d *dlManager) accounts(ctx context.Context, force bool) []M {
 	return out
 }
 
+var (
+	rePageSkip = regexp.MustCompile(`(?is)<(script|style|noscript)\b.*?</(script|style|noscript)>`)
+	rePageTag  = regexp.MustCompile(`(?s)<[^>]+>`)
+	// Meldungen der Hoster zu Limits, jeweils bis zum Satzende. Nur eindeutige Formulierungen, keine Werbetexte wie "no download limit".
+	reLimit = regexp.MustCompile(`(?i)(?:you(?:'ve| have)? (?:have )?(?:reached|exceeded|used up)[^.!?]{0,40}(?:limit|traffic|bandwidth|quota)|(?:download|traffic|bandwidth|daily)[- ]?(?:limit|quota)?(?: has been| is| was)? (?:reached|exceeded|exhausted)|not enough (?:traffic|bandwidth)|no (?:traffic|bandwidth) left)[^.!?]{0,120}`)
+	reWait  = regexp.MustCompile(`(?i)(?:you have to|you must|please) wait [^.!?]{0,20}\d[^.!?]{0,100}`)
+	reSlots = regexp.MustCompile(`(?i)(?:too many (?:connections|downloads|requests)|using all download slots|maximum (?:number of )?(?:connections|parallel downloads))[^.!?]{0,100}`)
+)
+
+// pageText macht aus einer HTML-Seite lesbaren Text in einer Zeile.
+func pageText(s string) string {
+	s = reHTMLComment.ReplaceAllString(s, " ")
+	s = rePageSkip.ReplaceAllString(s, " ")
+	s = rePageTag.ReplaceAllString(s, " ")
+	return strings.Join(strings.Fields(html.UnescapeString(s)), " ")
+}
+
+func cutRunes(s string, n int) string {
+	if r := []rune(s); len(r) > n {
+		return strings.TrimSpace(string(r[:n])) + " …"
+	}
+	return s
+}
+
+// hosterReason erkennt Limit- und Wartemeldungen in einer Antwort des Hosters, "" = nichts erkannt.
+func hosterReason(s string) string {
+	t := pageText(s)
+	for _, x := range []struct {
+		re  *regexp.Regexp
+		msg string
+	}{{reLimit, "Download-Limit erreicht"}, {reSlots, "Zu viele gleichzeitige Downloads"}, {reWait, "Der Hoster verlangt eine Wartezeit"}} {
+		if m := x.re.FindString(t); m != "" {
+			return x.msg + ". Meldung des Hosters: „" + strings.TrimSpace(m) + "“"
+		}
+	}
+	return ""
+}
+
+// pageError liest eine Fehlerseite und nennt den Grund, sonst fallback mit dem Anfang der Seite.
+func pageError(resp *http.Response, fallback string) error {
+	var b []byte
+	ct := strings.ToLower(resp.Header.Get("Content-Type"))
+	if ct == "" || strings.Contains(ct, "text") || strings.Contains(ct, "json") {
+		b, _ = io.ReadAll(io.LimitReader(resp.Body, 256<<10))
+	}
+	if m := hosterReason(string(b)); m != "" {
+		return fmt.Errorf("%s", m)
+	}
+	if resp.StatusCode == 509 {
+		return fmt.Errorf("Download-Limit erreicht (HTTP 509)")
+	}
+	if resp.StatusCode == 429 {
+		return fmt.Errorf("Zu viele Anfragen beim Hoster (HTTP 429)")
+	}
+	if t := cutRunes(pageText(string(b)), 200); t != "" {
+		return fmt.Errorf("%s. Antwort: „%s“", fallback, t)
+	}
+	return fmt.Errorf("%s.", fallback)
+}
+
 type ddDirect struct {
 	Msg    string `json:"msg"`
 	Status int    `json:"status"`
@@ -1436,8 +1496,13 @@ func (d *dlManager) resolveDD(ctx context.Context, it *DLItem, conf DLConf) (*re
 		}
 		return r, nil
 	}
-	errs = append(errs, err.Error())
-	return nil, fmt.Errorf("%s", strings.Join(errs, " | "))
+	// Der Web-Fehler ist der eigentliche Grund und steht deshalb vorn.
+	errs = append([]string{err.Error()}, errs...)
+	msg := strings.Join(errs, " | ")
+	if conf.DDKey != "" {
+		msg = strings.ReplaceAll(msg, url.QueryEscape(conf.DDKey), "***") // Netzwerkfehler enthalten die ganze API-Adresse
+	}
+	return nil, fmt.Errorf("%s", msg)
 }
 
 // ddFillInfo holt Dateiname und Größe über file/info (funktioniert für beliebige Dateien).
@@ -1496,6 +1561,10 @@ func (d *dlManager) ddViaWeb(ctx context.Context, code string, conf DLConf) (*re
 			if lm := reDDLink.FindStringSubmatch(data); lm != nil {
 				return &resolved{url: html.UnescapeString(firstNonEmpty(lm[1], lm[2]))}, nil
 			}
+			// Nur das Limit bricht hier ab: "please wait 10 seconds" steht auch auf normalen Seiten mit Countdown.
+			if reLimit.MatchString(pageText(data)) {
+				return nil, fmt.Errorf("%s", hosterReason(data))
+			}
 			_, inputs, ok := parseForm(data, func(_ string, in map[string]string) bool {
 				return regexp.MustCompile(`^download`).MatchString(in["op"])
 			})
@@ -1504,8 +1573,12 @@ func (d *dlManager) ddViaWeb(ctx context.Context, code string, conf DLConf) (*re
 			}
 			if !ok {
 				msg := "Kein Download-Formular auf der Seite gefunden."
-				if e := reDDErr.FindStringSubmatch(data); e != nil {
-					msg = strings.TrimSpace(e[1])
+				if m := hosterReason(data); m != "" {
+					msg = m
+				} else if e := reDDErr.FindStringSubmatch(data); e != nil {
+					msg = "Meldung des Hosters: „" + cutRunes(pageText(e[1]), 200) + "“"
+				} else if t := cutRunes(pageText(data), 200); t != "" {
+					msg += " Antwort: „" + t + "“"
 				}
 				return nil, fmt.Errorf("%s", msg)
 			}
