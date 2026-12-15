@@ -9,6 +9,7 @@ Ein statisches Binary, die Web-Oberfläche ist eingebettet.
 - Entpacken von RAR/ZIP/7z (mehrteilig, Passwortliste, Hook für pyLoad)
 - Duplikate und Abgleich der Neuzugänge mit der Bibliothek, Codec-Analyse (ffprobe)
 - Mediathek: alle Kategorien und Ordner im Ziel, gleich klingende Ordner (`Two.and.a.Half.Men` / `Two and a Half Men (2003)`) erkennen und zusammenführen
+- Folgentitel von TMDB/TVDB: beim Kopieren automatisch im Dateinamen (`Serie (Jahr) S01E02 - Titel - Tags.ext`) samt NFO je Folge, für vorhandene Serien per „Folgen benennen“ mit Vorschau (Mediathek und Dateimanager)
 - Fehlende Staffeln und Folgen je Serie: mit TMDB-/TVDB-ID (Ordnername oder Abgleich) gegen die ausgestrahlten Folgen, sonst Lücken zwischen den vorhandenen
 - Mediathek als Posterwand (Bilder aus dem Ordner oder von TMDB/TVDB) mit Detailansicht: Beschreibung, Staffeln mit vorhandenen und fehlenden Folgen, Dateien
 - Suchen und springen mit Strg+K (Bereiche, Aktionen, Titel), `/` fokussiert das Suchfeld, Alt+1…6 wechselt den Bereich; heller und dunkler Modus nach Systemeinstellung

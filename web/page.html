@@ -705,7 +705,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <thead><tr><th></th><th>Ordner</th><th>Folgen</th><th>Inhalt</th><th>Größe</th></tr></thead>
     <tbody id="lrows"></tbody></table></div>
   <div id="libempty" class="empty card wide" hidden><div class="big">📂</div><b id="lemptyt">Keine Ordner</b></div>
-  <div class="selbar" id="lselbar" hidden><span id="lsel"></span><button id="lmerge" class="primary"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Zusammenführen</button><button id="lnone" class="ghost">Auswahl aufheben</button></div>
+  <div class="selbar" id="lselbar" hidden><span id="lsel"></span><button id="lmerge" class="primary"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Zusammenführen</button><button id="lepn"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>Folgen benennen</button><button id="lnone" class="ghost">Auswahl aufheben</button></div>
 </section>
 
 <dialog id="cmdk" aria-label="Suchen und springen"><input type="search" id="cmdq" placeholder="Bereich, Aktion oder Titel suchen …" autocomplete="off" aria-controls="cmdl">
@@ -713,6 +713,15 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
   <div class="cmdfoot"><span><kbd>↑</kbd><kbd>↓</kbd> wählen</span><span><kbd>Enter</kbd> öffnen</span><span><kbd>/</kbd> Suchfeld der Seite</span><span><kbd>Alt</kbd>+<kbd>1</kbd>…<kbd>6</kbd> Bereiche</span><span><kbd>Esc</kbd> schließen</span></div></dialog>
 
 <dialog id="idlg" class="big"><div id="idet"></div></dialog>
+
+<dialog id="epdlg" class="big">
+  <h2 style="margin:0 0 4px">Folgen benennen</h2>
+  <p class="sub" id="epsum" style="margin:0 0 10px"></p>
+  <div id="eprows" style="max-height:50vh;overflow:auto"></div>
+  <label class="opt" style="margin-top:10px"><input type="checkbox" id="epnfo" checked><span><b>Folgen-Infos als NFO speichern</b><small>Titel, Beschreibung und Datum neben die Folge schreiben, Jellyfin liest das direkt.</small></span></label>
+  <label class="opt"><input type="checkbox" id="epforce"><span><b>Vorhandene Folgen-NFOs ersetzen</b><small>Überschreibt auch NFOs, die nicht von MediaButler stammen.</small></span></label>
+  <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="epcancel">Schließen</button><button type="button" class="primary" id="epgo">Übernehmen</button></div>
+</dialog>
 
 <dialog id="ldlg" style="width:min(560px,calc(100vw - 32px))"><form method="dialog" id="lform">
   <h2 style="margin:0 0 4px">Ordner zusammenführen</h2>
@@ -739,7 +748,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <thead><tr><th class="chk"><input type="checkbox" id="fmall" aria-label="Alle auswählen"></th><th>Name</th><th>Größe</th><th>Geändert</th></tr></thead>
     <tbody id="fmrows"></tbody></table>
     <div id="fmempty" class="empty" hidden><div class="big">📂</div><b id="fmemptyt">Ordner ist leer</b><span>Dateien hierher ziehen oder „Hochladen“ wählen.</span></div></div>
-  <div class="selbar" id="fmselbar" hidden><span id="fmsel"></span><button id="fmdl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Herunterladen</button><button id="fmren"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Umbenennen</button><button id="fmassign"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Film/Serie zuweisen</button><button id="fmdel" class="danger"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button><button id="fmnone" class="ghost">Auswahl aufheben</button></div>
+  <div class="selbar" id="fmselbar" hidden><span id="fmsel"></span><button id="fmdl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Herunterladen</button><button id="fmren"><svg class="i" aria-hidden="true"><use href="#i-edit"/></svg>Umbenennen</button><button id="fmassign"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Film/Serie zuweisen</button><button id="fmepn"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>Folgen benennen</button><button id="fmdel" class="danger"><svg class="i" aria-hidden="true"><use href="#i-trash"/></svg>Löschen</button><button id="fmnone" class="ghost">Auswahl aufheben</button></div>
 </section>
 
 <section id="v-ana" hidden>
@@ -815,6 +824,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <label class="opt"><input type="checkbox" id="mv"><span><b>Quelle nach dem Kopieren löschen</b><small>Dateien werden verschoben statt kopiert.</small></span></label>
     <label class="opt"><input type="checkbox" id="cu"><span><b>Reste danach aufräumen</b><small>Ordner ohne Medien werden automatisch gelöscht.</small></span></label>
     <label class="opt"><input type="checkbox" id="jf"><span><b>Jellyfin-Benennung</b><small>Ordner und Dateien werden umbenannt: „Titel (Jahr)“ bzw. „Serie/Season 01/Serie S01E02“. Aus: Originalnamen bleiben.</small></span></label>
+    <label class="opt"><input type="checkbox" id="ept"><span><b>Folgentitel ergänzen</b><small>Holt beim Kopieren den Titel von TMDB/TVDB: „Serie S01E02 - Titel“, dazu eine NFO je Folge. Braucht die Jellyfin-Benennung, einen API-Key und eine Serie mit ID.</small></span></label>
     <label class="opt"><input type="checkbox" id="jfs"><span><b>Jellyfin-Bibliothek nach der Warteschlange scannen</b><small>Sobald alle Aufträge durch sind und etwas kopiert wurde, wird einmal ein Scan ausgelöst.</small></span></label>
     <div id="jfbox" style="margin:6px 0 0 30px;display:grid;gap:8px">
       <input id="jfurl" placeholder="http://jellyfin:8096" autocomplete="off">
@@ -1587,10 +1597,11 @@ async function openItem(name){
     <div class="iinfo"><h2>${esc(title)}${year?` <small class="sub">(${esc(year)})</small>`:""}</h2>${meta?`<div class="sub">${esc(meta)}</div>`:""}
       ${inf.plot?`<p class="plot">${esc(inf.plot)}</p>`:""}
       <div class="chips" style="margin-top:8px">${idTag}<span class="tag">${esc(cat)}</span><span class="tag mono" title="Ordnername">${esc(name)}</span></div>
-      <div class="bar" style="margin:12px 0 0"><button id="iofm">${ICONS.folder}Im Dateimanager</button><button id="iren">${ICONS.edit}Umbenennen</button><button id="iclose" class="ghost" style="margin-left:auto">Schließen</button></div></div>
+      <div class="bar" style="margin:12px 0 0"><button id="iofm">${ICONS.folder}Im Dateimanager</button>${d.movie?"":`<button id="iepn">${ICONS.tv}Folgen benennen</button>`}<button id="iren">${ICONS.edit}Umbenennen</button><button id="iclose" class="ghost" style="margin-left:auto">Schließen</button></div></div>
     <button class="icon ghost ix" id="ix" aria-label="Schließen">${ICONS.x}</button></div>${seas}${files}`;
   $("iclose").onclick=$("ix").onclick=()=>$("idlg").close();
   $("iofm").onclick=()=>{$("idlg").close();openFm(cat,name)};
+  if($("iepn"))$("iepn").onclick=()=>{$("idlg").close();openEpn([{cat,name}],()=>{loadLib();openItem(name)})};
   $("iren").onclick=async()=>{const n=prompt("Neuer Ordnername:",name);if(!n||n===name)return;
     try{await api("/api/fm/rename",{root:"target",path:cat+"/"+name,name:n});toast("Umbenannt","ok");$("idlg").close();loadLib()}catch(e){toast(e.message,"bad")}}}
 $("idlg").addEventListener("click",e=>{if(e.target===$("idlg"))$("idlg").close()});
@@ -1600,7 +1611,36 @@ function epCell(e){
   if(!e.nmiss)return`${head}<br><span class="tag${e.src==="lokal"?"":" ok"}" title="${esc(src)}">✓ ${e.src==="lokal"?"keine Lücken":"vollständig"}</span>${e.ended?' <span class="tag">abgeschlossen</span>':""}`;
   const m=e.missing||[],more=m.length>6?` … +${m.length-6}`:"";
   return`${head}<br><span class="tag warn" title="${esc(src+"\nFehlt: "+m.join(", "))}">⚠️ ${e.nmiss} fehlen</span><div class="gpath">${esc(m.slice(0,6).join(", "))}${more}</div>`}
-function libCount(){$("lselbar").hidden=!lsel.size;$("lmerge").disabled=lsel.size<2;$("lsel").textContent=`${lsel.size} ausgewählt`+(lsel.size<2?" · zum Zusammenführen mindestens 2":"")}
+function libCount(){$("lepn").hidden=lcat==="Filme";$("lselbar").hidden=!lsel.size;$("lmerge").disabled=lsel.size<2;$("lsel").textContent=`${lsel.size} ausgewählt`+(lsel.size<2?" · zum Zusammenführen mindestens 2":"")}
+// Folgen benennen: Titel von TMDB/TVDB holen, Vorschau zeigen, dann umbenennen
+let epjobs=[],epdone=null,eprun=0;
+async function openEpn(jobs,done){
+  const run=++eprun;epjobs=jobs.map(j=>({...j}));epdone=done;$("eprows").innerHTML="";$("epgo").disabled=true;$("epforce").checked=false;if(!$("epdlg").open)$("epdlg").showModal();
+  let i=0;for(const j of epjobs){$("epsum").textContent=`Hole Folgentitel ${++i}/${epjobs.length}: ${ltitle(j.name)} …`;
+    try{j.plan=await api("/api/library/episodes/plan",{cat:j.cat,name:j.name,only:j.only||[]})}catch(e){j.err=e.message}
+    if(run!==eprun)return}
+  drawEpn()}
+function drawEpn(){
+  let ren=0,ok=0,note=0;
+  $("eprows").innerHTML=epjobs.map(j=>{
+    const rows=j.plan?j.plan.rows:[],ch=rows.filter(r=>r.to!==r.from),nt=rows.filter(r=>r.note),same=rows.length-ch.length-nt.length;ren+=ch.length;note+=nt.length;ok+=same;
+    return`<h3 class="ih">${esc(j.name)} ${j.plan&&j.plan.src?`<span class="tag">${esc(j.plan.src)}</span>`:""}</h3>`+(j.err?`<p class="err">${esc(j.err)}</p>`:!rows.length?'<p class="sub">Keine Videos gefunden.</p>':"")+
+      ch.map(r=>`<div class="if" style="display:block"><div class="mono sub" style="overflow-wrap:anywhere">${esc(r.from)}</div><div class="mono" style="overflow-wrap:anywhere">→ ${esc(r.to.split("/").pop())}</div></div>`).join("")+
+      nt.map(r=>`<div class="if" style="display:block"><div class="mono sub" style="overflow-wrap:anywhere">${esc(r.from)}</div><span class="tag warn">${esc(r.note)}</span></div>`).join("")+
+      (same?`<p class="sub">${same} Folge(n) heißen schon richtig.</p>`:"")}).join("");
+  $("epsum").textContent=`${ren} umbenennen · ${ok} passen schon${note?` · ${note} bleiben unverändert`:""}`;
+  epBtn(ren,ok)}
+function epBtn(ren,ok){const p=()=>{$("epgo").disabled=!(ren||ok&&$("epnfo").checked);$("epgo").textContent=ren?`${ren} Folge(n) umbenennen`:"NFOs schreiben"};$("epnfo").onchange=p;p()}
+$("epcancel").onclick=()=>$("epdlg").close();
+$("epdlg").addEventListener("close",()=>{eprun++});
+$("epgo").onclick=async()=>{$("epgo").disabled=true;const nfo=$("epnfo").checked,force=$("epforce").checked,run=eprun;let n=0,nf=0,bad=[],i=0;
+  const todo=epjobs.filter(j=>j.plan&&j.plan.rows.length);
+  for(const j of todo){if(run!==eprun)break;$("epsum").textContent=`Benenne ${++i}/${todo.length}: ${ltitle(j.name)} …`;
+    try{const r=await api("/api/library/episodes/apply",{cat:j.cat,name:j.name,only:j.only||[],nfo,force,rows:j.plan.rows.map(r=>({from:r.from,to:r.to}))});n+=r.renamed;nf+=r.nfo;bad.push(...r.failed)}
+    catch(e){bad.push(`${j.name}: ${e.message}`)}}
+  toast(`${n} Folge(n) umbenannt${nf?`, ${nf} NFO(s) geschrieben`:""}${bad.length?`, ${bad.length} Fehler`:""}`,bad.length?"bad":"ok");
+  if(bad.length)alert(bad.slice(0,20).join("\n"));
+  $("epdlg").close();if(epdone)epdone()};
 let lcur=[];
 function openMerge(names){
   lcur=names.slice();const fs=lcur.map(n=>lib.folders.find(f=>f.name===n)||{name:n,files:0,size:0});
@@ -1622,6 +1662,7 @@ $("lform").onsubmit=async e=>{e.preventDefault();const target=$("lname").value.t
   catch(e){toast(e.message,"bad")}finally{$("lgo").disabled=false}};
 $("lcancel").onclick=()=>$("ldlg").close();
 $("lmerge").onclick=()=>openMerge([...lsel]);
+$("lepn").onclick=()=>openEpn([...lsel].map(name=>({cat:lcat,name})),()=>{lsel.clear();loadLib()});
 $("lnone").onclick=()=>{lsel.clear();renderLib()};
 $("ldup").onclick=()=>{ldupOnly=!ldupOnly;renderLib()};
 $("lgap").onclick=()=>{lgapOnly=!lgapOnly;renderLib()};
@@ -1659,7 +1700,7 @@ function renderFm(){
   $("fmrows").querySelectorAll("input").forEach(c=>c.onchange=()=>{c.checked?fmsel.add(c.dataset.n):fmsel.delete(c.dataset.n);fmCount()});
   $("fmempty").hidden=list.length>0;$("fmemptyt").textContent=q?"Nichts gefunden":"Ordner ist leer";
   fmCount()}
-function fmCount(){const n=fmsel.size;$("fmselbar").hidden=!n;$("fmren").disabled=n!==1;$("fmassign").hidden=fmroot!=="target"||!fmpath;$("fmassign").disabled=n!==1;
+function fmCount(){const n=fmsel.size;$("fmepn").hidden=fmroot!=="target"||!fmpath||fmpath.split("/")[0]==="Filme";$("fmselbar").hidden=!n;$("fmren").disabled=n!==1;$("fmassign").hidden=fmroot!=="target"||!fmpath;$("fmassign").disabled=n!==1;
   $("fmall").checked=n>0&&n===fm.entries.length;
   const sz=fm.entries.filter(e=>fmsel.has(e.name)&&!e.dir).reduce((a,e)=>a+e.size,0);
   $("fmsel").textContent=`${n} ausgewählt${sz?" · "+fmt(sz):""}`;$("fmcnt").textContent=`${fm.entries.length} Einträge`}
@@ -1699,6 +1740,10 @@ $("aform").onsubmit=async e=>{e.preventDefault();$("asave").disabled=true;
     // stand man im umbenannten Ordner, zum neuen wechseln
     if(fmpath.includes("/"))fmGo("target",$("acat").value+"/"+r.folder);else loadFm()}
   catch(x){$("amsg").textContent="⚠️ "+x.message;toast(x.message,"bad")}finally{$("asave").disabled=false}};
+$("fmepn").onclick=()=>{const p=fmpath.split("/"),sel=[...fmsel];
+  const jobs=p.length===1?sel.filter(n=>(fm.entries.find(e=>e.name===n)||{}).dir).map(name=>({cat:p[0],name})):[{cat:p[0],name:p[1],only:sel.map(n=>[...p.slice(2),n].join("/"))}];
+  if(!jobs.length){toast("Bitte einen Serienordner markieren.","bad");return}
+  openEpn(jobs,()=>{fmsel.clear();loadFm()})};
 $("fmdel").onclick=async()=>{const l=[...fmsel],dirs=fm.entries.filter(e=>e.dir&&fmsel.has(e.name)).length;
   if(!confirm(`${l.length} Eintrag/Einträge endgültig löschen?${dirs?`\n\nDarunter ${dirs} Ordner mit ihrem gesamten Inhalt!`:""}\n\n${l.slice(0,15).join("\n")}${l.length>15?"\n…":""}`))return;
   try{const r=await api("/api/fm/delete",{root:fmroot,paths:l.map(fmJoin)});fmsel.clear();
@@ -1856,7 +1901,7 @@ function lastInfo(s){$("last").textContent=s.last_run?`${fdate(s.last_run)}: ${s
 function nextList(n,err){$("cerr").textContent=err||"";$("next").innerHTML=n.map(x=>`<li>${esc(x)}</li>`).join("")}
 function tokHint(set){$("tgtok").value="";$("tgtok").placeholder=set?"Token gespeichert (leer lassen zum Behalten)":"Bot-Token (123456:ABC…)"}
 function fillSettings(s){
-  $("en").checked=s.enabled;$("cron").value=s.cron;$("mv").checked=s.move_after;$("cu").checked=s.cleanup_after;$("jf").checked=s.jellyfin!==false;$("exauto").checked=s.extract_auto!==false;$("exdel").checked=s.extract_delete!==false;$("jfs").checked=!!s.jf_scan;$("jfmode").value=s.jf_mode||"partial";$("jfroot").value=s.jf_root||"";$("jfroot").placeholder="Zielordner aus Sicht von Jellyfin (leer = "+s.info.target+")";$("jfurl").value=s.jf_url||"";$("jfkey").value="";
+  $("en").checked=s.enabled;$("cron").value=s.cron;$("mv").checked=s.move_after;$("cu").checked=s.cleanup_after;$("jf").checked=s.jellyfin!==false;$("ept").checked=s.ep_titles!==false;$("exauto").checked=s.extract_auto!==false;$("exdel").checked=s.extract_delete!==false;$("jfs").checked=!!s.jf_scan;$("jfmode").value=s.jf_mode||"partial";$("jfroot").value=s.jf_root||"";$("jfroot").placeholder="Zielordner aus Sicht von Jellyfin (leer = "+s.info.target+")";$("jfurl").value=s.jf_url||"";$("jfkey").value="";
   $("jfkey").placeholder=s.jf_key_set?"API-Key gespeichert (leer lassen zum Behalten)":"API-Key (Jellyfin → Dashboard → API-Schlüssel)";$("jfmsg").textContent=s.jf_last?"Zuletzt: "+s.jf_last:"";
   $("tge").checked=s.tg_enabled;$("puburl").value=s.public_url||"";$("tgchat").value=s.tg_chat;$("tgs").checked=s.tg_start;$("tgd").checked=s.tg_done;$("tgu").checked=s.tg_unclear;
   $("tgn").checked=s.tg_new;$("tgp").checked=s.tg_progress;$("tgr").checked=s.tg_errors;$("tgq").checked=s.tg_silent;
@@ -1872,7 +1917,7 @@ function fillSettings(s){
 async function loadSched(){fillSettings(await api("/api/settings"));await loadRules();drawRules();loadMeta();loadUpd()}
 let pt;$("cron").oninput=()=>{drawPresets();clearTimeout(pt);pt=setTimeout(async()=>{
   const r=await api("/api/cron?expr="+encodeURIComponent($("cron").value));nextList(r.next||[],r.error)},300)};
-const collect=()=>({enabled:$("en").checked,cron:$("cron").value,move_after:$("mv").checked,cleanup_after:$("cu").checked,jellyfin:$("jf").checked,jf_scan:$("jfs").checked,jf_url:$("jfurl").value,jf_key:$("jfkey").value,jf_mode:$("jfmode").value,jf_root:$("jfroot").value,
+const collect=()=>({enabled:$("en").checked,cron:$("cron").value,move_after:$("mv").checked,cleanup_after:$("cu").checked,jellyfin:$("jf").checked,ep_titles:$("ept").checked,jf_scan:$("jfs").checked,jf_url:$("jfurl").value,jf_key:$("jfkey").value,jf_mode:$("jfmode").value,jf_root:$("jfroot").value,
   tg_enabled:$("tge").checked,tg_token:$("tgtok").value,tg_chat:$("tgchat").value,tg_start:$("tgs").checked,tg_done:$("tgd").checked,tg_unclear:$("tgu").checked,
   tg_new:$("tgn").checked,tg_progress:$("tgp").checked,tg_errors:$("tgr").checked,tg_silent:$("tgq").checked,public_url:$("puburl").value});
 async function saveAll(out){for(const id of["saved","saved2","tgmsg"])$(id).textContent="";try{

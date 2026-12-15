@@ -83,6 +83,7 @@ type App struct {
 	eps     epStore
 	posters posterQueue
 	detail  detailCache
+	seasons seasonCache
 	diskMu  sync.Mutex
 	diskT   time.Time
 	diskV   map[string]any
@@ -535,6 +536,12 @@ func (a *App) copyItems(items []item, source string, move bool) []item {
 			break
 		}
 		qi := q[i]
+		if d := a.autoEpTitle(it); d != it.dst {
+			it.dst = d
+			a.mu.Lock()
+			qi.Name = d
+			a.mu.Unlock()
+		}
 		if err := a.copyOne(it, qi, move); err != nil {
 			a.mu.Lock()
 			a.job.Errors = append(a.job.Errors, fmt.Sprintf("%s: %v", path.Base(it.dst), err))
@@ -653,6 +660,7 @@ func (a *App) copyOne(it item, qi *queueItem, move bool) (err error) {
 	}
 	a.pushHistory(cat, path.Base(it.src), dst, size, status)
 	go a.writeNFO(it.src, cat, dst)
+	go a.writeEpNFO(it.dst)
 	if !move {
 		a.markCopied(it.src, src)
 	} else {

@@ -575,6 +575,7 @@ func (a *App) hSettingsSet(w http.ResponseWriter, r *http.Request) {
 		c.TgStart, c.TgDone, c.TgUnclear, c.PublicURL = d["tg_start"] == true, d["tg_done"] == true, d["tg_unclear"] == true, url
 		c.TgNew, c.TgProgress = flag("tg_new", old.TgNew), flag("tg_progress", old.TgProgress)
 		c.TgErrors, c.TgSilent, c.Jellyfin = flag("tg_errors", old.TgErrors), flag("tg_silent", old.TgSilent), flag("jellyfin", old.Jellyfin)
+		c.EpTitles = flag("ep_titles", old.EpTitles)
 	})
 	js(w, 200, a.settingsPayload())
 }
