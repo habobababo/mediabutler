@@ -218,6 +218,18 @@ type DupGroup struct {
 	Keep    string    `json:"keep"`
 	Waste   int64     `json:"waste"`
 	Files   []DupFile `json:"files"`
+	Key     string    `json:"key,omitempty"`     // Dateien sortiert, für „Ignorieren“
+	Ignored bool      `json:"ignored,omitempty"` // vom Nutzer ignoriert
+}
+
+// dupKey: eine Gruppe gilt als dieselbe, solange sie aus denselben Dateien besteht.
+func dupKey(g DupGroup) string {
+	ps := make([]string, len(g.Files))
+	for i, f := range g.Files {
+		ps[i] = f.Path
+	}
+	sort.Strings(ps)
+	return strings.Join(ps, "\n")
 }
 
 type DupFileJSON struct {
@@ -754,10 +766,20 @@ func (a *App) dupRoutes(get, post func(string, http.HandlerFunc)) {
 		if f.Groups == nil {
 			f.Groups = []DupGroup{}
 		}
+		ign := map[string]bool{}
+		a.load("dupes_ignore.json", &ign)
 		var waste int64
-		for _, g := range f.Groups {
-			waste += g.Waste
+		nIgn := 0
+		for i := range f.Groups {
+			g := &f.Groups[i]
+			g.Key = dupKey(*g)
+			if g.Ignored = ign[g.Key]; g.Ignored {
+				nIgn++
+			} else {
+				waste += g.Waste
+			}
 		}
+		j["ignored"] = nIgn
 		st, err := os.Stat(a.target)
 		j["ts"], j["scanned"], j["groups"], j["root"], j["mounted"], j["waste"] = f.TS, f.Files, f.Groups, a.target, err == nil && st.IsDir(), waste
 		js(w, 200, j)
@@ -785,6 +807,25 @@ func (a *App) dupRoutes(get, post func(string, http.HandlerFunc)) {
 		js(w, 200, M{"ok": true})
 	})
 	post("/api/dupes/delete", a.hDupesDelete)
+	post("/api/dupes/ignore", func(w http.ResponseWriter, r *http.Request) {
+		b := body(r)
+		key, on := str(b["key"]), b["on"] == true
+		if key == "" {
+			js(w, 400, M{"error": "Keine Gruppe angegeben."})
+			return
+		}
+		a.dp.mu.Lock()
+		defer a.dp.mu.Unlock()
+		ign := map[string]bool{}
+		a.load("dupes_ignore.json", &ign)
+		if on {
+			ign[key] = true
+		} else {
+			delete(ign, key)
+		}
+		a.save("dupes_ignore.json", ign)
+		js(w, 200, M{"ok": true})
+	})
 
 	get("/api/analysis/status", func(w http.ResponseWriter, r *http.Request) {
 		a.an.mu.Lock()

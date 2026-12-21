@@ -266,12 +266,19 @@ input[type=range]{accent-color:var(--brand);min-height:0;padding:0;border:0;back
  .crow{grid-template-columns:auto 1fr auto;gap:6px 10px}.crow span:nth-child(2){display:none}.crow small{display:none}}
 .dupl{margin-top:6px;display:flex;flex-direction:column;gap:3px;align-items:flex-start;font-size:13px}
 .dupm{line-height:1.35;word-break:break-all}.dupm code{font-size:12px}
-.dg{padding:14px 16px;max-width:none}.dgh{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
-.dgf{display:flex;gap:12px;align-items:flex-start;padding:10px 8px;border-top:1px solid var(--line);cursor:pointer;border-radius:10px}
+#dlist{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dsep{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 12px;background:var(--soft);border-top:1px solid var(--line);font-size:13px}
+.dsep:first-child{border-top:0}.dsep>b{font-size:14px}.dsep .sub{margin-left:auto;white-space:nowrap}
+.dsep label{display:inline-flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap;color:var(--muted)}
+.dsep button{min-height:28px;padding:2px 10px;font-size:12px;border-radius:8px}
+.dsep.ign{opacity:.6}
+.dgf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:7px 12px;border-top:1px solid var(--line);cursor:pointer}
 .dgf.sel{background:color-mix(in srgb,var(--bad) 14%,var(--surface))}
-.dgf input{margin-top:3px;flex:none}.dgi{display:flex;flex-direction:column;gap:2px;min-width:0}
-.dgn{font-weight:600;word-break:break-word}.dgp{color:var(--muted);word-break:break-all;font-size:12px;background:none;padding:0}
-.dgm{font-size:13px;color:var(--muted)}#dk-dup .row{margin-bottom:8px}
+.dgf input{flex:none}.dgi{display:flex;flex-direction:column;gap:1px;min-width:0}
+.dgn{font-weight:600;font-size:14px;word-break:break-word}.dgp{color:var(--muted);word-break:break-all;font-size:12px;background:none;padding:0}
+.dgm{font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}.dgm b{color:var(--ink)}
+@media (max-width:600px){.dgf{grid-template-columns:auto minmax(0,1fr)}.dgm{grid-column:2;text-align:left}}
+#dk-dup .row{margin-bottom:8px}
 .mpick{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0}.mres{display:flex;flex-direction:column;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
 .mhit{display:flex;flex-direction:column;gap:3px;align-items:flex-start;text-align:left;padding:9px 12px;border-radius:12px;width:100%}.mhit .sub{font-size:12px;line-height:1.35}
 .mon{display:flex;gap:10px;align-items:center;margin:6px 0}
@@ -2075,7 +2082,7 @@ const dIc={Film:"🎬",Folge:"📺"};
 async function loadDup(){
   const r=await api("/api/dupes");dres=r;
   const known=new Set(r.groups.flatMap(g=>g.files.map(f=>f.path)));dsel=new Set([...dsel].filter(p=>known.has(p)));
-  setBadge("nd",r.groups.length);
+  setBadge("nd",r.groups.filter(g=>!g.ignored).length);
   if(r.running){dWas=true;dupPoll()}
   drawDup()}
 function dupPoll(){clearTimeout(dtimer);dtimer=setTimeout(async()=>{
@@ -2099,13 +2106,15 @@ function dupFile(g,f){
   return `<label class="dgf${on?" sel":""}"><input type="checkbox" data-p="${esc(f.path)}" ${on?"checked":""} aria-label="markieren">
     <span class="dgi"><span class="dgn">${esc(name)} ${keep?'<span class="tag ok">⭐ Vorschlag: behalten</span>':""}</span>
     <code class="dgp">${esc(dir)}</code>
-    <span class="dgm"><b>${fmt(f.size)}</b>${q?" · "+esc(q):""} · ${new Date(f.m*1000).toLocaleDateString("de-DE")}</span></span></label>`}
+    </span><span class="dgm"><b>${fmt(f.size)}</b>${q?" · "+esc(q):""}<br>${new Date(f.m*1000).toLocaleDateString("de-DE")}</span></label>`}
 function dupGroup(g,gi){const ex=g.level==="exakt";
-  return `<div class="card wide dg"><div class="dgh"><div><b>${dIc[g.type]||""} ${esc(g.label)}</b> <span class="tag ${ex?"bad":"warn"}">${ex?"Exakt":"Ähnlich"}</span>
-    ${g.reasons.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}</div>
-    <div class="sub">${g.files.length} Dateien · doppelt belegt <b>${fmt(g.waste)}</b></div></div>
-    ${g.files.map(f=>dupFile(g,f)).join("")}
-    <div class="bar" style="margin:8px 0 0"><button data-rest="${gi}">☑️ Alle außer Vorschlag markieren</button></div></div>`}
+  return `<div class="dsep${g.ignored?" ign":""}"><b>${dIc[g.type]||""} ${esc(g.label)}</b> <span class="tag ${ex?"bad":"warn"}">${ex?"Exakt":"Ähnlich"}</span>
+    ${g.reasons.map(x=>`<span class="tag">${esc(x)}</span>`).join(" ")}
+    <span class="sub">${g.files.length} Dateien · doppelt ${fmt(g.waste)}</span>
+    ${g.ignored?"":`<button data-rest="${gi}" title="Alle Dateien dieser Gruppe außer dem Vorschlag markieren">☑️ außer Vorschlag</button>`}
+    <label title="Gruppe ausblenden, bis sich ihre Dateien ändern"><input type="checkbox" data-ign="${gi}" ${g.ignored?"checked":""}> Ignorieren</label></div>
+    ${g.ignored?"":g.files.map(f=>dupFile(g,f)).join("")}`}
+const dInF=g=>dfilter==="ign"?!!g.ignored:!g.ignored&&(dfilter==="Alle"||(dfilter==="exakt")===(g.level==="exakt"));
 function drawDup(){
   const r=dres,gs=r.groups,has=gs.length>0;
   drawDupProg();$("dmount").hidden=r.mounted;
@@ -2113,21 +2122,29 @@ function drawDup(){
   $("dempty").hidden=has||r.running;$("dbody").hidden=!has;
   if(!has){const done=!!r.ts;$("det").textContent=done?"Keine Duplikate gefunden":"Noch kein Scan";
     $("des").textContent=done?`${r.scanned} Dateien geprüft, nichts ist doppelt oder ähnlich.`:"Starte den Scan, um doppelte und ähnliche Dateien zu finden.";drawDupSel();return}
-  $("d-g").textContent=gs.length;$("d-f").textContent=gs.reduce((a,g)=>a+g.files.length,0);$("d-w").textContent=fmt(r.waste);
-  const cnt={Alle:gs.length,exakt:gs.filter(g=>g.level==="exakt").length,ähnlich:gs.filter(g=>g.level!=="exakt").length};
+  const act=gs.filter(g=>!g.ignored);
+  $("d-g").textContent=act.length;$("d-f").textContent=act.reduce((a,g)=>a+g.files.length,0);$("d-w").textContent=fmt(r.waste);
+  const cnt={Alle:act.length,exakt:act.filter(g=>g.level==="exakt").length,ähnlich:act.filter(g=>g.level!=="exakt").length,ign:gs.length-act.length};
   if(dfilter!=="Alle"&&!cnt[dfilter])dfilter="Alle";
-  $("dfilter").innerHTML=[["Alle","Alle"],["exakt","🔴 Exakt"],["ähnlich","🟡 Ähnlich"]].filter(([k])=>k==="Alle"||cnt[k]).map(([k,l])=>
+  $("dfilter").innerHTML=[["Alle","Alle"],["exakt","🔴 Exakt"],["ähnlich","🟡 Ähnlich"],["ign","🙈 Ignoriert"]].filter(([k])=>k==="Alle"||cnt[k]).map(([k,l])=>
     `<button class="chip ${k===dfilter?"on":""}" data-c="Alle" data-f="${k}">${l} <i>${cnt[k]}</i></button>`).join("");
   $("dfilter").querySelectorAll("button").forEach(b=>b.onclick=()=>{dfilter=b.dataset.f;dshow=40;drawDup()});
-  const list=gs.map((g,gi)=>[g,gi]).filter(([g])=>dfilter==="Alle"||(dfilter==="exakt")===(g.level==="exakt"));
+  const list=gs.map((g,gi)=>[g,gi]).filter(([g])=>dInF(g));
+  $("dlist").hidden=!list.length;
   $("dlist").innerHTML=list.slice(0,dshow).map(([g,gi])=>dupGroup(g,gi)).join("");
   $("dmore").hidden=list.length<=dshow;$("dmore").textContent=`Mehr anzeigen (${list.length-dshow} weitere)`;
   drawDupSel()}
-$("dlist").addEventListener("change",e=>{const c=e.target.closest("input[data-p]");if(!c)return;
+$("dlist").addEventListener("change",async e=>{const ig=e.target.closest("input[data-ign]");
+  if(ig){const g=dres.groups[ig.dataset.ign],on=ig.checked;
+    try{await api("/api/dupes/ignore",{key:g.key,on});g.ignored=on;if(on)g.files.forEach(f=>dsel.delete(f.path));
+      dres.waste+=on?-g.waste:g.waste;setBadge("nd",dres.groups.filter(x=>!x.ignored).length);
+      toast(on?`„${g.label}“ wird ignoriert`:`„${g.label}“ wird wieder angezeigt`,"ok");drawDup()}catch(err){ig.checked=!on;toast(err.message,"bad")}
+    return}
+  const c=e.target.closest("input[data-p]");if(!c)return;
   c.checked?dsel.add(c.dataset.p):dsel.delete(c.dataset.p);c.closest(".dgf").classList.toggle("sel",c.checked);drawDupSel()});
 $("dlist").addEventListener("click",e=>{const b=e.target.closest("button[data-rest]");if(!b)return;
   const g=dres.groups[b.dataset.rest];g.files.forEach(f=>f.path===g.keep?dsel.delete(f.path):dsel.add(f.path));drawDup()});
-$("dmarkall").onclick=()=>{dres.groups.filter(g=>dfilter==="Alle"||(dfilter==="exakt")===(g.level==="exakt")).forEach(g=>g.files.forEach(f=>{if(f.path!==g.keep)dsel.add(f.path)}));drawDup()};
+$("dmarkall").onclick=()=>{dres.groups.filter(g=>!g.ignored&&dInF(g)).forEach(g=>g.files.forEach(f=>{if(f.path!==g.keep)dsel.add(f.path)}));drawDup()};
 $("dmarknone").onclick=()=>{dsel.clear();drawDup()};
 $("dmore").onclick=()=>{dshow+=40;drawDup()};
 $("dstart").onclick=async()=>{try{await api("/api/dupes/start",{});dWas=true;toast("Scan gestartet","ok");loadDup()}catch(e){toast(e.message,"bad")}};
@@ -2227,5 +2244,5 @@ new ResizeObserver(()=>{document.querySelector("main").style.paddingBottom=dockE
 route();poll();
 api("/api/history").then(r=>{setBadge("nh",r.items.length);$("st-hist").textContent=r.items.length});
 api("/api/leftovers").then(r=>setBadge("nc",r.dirs.length));
-api("/api/dupes").then(r=>setBadge("nd",r.groups.length)).catch(()=>{});
+api("/api/dupes").then(r=>setBadge("nd",r.groups.filter(g=>!g.ignored).length)).catch(()=>{});
 </script></body></html>
