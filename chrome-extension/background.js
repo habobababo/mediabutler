@@ -55,6 +55,30 @@ async function sendLinks(links, pkg) {
   } catch (e) { notify("MediaButler: Fehler", String(e.message || e)); }
 }
 
+// Titel-Abgleich für content.js; Ergebnisse 5 Minuten zwischengespeichert
+const ckCache = new Map();
+async function checkTitles(titles) {
+  const c = await cfg();
+  if (!c.server) return { items: [] };
+  const now = Date.now(), out = new Array(titles.length), ask = [];
+  titles.forEach((t, i) => {
+    const h = ckCache.get(t);
+    if (h && now - h.t < 300000) out[i] = h.r; else ask.push(i);
+  });
+  if (ask.length) {
+    const headers = { "Content-Type": "application/json", ...Object.fromEntries(authHeaders(c).map(h => [h.header, h.value])) };
+    try {
+      const r = await fetch(c.server + "/api/library/check", { method: "POST", headers, body: JSON.stringify({ titles: ask.map(i => titles[i]) }) });
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      const j = await r.json();
+      (j.items || []).forEach((it, k) => { out[ask[k]] = it; ckCache.set(titles[ask[k]], { t: now, r: it }); });
+    } catch (e) { return { items: [], error: String(e.message || e) }; }
+  }
+  if (ckCache.size > 5000) ckCache.clear();
+  return { items: out };
+}
+chrome.storage.onChanged.addListener(ch => { if (ch.server || ch.apiKey || ch.user || ch.pass) ckCache.clear(); });
+
 function notify(title, message) {
   chrome.notifications.create({ type: "basic", iconUrl: "icon.png", title, message });
 }
@@ -75,6 +99,7 @@ chrome.contextMenus.onClicked.addListener((info) => {
 chrome.runtime.onMessage.addListener((msg, _s, reply) => {
   if (msg.type === "send") sendLinks(msg.links, msg.pkg).then(() => reply({ ok: true }));
   if (msg.type === "reload") applyRules().then(() => reply({ ok: true }));
+  if (msg.type === "check") checkTitles(msg.titles || []).then(reply);
   return true;
 });
 

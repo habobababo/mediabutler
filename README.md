@@ -55,6 +55,8 @@ Nach dem Kopieren legt MediaButler zu Titeln mit bestätigter TMDB-/TVDB-ID eine
 
 Auf der Downloads-Seite „🧩 Browser-Plugin laden“ (oder `/api/dl/plugin.zip`). ZIP entpacken, `chrome://extensions` öffnen (Edge: `edge://extensions`), Entwicklermodus einschalten, „Entpackte Erweiterung laden“ und den Ordner wählen. Im Plugin Server-Adresse und API-Key eintragen. Danach landen Click'n'Load-Links automatisch bei MediaButler.
 
+**Titel markieren (ab Plugin 1.1.0):** Auf Webseiten erkennt das Plugin Release-Namen (`Film.2024.German.1080p…`), Folgen (`S01E05`), Staffeln (`Staffel 2`) und Titel mit Jahr (`Film (2024)`) und fragt über `POST /api/library/check` (auch mit API-Key) bei MediaButler nach. Dahinter erscheint ein Abzeichen: ✓ vorhanden, ↑ vorhanden, aber in geringerer Auflösung, ◐ Serie vorhanden, Folge/Staffel fehlt, ✗ fehlt (nur bei eindeutigen Release-Namen). Im Plugin-Fenster lässt sich das ganz, nur für fehlende Titel oder je Seite abschalten. Titel ohne Jahr oder Release-Merkmale werden nicht geprüft.
+
 ### Docker-Image von GitHub
 
 Bei jedem Push baut GitHub das Image für amd64 und arm64 und legt es in der GitHub Container Registry ab: `ghcr.io/habobababo/mediabutler:latest` (zusätzlich `:v<Build-Nr>`). Das Repo ist privat, daher einmalig am Server anmelden: `echo <Token mit read:packages> | docker login ghcr.io -u habobababo --password-stdin`. Dann `docker compose pull && docker compose up -d`.

@@ -56,7 +56,7 @@ func eq(x, y string) bool { return subtle.ConstantTimeCompare([]byte(x), []byte(
 func (a *App) auth(next http.Handler) http.Handler {
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if a.pass == "" || publicPaths[r.URL.Path] ||
-			(a.apiKey != "" && (r.URL.Path == "/api/hook" || r.URL.Path == "/api/dl/add" || r.URL.Path == "/api/dl/cookies" || strings.HasPrefix(r.URL.Path, "/api/cnl")) && eq(r.Header.Get("X-API-Key"), a.apiKey)) ||
+			(a.apiKey != "" && (r.URL.Path == "/api/hook" || r.URL.Path == "/api/dl/add" || r.URL.Path == "/api/dl/cookies" || r.URL.Path == "/api/library/check" || strings.HasPrefix(r.URL.Path, "/api/cnl")) && eq(r.Header.Get("X-API-Key"), a.apiKey)) ||
 			(r.Method == "OPTIONS" && strings.HasPrefix(r.URL.Path, "/api/cnl")) {
 			next.ServeHTTP(w, r)
 			return
@@ -132,6 +132,7 @@ func (a *App) routes() http.Handler {
 	a.dlRoutes(get, post)
 	a.lmRoutes(get, post)
 	a.libRoutes(get, post)
+	a.checkRoutes(get, post)
 	a.fmRoutes(get, post)
 	a.assignRoutes(post)
 	a.epNameRoutes(post)
