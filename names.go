@@ -539,7 +539,11 @@ func (s *Store) mediaID(rel string, skip int) mediaID {
 		dirs = nil
 	}
 	stm := stem(path.Base(rel))
-	if ep := episode(stm, strings.Contains(strings.ToLower(rel), "anime")); ep != nil {
+	ep := episode(stm, strings.Contains(strings.ToLower(rel), "anime"))
+	if ep == nil { // „Ep.11“, „Folge 3“, „E05“ ohne Staffel: Staffel aus dem Ordner (S02 …)
+		ep = looseEp(dirs, stm)
+	}
+	if ep != nil {
 		title, year := ep.title, ep.year
 		if title == "" {
 			t, _ := ctx(dirs)
@@ -633,4 +637,20 @@ func inCats(c string) bool {
 		}
 	}
 	return false
+}
+
+// looseEp: Folge ohne SxxEyy im Namen, Staffel aus dem Ordner, sonst 1.
+func looseEp(dirs []string, stm string) *epInfo {
+	if e := parseEp(path.Join(append(append([]string{}, dirs...), stm)...), false, false, true, &stm); e != nil {
+		return e
+	}
+	if m := reBareEp.FindStringSubmatchIndex(stm); m != nil {
+		_, cs := ctx(dirs)
+		if cs == 0 {
+			cs = 1
+		}
+		t, y := titleYear(stm[:m[0]])
+		return &epInfo{t, y, cs, []int{atoi(stm[m[2]:m[3]])}}
+	}
+	return nil
 }

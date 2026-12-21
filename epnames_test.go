@@ -113,3 +113,16 @@ func TestEpisodeLetterAndSameSize(t *testing.T) {
 		t.Error("sameContent falsch")
 	}
 }
+
+func TestLooseEpDupes(t *testing.T) {
+	s := NewStore(t.TempDir())
+	a := s.mediaID("Anime/Sword.Art.Online/S01/Sword.Art.Online.I.Ep.11.German.DL.PCM.1080p.BluRay.x264-AST4u.mkv", 1)
+	b := s.mediaID("Anime/Sword.Art.Online/S02/Sword.Art.Online.II.Ep.11.German.DL.PCM.1080p.BluRay.x264-AST4u.mkv", 1)
+	if a.typ != "e" || a.extra != "S1:11" || b.extra != "S2:11" || compat(a, b) != "" {
+		t.Errorf("SAO: %+v / %+v / %q", a, b, compat(a, b))
+	}
+	c := s.mediaID("Serien/X/S01/pp_1080p_E12.mkv", 1)
+	if c.typ != "e" || c.extra != "S1:12" {
+		t.Errorf("E12: %+v", c)
+	}
+}
