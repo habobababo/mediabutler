@@ -437,7 +437,7 @@ kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--l
 #cmdq{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px;min-height:56px;background:var(--surface)}
 #cmdq:focus-visible{outline:none}
 #cmdl{max-height:min(420px,55vh);overflow:auto;padding:6px}
-.lsb{position:relative;margin-bottom:12px;max-width:760px}
+.lsb{position:relative;grid-column:1/-1}
 .lsb input{width:100%;box-sizing:border-box}
 #lsl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-height:min(60vh,520px);overflow:auto}
 .lsi{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
@@ -478,6 +478,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
 </nav><div class="navfoot" title="Version und Build">{{VERSION}}</div></div>
 
 <header class="status">
+  <div class="lsb" role="combobox" aria-expanded="false" aria-haspopup="listbox"><input type="search" id="lsq" class="lsq" placeholder="🔍 Mediathek durchsuchen: Film oder Serie" autocomplete="off" aria-label="Mediathek durchsuchen" aria-controls="lsl"><div id="lsl" role="listbox" hidden></div></div>
   <div class="hprog" id="hprog" aria-live="polite"></div>
   <div class="stats">
     <button class="stat s-ready" data-go="sort" title="Bereit zum Kopieren"><b id="st-ready">0</b><span>bereit</span></button>
@@ -498,7 +499,6 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
 
 
 <section id="v-sort">
-  <div class="lsb" role="combobox" aria-expanded="false" aria-haspopup="listbox"><input type="search" id="lsq" class="lsq" placeholder="🔍 Mediathek durchsuchen: Film oder Serie" autocomplete="off" aria-label="Mediathek durchsuchen" aria-controls="lsl"><div id="lsl" role="listbox" hidden></div></div>
   <div id="exbar" class="banner warn" hidden>📦 <span><span id="extxt"></span> <button class="link" id="exgo">Zum Reiter Entpacken</button></span></div>
   <div class="bar">
     <div class="chips" id="tabs"></div>
@@ -1861,7 +1861,7 @@ document.addEventListener("keydown",e=>{
   if(dlgOpen()||t.closest("input,select,textarea,[contenteditable]"))return;
   const dg=(e.code||"").match(/^(?:Digit|Numpad)([1-6])$/);
   if(e.altKey&&dg){const b=$("nav").querySelectorAll("button")[+dg[1]-1];if(b){e.preventDefault();show(b.dataset.v)}return}
-  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey){const sec=$("v-"+view),inp=sec&&sec.querySelector("input[type=search]:not(.lsq)");if(inp){e.preventDefault();inp.focus();inp.select()}}});
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey){const sec=$("v-"+view),inp=(sec&&sec.querySelector("input[type=search]"))||$("lsq");if(inp){e.preventDefault();inp.focus();inp.select()}}});
 
 /* Analyse */
 let ascope="target",ares=null,ashow=100,afilter="Alle",anaWas=false,atimer,P={h264:40,old:60};
