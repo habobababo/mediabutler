@@ -437,6 +437,14 @@ kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--l
 #cmdq{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:16px 18px;font-size:16px;min-height:56px;background:var(--surface)}
 #cmdq:focus-visible{outline:none}
 #cmdl{max-height:min(420px,55vh);overflow:auto;padding:6px}
+.lsb{position:relative;margin-bottom:12px;max-width:760px}
+.lsb input{width:100%;box-sizing:border-box}
+#lsl{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:20;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;max-height:min(60vh,520px);overflow:auto}
+.lsi{display:flex;gap:10px;align-items:center;padding:6px 8px;border-radius:8px;cursor:pointer}
+.lsi.on{background:color-mix(in srgb,var(--brand) 16%,transparent)}
+.lsi img,.lsi .ph{width:34px;height:50px;flex:none;border-radius:4px;object-fit:cover;background:var(--soft)}
+.lsi b{display:block;font-weight:600;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lsi small{color:var(--muted);font-size:12px}.lsi span{min-width:0;flex:1}
 .cmd{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:9px 12px;border-radius:8px;cursor:pointer;font-size:14px}
 .cmd small{color:var(--muted);font-size:12px;white-space:nowrap}.cmd.on{background:color-mix(in srgb,var(--brand) 16%,transparent)}
 .cmdfoot{display:flex;gap:14px;flex-wrap:wrap;padding:8px 14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.cmdfoot kbd{margin-right:2px}
@@ -490,6 +498,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
 
 
 <section id="v-sort">
+  <div class="lsb" role="combobox" aria-expanded="false" aria-haspopup="listbox"><input type="search" id="lsq" class="lsq" placeholder="🔍 Mediathek durchsuchen: Film oder Serie" autocomplete="off" aria-label="Mediathek durchsuchen" aria-controls="lsl"><div id="lsl" role="listbox" hidden></div></div>
   <div id="exbar" class="banner warn" hidden>📦 <span><span id="extxt"></span> <button class="link" id="exgo">Zum Reiter Entpacken</button></span></div>
   <div class="bar">
     <div class="chips" id="tabs"></div>
@@ -1783,6 +1792,35 @@ fmv.addEventListener("drop",async e=>{e.preventDefault();fmv.classList.remove("d
   if(its.every(Boolean)){for(const it of its)await fmWalk(it,"",out)}else for(const f of e.dataTransfer.files)out.push({f,name:f.name});fmQueue(out)});
 
 
+/* Mediathek-Suche auf der Startseite */
+let lsNames=null,lsT=0,lsHits=[],lsSel=0;
+const lsNorm=t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[._\-:]+/g," ");
+function lsLoad(){if(Date.now()-lsT<60000)return Promise.resolve();lsT=Date.now();
+  return api("/api/library/names").then(r=>{lsNames=r.items||[]}).catch(()=>{lsT=0})}
+function lsShow(on){$("lsl").hidden=!on;$("lsq").parentNode.setAttribute("aria-expanded",on?"true":"false")}
+function lsDraw(){const q=lsNorm($("lsq").value.trim()),w=q.split(/\s+/).filter(Boolean);
+  if(!w.length){lsShow(false);return}
+  if(!lsNames){$("lsl").innerHTML='<p class="sub" style="padding:8px 10px">Lade Mediathek …</p>';lsShow(true);return}
+  lsHits=lsNames.map(f=>{const t=lsNorm(ltitle(f.name)),a=lsNorm(f.name);if(!w.every(x=>a.includes(x)))return null;
+    return[(t.startsWith(w[0])?4:0)+(t===q?8:0)+(a.split(" ").some(x=>x.startsWith(w[0]))?1:0),f]}).filter(Boolean)
+    .sort((a,b)=>b[0]-a[0]||a[1].name.localeCompare(b[1].name)).slice(0,12).map(x=>x[1]);
+  lsSel=0;
+  $("lsl").innerHTML=lsHits.length?lsHits.map((f,i)=>{const y=(f.name.match(/\(((?:19|20)\d\d)\)/)||[])[1]||"";
+    return`<div class="lsi${i?"":" on"}" role="option" data-i="${i}"><img loading="lazy" alt="" src="${posterURL(f.cat,f.name)}" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))"><span><b>${esc(ltitle(f.name))}</b><small>${esc(f.cat)}${y?" · "+y:""}</small></span></div>`}).join("")
+    :'<p class="sub" style="padding:8px 10px">Nichts in der Mediathek gefunden</p>';
+  $("lsl").querySelectorAll(".lsi").forEach(d=>{d.onmousedown=e=>{e.preventDefault();lsRun(+d.dataset.i)};d.onmousemove=()=>{lsSel=+d.dataset.i;lsMark()}});
+  lsShow(true)}
+function lsMark(){$("lsl").querySelectorAll(".lsi").forEach((d,i)=>d.classList.toggle("on",i===lsSel));const o=$("lsl").querySelector(".lsi.on");if(o)o.scrollIntoView({block:"nearest"})}
+function lsRun(i){const f=lsHits[i];if(!f)return;lsShow(false);$("lsq").blur();
+  if(lcat!==f.cat){lcat=f.cat;try{localStorage.setItem("lib_cat",lcat)}catch{}}show("lib");openItem(f.name)}
+let lsDeb;$("lsq").addEventListener("input",()=>{clearTimeout(lsDeb);lsDeb=setTimeout(()=>{if(!lsNames||Date.now()-lsT>60000)lsLoad().then(lsDraw);lsDraw()},80)});
+$("lsq").addEventListener("focus",()=>{lsLoad().then(()=>{if($("lsq").value.trim())lsDraw()})});
+$("lsq").addEventListener("blur",()=>setTimeout(()=>lsShow(false),120));
+$("lsq").addEventListener("keydown",e=>{const n=lsHits.length;
+  if((e.key==="ArrowDown"||e.key==="ArrowUp")&&n&&!$("lsl").hidden){e.preventDefault();lsSel=(lsSel+(e.key==="ArrowDown"?1:-1)+n)%n;lsMark()}
+  else if(e.key==="Enter"&&!$("lsl").hidden){e.preventDefault();lsRun(lsSel)}
+  else if(e.key==="Escape"){$("lsq").value="";lsShow(false)}});
+
 /* Suchen und springen (Strg+K) */
 const CMDS=()=>{const out=[],sub={};
   document.querySelectorAll(".subtabs").forEach(t=>t.querySelectorAll("button").forEach((b,i)=>{sub[b.dataset.t]=i?b.textContent.trim():""}));
@@ -1823,7 +1861,7 @@ document.addEventListener("keydown",e=>{
   if(dlgOpen()||t.closest("input,select,textarea,[contenteditable]"))return;
   const dg=(e.code||"").match(/^(?:Digit|Numpad)([1-6])$/);
   if(e.altKey&&dg){const b=$("nav").querySelectorAll("button")[+dg[1]-1];if(b){e.preventDefault();show(b.dataset.v)}return}
-  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey){const sec=$("v-"+view),inp=sec&&sec.querySelector("input[type=search]");if(inp){e.preventDefault();inp.focus();inp.select()}}});
+  if(e.key==="/"&&!e.ctrlKey&&!e.metaKey){const sec=$("v-"+view),inp=sec&&sec.querySelector("input[type=search]:not(.lsq)");if(inp){e.preventDefault();inp.focus();inp.select()}}});
 
 /* Analyse */
 let ascope="target",ares=null,ashow=100,afilter="Alle",anaWas=false,atimer,P={h264:40,old:60};
