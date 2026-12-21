@@ -26,6 +26,7 @@ var (
 	reSeasonT  = regexp.MustCompile(`^Season \d+$`)
 	reEPS      = regexp.MustCompile(`[Ss](\d{1,2})[Ee](\d{1,3})((?:-[Ee]\d{1,3})*)`)
 	reEpTail   = regexp.MustCompile(`[Ee](\d{1,3})`)
+	reBareEp   = regexp.MustCompile(`(?:^|[^A-Za-z0-9])[Ee](\d{1,3})(?:[^A-Za-z0-9]|$)`)
 	reSlashes  = regexp.MustCompile(`[\\/]+`)
 )
 

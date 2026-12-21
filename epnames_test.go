@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"net/http"
 	"net/http/httptest"
 	"os"
@@ -71,5 +72,44 @@ func TestEpisodeNames(t *testing.T) {
 		if r.From != r.To {
 			t.Errorf("Konflikt übersehen: %s -> %s", r.From, r.To)
 		}
+	}
+}
+
+func TestBareEpisodeNumber(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		ep   int
+	}{{"pp_1080p_E01", 1}, {"pp_1080p_E12", 12}, {"Show.E5.x264", 5}} {
+		m := reBareEp.FindStringSubmatch(c.name)
+		if m == nil || atoi(m[1]) != c.ep {
+			t.Errorf("%s: %v", c.name, m)
+		}
+	}
+	if _, s := ctx(parentDirs("S01/pp_1080p_E01.mkv")); s != 1 {
+		t.Errorf("Staffel aus S01: %d", s)
+	}
+	for _, n := range []string{"Episode.mkv", "Formula1080p", "x265E"} {
+		if reBareEp.MatchString(n) {
+			t.Errorf("falsch erkannt: %s", n)
+		}
+	}
+}
+
+func TestEpisodeLetterAndSameSize(t *testing.T) {
+	s := NewStore(t.TempDir())
+	a := s.mediaID("Serien/Mr. Bean (2002)/S01/Mr.Bean.-.Die.Cartoon-Serie.S05E07b.Flohzirkus.German.1080p.mkv", 1)
+	b := s.mediaID("Serien/Mr. Bean (2002)/Season 5/Mr. Bean - Die Cartoon-Serie - S05E07 - Ein Tag im Spa.mkv", 1)
+	if a.id4() == b.id4() {
+		t.Errorf("S05E07b == S05E07: %v", a)
+	}
+	dir := t.TempDir()
+	w := func(n string, c byte) string {
+		p := dir + "/" + n
+		os.WriteFile(p, bytes.Repeat([]byte{c}, 300000), 0o644)
+		return p
+	}
+	x, y, z := w("x", 1), w("y", 2), w("z", 1)
+	if sameContent(x, y) || !sameContent(x, z) {
+		t.Error("sameContent falsch")
 	}
 }

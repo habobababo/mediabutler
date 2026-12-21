@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"encoding/json"
 	"errors"
@@ -225,7 +226,8 @@ type DupFileJSON struct {
 	Groups []DupGroup `json:"groups"`
 }
 
-func findGroups(ents []dEnt) ([][]int, []map[string]bool) {
+// findGroups: same(i, j) bestätigt einen reinen Größen-Treffer (nil = Größe reicht).
+func findGroups(ents []dEnt, same func(i, j int) bool) ([][]int, []map[string]bool) {
 	n := len(ents)
 	par := make([]int, n)
 	why := make([]map[string]bool, n)
@@ -278,8 +280,12 @@ func findGroups(ents []dEnt) ([][]int, []map[string]bool) {
 	}
 	for _, k := range szOrder {
 		ids := bySize[k]
-		for _, j := range ids[1:] {
-			union(ids[0], j, "Gleiche Dateigröße")
+		for x, i := range ids {
+			for _, j := range ids[x+1:] {
+				if find(i) != find(j) && (same == nil || same(i, j)) {
+					union(i, j, "Gleiche Dateigröße")
+				}
+			}
 		}
 	}
 	repSet := map[int]bool{}
@@ -394,7 +400,9 @@ func (a *App) runDupes() {
 		}
 		ents[i] = e
 	}
-	idx, whys := findGroups(ents)
+	idx, whys := findGroups(ents, func(i, j int) bool {
+		return sameContent(filepath.Join(a.target, filepath.FromSlash(ents[i].rel)), filepath.Join(a.target, filepath.FromSlash(ents[j].rel)))
+	})
 	groups := []DupGroup{}
 	for gi, ids := range idx {
 		fs := make([]dEnt, len(ids))
@@ -993,3 +1001,36 @@ func (a *App) hDupesDelete(w http.ResponseWriter, r *http.Request) {
 }
 
 func (a *App) libReady() bool { a.lib.mu.Lock(); defer a.lib.mu.Unlock(); return a.lib.data != nil }
+
+// sameContent: gleich große Dateien vergleichen Anfang, Mitte und Ende (je 64 KiB).
+// Verschiedene Folgen können byte-genau gleich groß sein (z. B. alte AVIs mit fester Bitrate).
+func sameContent(p1, p2 string) bool {
+	f1, err := os.Open(p1)
+	if err != nil {
+		return false
+	}
+	defer f1.Close()
+	f2, err := os.Open(p2)
+	if err != nil {
+		return false
+	}
+	defer f2.Close()
+	st, err := f1.Stat()
+	if err != nil {
+		return false
+	}
+	const chunk = 64 << 10
+	size := st.Size()
+	b1, b2 := make([]byte, chunk), make([]byte, chunk)
+	for _, off := range []int64{0, size / 2, size - chunk} {
+		if off < 0 {
+			off = 0
+		}
+		n1, _ := f1.ReadAt(b1, off)
+		n2, _ := f2.ReadAt(b2, off)
+		if n1 != n2 || !bytes.Equal(b1[:n1], b2[:n2]) {
+			return false
+		}
+	}
+	return true
+}

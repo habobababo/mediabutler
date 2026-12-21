@@ -129,6 +129,7 @@ var (
 	reBrackets  = regexp.MustCompile(`[\[\]{}()]+`)
 	reIDNorm    = regexp.MustCompile(`(?i)^\s*(?:(tmdb|tvdb)(?:id)?\s*[:\-_ ]?\s*)?(\d{1,10})\s*$`)
 	reLangWord  = regexp.MustCompile(`(?i)doku|documentary|docu\b|dokumentation`)
+	reEpLetter  = regexp.MustCompile(`[Ss]\d{1,2}[ ._-]*[Ee]\d{1,3}([a-dA-D])(?:[^A-Za-z0-9]|$)`)
 	reTitleNum  = regexp.MustCompile(`^(.*?[A-Za-zÄÖÜäöü].*?)[ -]+(\d{1,4})$`)
 	reDigits1_4 = regexp.MustCompile(`^\d{1,4}$`)
 	reAnimeBr   = regexp.MustCompile(`^\[[^\]]+\]`)
@@ -553,6 +554,11 @@ func (s *Store) mediaID(rel string, skip int) mediaID {
 					ex += ","
 				}
 				ex += strconv.Itoa(x)
+			}
+			if m := reEpLetter.FindStringSubmatch(stm); m != nil { // S05E07a/S05E07b sind zwei Folgen
+				l := strings.ToLower(m[1])
+				es += l
+				ex += l
 			}
 			return mediaID{"e", skey(title), year, ex, showName2(title, year) + " " + es}
 		}

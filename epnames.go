@@ -399,6 +399,14 @@ func (a *App) epPlan(cat, name string, only []string, fresh bool) (*epPlan, erro
 				s, eps, ok = e.season, e.eps, true
 			}
 		}
+		if !ok { // nur „E01" ohne Staffel im Namen: Staffel aus dem Ordner (S01, Season 1 …), sonst 1
+			if m := reBareEp.FindStringSubmatch(stem(fn)); m != nil {
+				s, eps, ok = 1, []int{atoi(m[1])}, true
+				if _, cs := ctx(parentDirs(r)); cs != 0 {
+					s = cs
+				}
+			}
+		}
 		if !ok {
 			row.Note = "keine Folgennummer erkannt"
 			pl.Rows = append(pl.Rows, row)
