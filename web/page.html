@@ -1024,7 +1024,7 @@ $("v-lmatch").onclick=async e=>{const t=e.target.closest("button");if(!t)return;
   if(t.id==="lstop"){await api("/api/libmatch/stop",{});setTimeout(loadLm,500)}};
 let lmTick=0;setInterval(()=>{lmTick++;if(view==="lmatch"||lmTick%6===0)loadLm()},1500);
 /* Downloads */
-const dlSel=new Set(),dlOpen=new Set(),DLI={wartet:"⏳",lädt:"⬇️",fertig:"✅",fehler:"⛔",pausiert:"⏸️"};
+const dlSel=new Set(),dlOpen=new Set(),dlHOpen=new Set(),DLI={wartet:"⏳",lädt:"⬇️",fertig:"✅",fehler:"⛔",pausiert:"⏸️"};
 let dlBusy=false;
 function fillDlCfg(c){$("dl-dir").value=$("dl-dir").matches(":focus")?$("dl-dir").value:c.dir;if(!$("dl-par").matches(":focus"))$("dl-par").value=c.parallel;
     if(!$("dl-login").matches(":focus"))$("dl-login").value=c.dd_login||"";
@@ -1040,6 +1040,16 @@ const spd=n=>n>0?fmt(n)+"/s":"";
 const dlErrs=p=>{const m=new Map();p.items.forEach(i=>{if(i.err&&i.status!=="fertig")m.set(i.err,(m.get(i.err)||0)+1)});
   const l=[...m].sort((a,b)=>b[1]-a[1]);if(!l.length)return"";
   return `<div class="err" style="overflow-wrap:anywhere">${l.slice(0,3).map(([t,n])=>`⚠️ ${p.total>1?`${n} ${n===1?"Teil":"Teile"}: `:""}${esc(t)}`).join("\n")}${l.length>3?`\n… ${l.length-3} weitere Meldung(en) unter „Teile zeigen“`:""}</div>`};
+// Teilnummer und Vollständigkeit (Prüfung in volumes.go)
+const dlPartNo=i=>i.part?`<b>Teil ${i.part}</b><span class="sub"> / ${i.of}</span>`:"–";
+const DLC={ok:["ok","✅ Vollständig"],missing:["bad","⛔ Unvollständig"],maybe:["warn","⚠️ Vielleicht unvollständig"]};
+const dlChkTag=c=>c&&DLC[c.state]?`<span class="tag ${DLC[c.state][0]}">${DLC[c.state][1]}</span>`:"";
+const dlChkMsg=c=>c&&c.msgs&&c.msgs.length?`<div class="${c.state==="missing"?"err":"gap"}" style="overflow-wrap:anywhere;white-space:pre-line">${c.msgs.map(esc).join("\n")}</div>`:"";
+const dlHist=x=>{const k=x.name+"|"+x.at,open=dlHOpen.has(k);
+  return `<div class="amit"><span>📦 ${esc(x.name)}</span> ${dlChkTag(x.check)} <span class="sub">${x.files} Datei(en) · ${fmt(x.size)} · ${new Date(x.at).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span> <button class="rn" data-hk="${esc(k)}" aria-expanded="${open}">${open?"▾ Teile verbergen":"▸ Teile zeigen"}</button>${dlChkMsg(x.check)}
+   ${!open?"":!x.parts?`<div class="sub" style="margin-top:6px">Für dieses Paket wurden noch keine Teile gespeichert. Das gibt es erst bei Downloads ab dieser Version.</div>`:
+    `<div class="table" style="margin-top:8px"><table><tbody>${x.parts.map(i=>`<tr><td style="white-space:nowrap">${dlPartNo(i)}</td><td class="f">${esc(i.name)}</td><td style="white-space:nowrap">${i.missing?`<span class="tag bad">⛔ fehlt</span>`:"✅ geladen"}</td><td class="s">${i.missing?"":fmt(i.size)}</td></tr>`).join("")}</tbody></table></div>`}</div>`};
+$("dlhist").onclick=e=>{const k=e.target.closest("button")?.dataset.hk;if(k===undefined)return;dlHOpen.has(k)?dlHOpen.delete(k):dlHOpen.add(k);loadDl()};
 async function loadDl(cfg){try{const r=await api("/api/dl");
   setBadge("ndl",r.active);
   const gb=$("dlgbar");gb.hidden=!dlSel.size;$("dlmerge").textContent=`📦 ${dlSel.size} Paket(e) zusammenfassen`;
@@ -1047,16 +1057,16 @@ async function loadDl(cfg){try{const r=await api("/api/dl");
   if(view!=="dl")return;
   if(Date.now()-accT>60000)loadAcc();
   const hb=$("dlhist");hb.hidden=!(r.history&&r.history.length);
-  if(!hb.hidden)hb.innerHTML=`<b>✅ Zuletzt abgeschlossen</b>`+r.history.map(x=>`<div class="amit"><span>📦 ${esc(x.name)}</span> <span class="sub">${x.files} Datei(en) · ${fmt(x.size)} · ${new Date(x.at).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"})}</span></div>`).join("");
+  if(!hb.hidden)hb.innerHTML=`<b>✅ Zuletzt abgeschlossen</b>`+r.history.map(dlHist).join("");
   const pk=r.packages;$("dlempty").hidden=!!pk.length;
   const tot=pk.reduce((a,p)=>a+p.speed,0);$("dlsum").textContent=pk.length?`${pk.length} Paket(e)${tot?" · "+spd(tot):""}`:"";
   $("dlpk").innerHTML=pk.map(p=>{const pct=p.size?Math.min(100,Math.round(p.done*100/p.size)):(p.status==="fertig"?100:0),open=dlOpen.has(p.name);
     const cl=p.status==="fertig"?"ok":p.status==="fehler"?"bad":p.status==="pausiert"?"warn":"";
     return `<div class="card wide dlp" data-p="${esc(p.name)}"><div class="exh"><label class="pk"><input type="checkbox" data-sel="${esc(p.name)}" ${dlSel.has(p.name)?"checked":""}> <b>📦 ${esc(p.name)}</b></label><span class="tag ${cl}">${DLI[p.status]||""} ${p.status}</span></div>
      <div class="prog thin ${p.status==="lädt"?"run":""}"><i style="width:${pct}%"></i></div>
-     <div class="sub">${p.finished}/${p.total} Teile · ${fmt(p.done)}${p.size?" von "+fmt(p.size):""}${p.speed?" · "+spd(p.speed):""}</div>${dlErrs(p)}
+     <div class="sub">${p.finished}/${p.total} Teile · ${fmt(p.done)}${p.size?" von "+fmt(p.size):""}${p.speed?" · "+spd(p.speed):""}</div>${dlChkMsg(p.check)}${dlErrs(p)}
      <div class="bar" style="margin:8px 0 0"><button data-act="resume" data-pkg="${esc(p.name)}">▶️ Starten</button><button data-act="pause" data-pkg="${esc(p.name)}">⏸️ Pause</button><button data-act="retry" data-pkg="${esc(p.name)}">↻ Neu versuchen</button><button class="danger" data-act="remove" data-pkg="${esc(p.name)}">🗑️ Entfernen</button><button data-ren="${esc(p.name)}">✏️ Umbenennen</button><button data-tgp="${esc(p.name)}">${open?"▾ Teile verbergen":"▸ Teile zeigen"}</button></div>
-     ${open?`<div class="table" style="margin-top:8px"><table><tbody>${p.items.map(i=>`<tr><td class="f">${esc(i.name||i.url)}${i.err?`<div class="sub" style="color:var(--bad,#e58)">${esc(i.err)}</div>`:""}</td><td>${DLI[i.status]||""} ${i.status}</td><td class="s">${i.size?fmt(i.done)+" / "+fmt(i.size):""} ${spd(i.speed)}</td><td><button data-act="${i.status==="lädt"?"pause":"retry"}" data-id="${i.id}">${i.status==="lädt"?"⏸️":"↻"}</button><button data-mv="${i.id}" title="In anderes Paket verschieben">📦</button><button data-act="remove" data-id="${i.id}">🗑️</button></td></tr>`).join("")}</tbody></table></div>`:""}</div>`}).join("");
+     ${open?`<div class="table" style="margin-top:8px"><table><tbody>${p.items.map(i=>`<tr><td style="white-space:nowrap">${dlPartNo(i)}</td><td class="f">${esc(i.name||i.url)}${i.err?`<div class="sub" style="color:var(--bad,#e58)">${esc(i.err)}</div>`:""}</td><td>${DLI[i.status]||""} ${i.status}</td><td class="s">${i.size?fmt(i.done)+" / "+fmt(i.size):""} ${spd(i.speed)}</td><td><button data-act="${i.status==="lädt"?"pause":"retry"}" data-id="${i.id}">${i.status==="lädt"?"⏸️":"↻"}</button><button data-mv="${i.id}" title="In anderes Paket verschieben">📦</button><button data-act="remove" data-id="${i.id}">🗑️</button></td></tr>`).join("")}</tbody></table></div>`:""}</div>`}).join("");
  }catch{}}
 async function dlGroup(body,msg){try{await api("/api/dl/group",body);toast(msg,"ok")}catch(e){toast(e.message,"bad")}dlSel.clear();loadDl()}
 $("dlpk").onchange=e=>{const c=e.target.dataset.sel;if(c===undefined)return;e.target.checked?dlSel.add(c):dlSel.delete(c);$("dlgbar").hidden=!dlSel.size;$("dlmerge").textContent=`📦 ${dlSel.size} Paket(e) zusammenfassen`};

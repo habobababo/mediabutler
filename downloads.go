@@ -49,6 +49,7 @@ type DLItem struct {
 	Err    string `json:"err,omitempty"`
 	Added  string `json:"added"`
 	Speed  int64  `json:"speed"`
+	Vol    int    `json:"vol,omitempty"` // Endblock des RAR-Teils, siehe rarEnd
 	Tries  int    `json:"-"`
 }
 
@@ -605,9 +606,10 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 		d.fail(it, ctx, err)
 		return
 	}
+	vol := rarEnd(final)
 	d.mu.Lock()
 	delete(d.cancel, it.ID)
-	it.Status, it.Done, it.Size, it.Speed, it.Err = "fertig", cur, cur, 0, ""
+	it.Status, it.Done, it.Size, it.Speed, it.Err, it.Vol = "fertig", cur, cur, 0, "", vol
 	pkgFin := true
 	for _, o := range d.f.Items {
 		if o.Pkg == it.Pkg && o.Status != "fertig" {
@@ -618,13 +620,14 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 	var sum string
 	if pkgFin {
 		// Fertiges Paket aus der Liste nehmen (Dateien bleiben im Zielordner) und im Verlauf merken
-		var keep []*DLItem
+		var keep, fin []*DLItem
 		var size int64
 		n := 0
 		for _, o := range d.f.Items {
 			if o.Pkg == it.Pkg {
 				size += o.Size
 				n++
+				fin = append(fin, o)
 			} else {
 				keep = append(keep, o)
 			}
@@ -632,12 +635,16 @@ func (d *dlManager) run(ctx context.Context, it *DLItem) {
 		d.f.Items = keep
 		delete(d.pkgDone, it.Pkg)
 		delete(d.pkgBeg, it.Pkg)
-		d.hist = append([]M{{"name": it.Pkg, "files": n, "size": size, "at": time.Now().Format(time.RFC3339)}}, d.hist...)
+		parts, chk := checkParts(diskParts(itemParts(fin), dir))
+		d.hist = append([]M{{"name": it.Pkg, "files": n, "size": size, "at": time.Now().Format(time.RFC3339), "parts": parts, "check": chk}}, d.hist...)
 		if len(d.hist) > 10 {
 			d.hist = d.hist[:10]
 		}
 		d.a.save("dl_hist.json", d.hist)
 		sum = fmt.Sprintf("%d Datei(en), %s", n, hsize(float64(size)))
+		if len(chk.Msgs) > 0 {
+			sum += "\n⚠️ " + map[bool]string{true: "Unvollständig", false: "Vielleicht unvollständig"}[chk.State == "missing"] + ": " + cutRunes(strings.Join(chk.Msgs, "\n"), 600)
+		}
 	}
 	d.saveLocked()
 	d.mu.Unlock()
@@ -745,6 +752,12 @@ func (d *dlManager) cnlServer() {
 
 // ---------- API ----------
 
+type dlRow struct {
+	DLItem
+	Part int `json:"part"`
+	Of   int `json:"of"`
+}
+
 func (d *dlManager) view() M {
 	d.mu.Lock()
 	defer d.mu.Unlock()
@@ -779,7 +792,17 @@ func (d *dlManager) view() M {
 	active := 0
 	for _, p := range order {
 		p.Done, p.Size, p.Speed, _, _ = pkgProgress(p.Items)
-		sort.SliceStable(p.Items, func(i, j int) bool { return p.Items[i].Name < p.Items[j].Name })
+		parts, chk := checkParts(itemParts(p.Items))
+		byID := map[int]*DLItem{}
+		for _, it := range p.Items {
+			byID[it.ID] = it
+		}
+		items := make([]dlRow, 0, len(p.Items))
+		for _, x := range parts {
+			if it := byID[x.id]; it != nil {
+				items = append(items, dlRow{*it, x.Part, x.Of})
+			}
+		}
 		st := "wartet"
 		switch {
 		case p.nd == len(p.Items):
@@ -794,7 +817,7 @@ func (d *dlManager) view() M {
 		if st == "lädt" {
 			active++
 		}
-		pkgs = append(pkgs, M{"name": p.Name, "items": p.Items, "size": p.Size, "done": p.Done, "speed": p.Speed, "status": st, "finished": p.nd, "total": len(p.Items)})
+		pkgs = append(pkgs, M{"name": p.Name, "items": items, "check": chk, "size": p.Size, "done": p.Done, "speed": p.Speed, "status": st, "finished": p.nd, "total": len(p.Items)})
 	}
 	hist := d.hist
 	if hist == nil {
