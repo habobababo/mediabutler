@@ -85,7 +85,8 @@ type Config struct {
 	TgErrors     bool   `json:"tg_errors"`
 	TgSilent     bool   `json:"tg_silent"`
 	Jellyfin     bool   `json:"jellyfin"`
-	EpTitles     bool   `json:"ep_titles"` // Folgentitel beim Kopieren ergänzen
+	EpTitles     bool   `json:"ep_titles"`  // Folgentitel beim Kopieren ergänzen
+	FollowEps    bool   `json:"follow_eps"` // neue Folgen vorhandener Serien sofort nachkopieren
 	JfScan       bool   `json:"jf_scan"`
 	JfURL        string `json:"jf_url"`
 	JfKey        string `json:"jf_key"`
@@ -100,7 +101,7 @@ type Config struct {
 
 func defaultConfig() Config {
 	return Config{Cron: "0 3 * * *", MoveAfter: env("MOVE_AFTER", "0") == "1", TgStart: true, TgDone: true, TgUnclear: true, TgNew: true,
-		TgProgress: true, TgErrors: true, TgSilent: true, Jellyfin: true, EpTitles: true,
+		TgProgress: true, TgErrors: true, TgSilent: true, Jellyfin: true, EpTitles: true, FollowEps: true,
 		JfScan: env("JELLYFIN_URL", "") != "" && env("JELLYFIN_API_KEY", "") != "",
 		JfURL:  strings.TrimRight(env("JELLYFIN_URL", ""), "/"), JfKey: env("JELLYFIN_API_KEY", ""), JfMode: "partial",
 		ExtractAuto: true, ExtractDel: true, TgPw: true, JfRoot: strings.TrimRight(env("JELLYFIN_ROOT", ""), "/"),

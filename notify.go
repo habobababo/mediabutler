@@ -565,7 +565,11 @@ func (a *App) watchOnce(st *watchState) {
 	items, unclear := a.scan()
 	a.unclearNotice(unclear)
 	keys := map[string]item{}
+	busy := a.busySrc()
 	for _, it := range items {
+		if busy[it.src] { // läuft schon (z. B. automatisch nachkopierte Folge)
+			continue
+		}
 		keys[it.src+"|"+strconv.FormatInt(a.srcSize(it.src), 10)] = it
 	}
 	var seenF struct {
@@ -624,9 +628,11 @@ func (a *App) watchOnce(st *watchState) {
 
 func (a *App) watcher() {
 	st := &watchState{lastNew: map[string]bool{}}
+	tried := map[string]bool{}
 	for {
 		time.Sleep(watchEvery)
 		a.purgeSamples(false)
+		a.followOnce(tried)
 		a.watchOnce(st)
 	}
 }

@@ -841,6 +841,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <label class="opt"><input type="checkbox" id="cu"><span><b>Reste danach aufräumen</b><small>Ordner ohne Medien werden automatisch gelöscht.</small></span></label>
     <label class="opt"><input type="checkbox" id="jf"><span><b>Jellyfin-Benennung</b><small>Ordner und Dateien werden umbenannt: „Titel (Jahr)“ bzw. „Serie/Season 01/Serie S01E02“. Aus: Originalnamen bleiben.</small></span></label>
     <label class="opt"><input type="checkbox" id="ept"><span><b>Folgentitel ergänzen</b><small>Holt beim Kopieren den Titel von TMDB/TVDB: „Serie S01E02 - Titel“, dazu eine NFO je Folge. Braucht die Jellyfin-Benennung, einen API-Key und eine Serie mit ID.</small></span></label>
+    <label class="opt"><input type="checkbox" id="fol"><span><b>Neue Folgen automatisch nachkopieren</b><small>Liegt die Serie schon in der Mediathek, wird jede neue Folge sofort kopiert, auch ohne Zeitplan und bei unvollständiger Staffel. Vorhandene Folgen und neue Serien bleiben unberührt.</small></span></label>
     <label class="opt"><input type="checkbox" id="jfs"><span><b>Jellyfin-Bibliothek nach der Warteschlange scannen</b><small>Sobald alle Aufträge durch sind und etwas kopiert wurde, wird einmal ein Scan ausgelöst.</small></span></label>
     <div id="jfbox" style="margin:6px 0 0 30px;display:grid;gap:8px">
       <input id="jfurl" placeholder="http://jellyfin:8096" autocomplete="off">
@@ -1956,7 +1957,7 @@ function lastInfo(s){$("last").textContent=s.last_run?`${fdate(s.last_run)}: ${s
 function nextList(n,err){$("cerr").textContent=err||"";$("next").innerHTML=n.map(x=>`<li>${esc(x)}</li>`).join("")}
 function tokHint(set){$("tgtok").value="";$("tgtok").placeholder=set?"Token gespeichert (leer lassen zum Behalten)":"Bot-Token (123456:ABC…)"}
 function fillSettings(s){
-  $("en").checked=s.enabled;$("cron").value=s.cron;$("mv").checked=s.move_after;$("cu").checked=s.cleanup_after;$("jf").checked=s.jellyfin!==false;$("ept").checked=s.ep_titles!==false;$("exauto").checked=s.extract_auto!==false;$("exdel").checked=s.extract_delete!==false;$("jfs").checked=!!s.jf_scan;$("jfmode").value=s.jf_mode||"partial";$("jfroot").value=s.jf_root||"";$("jfroot").placeholder="Zielordner aus Sicht von Jellyfin (leer = "+s.info.target+")";$("jfurl").value=s.jf_url||"";$("jfkey").value="";
+  $("en").checked=s.enabled;$("cron").value=s.cron;$("mv").checked=s.move_after;$("cu").checked=s.cleanup_after;$("jf").checked=s.jellyfin!==false;$("ept").checked=s.ep_titles!==false;$("fol").checked=s.follow_eps!==false;$("exauto").checked=s.extract_auto!==false;$("exdel").checked=s.extract_delete!==false;$("jfs").checked=!!s.jf_scan;$("jfmode").value=s.jf_mode||"partial";$("jfroot").value=s.jf_root||"";$("jfroot").placeholder="Zielordner aus Sicht von Jellyfin (leer = "+s.info.target+")";$("jfurl").value=s.jf_url||"";$("jfkey").value="";
   $("jfkey").placeholder=s.jf_key_set?"API-Key gespeichert (leer lassen zum Behalten)":"API-Key (Jellyfin → Dashboard → API-Schlüssel)";$("jfmsg").textContent=s.jf_last?"Zuletzt: "+s.jf_last:"";
   $("tge").checked=s.tg_enabled;$("puburl").value=s.public_url||"";$("tgchat").value=s.tg_chat;$("tgs").checked=s.tg_start;$("tgd").checked=s.tg_done;$("tgu").checked=s.tg_unclear;
   $("tgn").checked=s.tg_new;$("tgp").checked=s.tg_progress;$("tgr").checked=s.tg_errors;$("tgq").checked=s.tg_silent;
@@ -1972,7 +1973,7 @@ function fillSettings(s){
 async function loadSched(){fillSettings(await api("/api/settings"));await loadRules();drawRules();loadMeta();loadUpd()}
 let pt;$("cron").oninput=()=>{drawPresets();clearTimeout(pt);pt=setTimeout(async()=>{
   const r=await api("/api/cron?expr="+encodeURIComponent($("cron").value));nextList(r.next||[],r.error)},300)};
-const collect=()=>({enabled:$("en").checked,cron:$("cron").value,move_after:$("mv").checked,cleanup_after:$("cu").checked,jellyfin:$("jf").checked,ep_titles:$("ept").checked,jf_scan:$("jfs").checked,jf_url:$("jfurl").value,jf_key:$("jfkey").value,jf_mode:$("jfmode").value,jf_root:$("jfroot").value,
+const collect=()=>({enabled:$("en").checked,cron:$("cron").value,move_after:$("mv").checked,cleanup_after:$("cu").checked,jellyfin:$("jf").checked,ep_titles:$("ept").checked,follow_eps:$("fol").checked,jf_scan:$("jfs").checked,jf_url:$("jfurl").value,jf_key:$("jfkey").value,jf_mode:$("jfmode").value,jf_root:$("jfroot").value,
   tg_enabled:$("tge").checked,tg_token:$("tgtok").value,tg_chat:$("tgchat").value,tg_start:$("tgs").checked,tg_done:$("tgd").checked,tg_unclear:$("tgu").checked,
   tg_new:$("tgn").checked,tg_progress:$("tgp").checked,tg_errors:$("tgr").checked,tg_silent:$("tgq").checked,public_url:$("puburl").value});
 async function saveAll(out){for(const id of["saved","saved2","tgmsg"])$(id).textContent="";try{

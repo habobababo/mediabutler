@@ -40,6 +40,7 @@ type exEntry struct {
 	Sig, State, Msg     string
 	Pct                 int
 	Found, RetryAfter   float64
+	Newest              float64 // jüngster Teil auf der Platte
 	Force, Cancel       bool
 	PwHint              string
 }
@@ -90,15 +91,6 @@ func (a *App) extractBlocked() []string {
 	}
 	sort.Strings(out)
 	return out
-}
-
-func exBlocked(rel string, bl []string) bool {
-	for _, d := range bl {
-		if rel == d || strings.HasPrefix(rel, d+"/") {
-			return true
-		}
-	}
-	return false
 }
 
 func (a *App) exSummary() M {
@@ -162,7 +154,7 @@ func missingMsg(vols map[int]string) string {
 func (a *App) findArchives() []archive {
 	groups := map[string]*archive{}
 	var order []string
-	partialDirs := map[string]bool{}
+	partials := map[string][]map[string]bool{} // Ordner -> Folgen der noch ladenden Dateien (nil = unbekannt)
 	grp := func(rel, kind, base string) *archive {
 		d := path.Dir(rel)
 		if d == "." {
@@ -190,7 +182,7 @@ func (a *App) findArchives() []archive {
 			if d == "." {
 				d = ""
 			}
-			partialDirs[d] = true
+			partials[d] = append(partials[d], epKeys(n))
 			continue
 		}
 		if strings.HasPrefix(n, ".") {
@@ -267,7 +259,13 @@ func (a *App) findArchives() []archive {
 		}
 		h := md5.Sum([]byte(relMain))
 		g.id, g.parts, g.size, g.newest, g.main = hex.EncodeToString(h[:])[:10], files, size, newest, main
-		g.partial = partialDirs[g.dir]
+		// Lädt nur eine andere Folge, muss dieses Archiv nicht warten
+		own := epKeys(g.base)
+		for _, pe := range partials[g.dir] {
+			if own == nil || pe == nil || overlap(own, pe) {
+				g.partial = true
+			}
+		}
 		out = append(out, *g)
 	}
 	return out
@@ -384,7 +382,7 @@ func (a *App) extractScan() {
 			a.ex.m[ar.id] = e
 		}
 		changed := e.Sig != sig
-		e.Name, e.Dir, e.Main, e.Parts, e.Size, e.Sig = ar.base, ar.dir, ar.main, ar.parts, ar.size, sig
+		e.Name, e.Dir, e.Main, e.Parts, e.Size, e.Sig, e.Newest = ar.base, ar.dir, ar.main, ar.parts, ar.size, sig, ar.newest
 		if e.State == "läuft" {
 			continue
 		}

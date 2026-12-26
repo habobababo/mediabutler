@@ -355,7 +355,7 @@ func (a *App) isCopied(cm map[string]sig, rel string) bool {
 
 func (a *App) scan() ([]item, []string) {
 	a.purgeSamples(true)
-	cm, bl := a.copied(), a.extractBlocked()
+	cm, bl := a.copied(), a.exBlocks()
 	var items []item
 	unclear := []string{}
 	for _, rel := range walkFiles(a.source) {
@@ -742,7 +742,7 @@ func (a *App) dirInfo(name string) map[string]any {
 		if videoExt[ext] {
 			media++
 		}
-		if partialExt[ext] {
+		if partialExt[ext] || ext == ".mbdl" { // .mbdl: eigener Download-Manager, evtl. pausiert
 			partial = true
 		}
 		if archiveExt[ext] || reArchPart.MatchString(ext) {

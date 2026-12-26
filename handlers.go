@@ -60,7 +60,7 @@ func uniq(l []string) []string {
 
 func (a *App) hFiles(w http.ResponseWriter, r *http.Request) {
 	a.purgeSamples(true)
-	cm, busy, bl := a.copied(), a.busySrc(), a.extractBlocked()
+	cm, busy, bl := a.copied(), a.busySrc(), a.exBlocks()
 	out := []M{}
 	shows := map[string]bool{}
 	ast, autoCache := a.autoLoad(), map[string]M{}
@@ -576,6 +576,7 @@ func (a *App) hSettingsSet(w http.ResponseWriter, r *http.Request) {
 		c.TgNew, c.TgProgress = flag("tg_new", old.TgNew), flag("tg_progress", old.TgProgress)
 		c.TgErrors, c.TgSilent, c.Jellyfin = flag("tg_errors", old.TgErrors), flag("tg_silent", old.TgSilent), flag("jellyfin", old.Jellyfin)
 		c.EpTitles = flag("ep_titles", old.EpTitles)
+		c.FollowEps = flag("follow_eps", old.FollowEps)
 	})
 	js(w, 200, a.settingsPayload())
 }

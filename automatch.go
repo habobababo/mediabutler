@@ -209,7 +209,7 @@ func (a *App) autoMatchCycle(limit int) int {
 	autoMu.Lock()
 	defer autoMu.Unlock()
 	st := a.autoLoad()
-	cm, bl := a.copied(), a.extractBlocked()
+	cm, bl := a.copied(), a.exBlocks()
 	var subs []autoSubject
 	seen := map[string]bool{}
 	for _, rel := range walkFiles(a.source) {
@@ -299,7 +299,7 @@ func (a *App) autoRoutes(get, post func(string, http.HandlerFunc)) {
 		pending, done := []AutoItem{}, []AutoItem{}
 		// Nur Titel zeigen, die noch unsortiert in der Quelle liegen (verschobene oder gelöschte verschwinden)
 		live := map[string]bool{}
-		cm, bl := a.copied(), a.extractBlocked()
+		cm, bl := a.copied(), a.exBlocks()
 		for _, rel := range walkFiles(a.source) {
 			name := path.Base(rel)
 			if !videoExt[lowerExt(name)] || strings.HasPrefix(name, ".") || reSample.MatchString(name) || hiddenRel(rel) || exBlocked(rel, bl) || a.isCopied(cm, rel) {
