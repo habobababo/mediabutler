@@ -176,7 +176,7 @@ func (a *App) libDirs(cat string) ([]libDir, [][]string, error) {
 	items := a.lmLoad().Items // ID aus dem Bibliothek-Abgleich, wenn der Ordnername keine hat
 	pk := posterKind(cat)
 	for i := range dirs {
-		dirs[i].ID = a.folderID(cat, dirs[i].Name, items)
+		dirs[i].ID = a.titleID(cat, dirs[i].Name, items)
 	}
 	sort.Slice(dirs, func(i, j int) bool { return strings.ToLower(dirs[i].Name) < strings.ToLower(dirs[j].Name) })
 	var wg sync.WaitGroup

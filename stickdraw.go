@@ -51,7 +51,7 @@ var posterFonts = [][2]string{{"Montserrat-ExtraBold", "Klar, kräftig"}, {"Mont
 
 func defaultTemplate() pTemplate {
 	return pTemplate{Image: "own", FrameColor: "#0b0d10", Layers: []pLayer{{Type: "stickers", X: .035, Y: .025, Align: "l", VA: "o", Size: .083,
-		Style: "glas", Dir: "row", Show: []string{"4k", "hdr", "dv", "audio"}}}}
+		Style: "glas", Dir: "row", Show: []string{"4k", "hd", "hdr", "dv", "audio"}}}}
 }
 
 func oneOf(v, def string, l ...string) string {

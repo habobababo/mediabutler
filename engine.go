@@ -85,6 +85,11 @@ type App struct {
 	posters posterQueue
 	design  designState
 	detail  detailCache
+	idx     titleIndex
+	cal     calStore
+	coll    collStore
+	tasksMu sync.Mutex
+	tasksN  int
 	seasons seasonCache
 	diskMu  sync.Mutex
 	diskT   time.Time

@@ -1,0 +1,22 @@
+[Unit]
+Description=MediaButler
+After=network-online.target
+Wants=network-online.target
+RequiresMountsFor=/incoming /media
+
+[Service]
+EnvironmentFile=/etc/mediabutler/mediabutler.env
+ExecStart=/opt/mediabutler/mediabutler
+WorkingDirectory=/var/lib/mediabutler
+# Der Update-Knopf ersetzt das Programm und beendet es mit Code 0
+Restart=always
+RestartSec=2
+# Schreiben nur dort, wo es nötig ist (/opt/mediabutler für den Update-Knopf)
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+NoNewPrivileges=true
+ReadWritePaths=/opt/mediabutler /var/lib/mediabutler /incoming /media
+
+[Install]
+WantedBy=multi-user.target

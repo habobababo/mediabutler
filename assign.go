@@ -136,6 +136,7 @@ func (a *App) assign(cat, name, toCat, title, year, idval string) (string, strin
 		Status: "ok", T: time.Now().Format("2006-01-02 15:04:05")}
 	st.Items[it.Path] = it
 	a.save("libmatch.json", st)
+	a.ownMoved(cat+"/"+name, it.Path)
 	a.libInvalidate()
 	log.Printf("Dateien: zugewiesen %s/%s -> %s", cat, name, it.Path)
 	note := ""

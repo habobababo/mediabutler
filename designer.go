@@ -72,6 +72,7 @@ type designState struct {
 
 	mu       sync.Mutex
 	running  bool
+	started  time.Time
 	cancel   bool
 	mode     string // "machen" oder "entfernen"
 	total    int
@@ -226,7 +227,7 @@ func (a *App) artMetaSet(k string, f func(*artInfo)) {
 // artFor liefert das Standardposter oder das textlose Bild zur ID ("" = gibt es nicht).
 func (a *App) artFor(kind, id string, textless bool) (string, error) {
 	if id == "" {
-		return "", errors.New("keine TMDB-/TVDB-ID, im Reiter Abgleich zuordnen")
+		return "", errors.New("keine TMDB-/TVDB-ID, bitte den Titel suchen und zuweisen")
 	}
 	k := posterKey(kind, id)
 	m := a.artMeta(k)
@@ -683,11 +684,16 @@ func fillText(s string, n nfoInfo) string {
 
 // ---------- Ein Titel ----------
 
-// stickID: ID aus Ordnername oder Abgleich, sonst aus einer NFO im Ordner.
+// stickID: ID aus Ordnername oder Abgleich, sonst aus einer NFO im Ordner, sonst aus dem Titel-Index.
 func (a *App) stickID(cat, name string) string {
 	if id := a.folderID(cat, name, nil); id != "" {
 		return id
 	}
+	return firstNonEmpty(a.nfoID(cat, name), a.idxGet(cat+"/"+name).ID)
+}
+
+// nfoID: ID aus einer NFO im Titelordner.
+func (a *App) nfoID(cat, name string) string {
 	dir := filepath.Join(a.target, cat, name)
 	ents, _ := os.ReadDir(dir)
 	tvdb := ""
@@ -742,6 +748,18 @@ func readHead(p string) *stickMark {
 	b := make([]byte, 600)
 	n, _ := io.ReadFull(f, b)
 	return readMark(b[:n])
+}
+
+// ownMoved nimmt die eigene Gestaltung mit, wenn der Titelordner umbenannt wurde.
+func (a *App) ownMoved(from, to string) {
+	a.design.mu.Lock()
+	defer a.design.mu.Unlock()
+	m := a.owns()
+	if o, ok := m[from]; ok && from != to {
+		delete(m, from)
+		m[to] = o
+		a.save("poster_own.json", m)
+	}
 }
 
 // ownFor findet die eigene Gestaltung eines Titels, nach dem Umbenennen des Ordners über die Marke im Bild.
@@ -1060,6 +1078,25 @@ func (a *App) allTitles() []string {
 	return out
 }
 
+// posterSummary liefert den laufenden Durchgang für die Statusleiste, ohne die Hinweisliste.
+func (a *App) posterSummary() M {
+	d := &a.design
+	d.mu.Lock()
+	defer d.mu.Unlock()
+	if !d.running {
+		return M{"running": false}
+	}
+	return M{"running": true, "mode": d.mode, "total": d.total, "done": d.done, "cur": d.cur, "made": d.made,
+		"problems": len(d.problems), "elapsed": time.Since(d.started).Seconds()}
+}
+
+// posterProblems: Hinweise des jeweils letzten Durchgangs je Titel (Kategorie/Ordner).
+func (a *App) posterProblems() map[string]posterProblem {
+	m := map[string]posterProblem{}
+	a.load("poster_problems.json", &m)
+	return m
+}
+
 func (a *App) posterRun(mode string, titles []string) bool {
 	d := &a.design
 	d.mu.Lock()
@@ -1068,8 +1105,10 @@ func (a *App) posterRun(mode string, titles []string) bool {
 		return false
 	}
 	d.running, d.cancel, d.mode, d.total, d.done, d.made, d.same, d.cur, d.problems = true, false, mode, len(titles), 0, 0, 0, "", nil
+	d.started = time.Now()
 	d.mu.Unlock()
 	go func() {
+		ran := 0
 		for i, t := range titles {
 			d.mu.Lock()
 			stop := d.cancel
@@ -1086,6 +1125,7 @@ func (a *App) posterRun(mode string, titles []string) bool {
 				n, note, err = a.makeTitle(cat, name, a.posterConf())
 			}
 			d.mu.Lock()
+			ran++
 			d.done++
 			if n > 0 {
 				d.made++
@@ -1107,7 +1147,16 @@ func (a *App) posterRun(mode string, titles []string) bool {
 		d.mu.Lock()
 		d.running, d.cur = false, ""
 		log.Printf("Poster-Designer: %s, %d von %d Titeln, %d geändert, %d Hinweise", mode, d.done, d.total, d.made, len(d.problems))
+		probs := d.problems
 		d.mu.Unlock()
+		all := a.posterProblems()
+		for _, t := range titles[:ran] {
+			delete(all, t)
+		}
+		for _, p := range probs {
+			all[p.Cat+"/"+p.Name] = p
+		}
+		a.save("poster_problems.json", all)
 		if !a.busy() {
 			a.jfAfterQueue()
 		}

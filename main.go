@@ -44,6 +44,8 @@ func main() {
 	go a.posterLoop()
 	a.dl = a.dlInit()
 	a.dl.cnlServer()
+	a.idx.kick = make(chan struct{}, 1)
+	go a.indexLoop()
 	port := env("PORT", "8080")
 	fmt.Printf("MediaButler (Go) %s auf :%s – Quelle %s, Ziel %s\n", version, port, src, tgt)
 	if err := http.ListenAndServe(":"+port, a.routes()); err != nil {
@@ -139,6 +141,7 @@ func (a *App) routes() http.Handler {
 	a.epNameRoutes(post)
 	a.posterRoutes(get, post)
 	a.designRoutes(get, post)
+	a.titleRoutes(get, post)
 	for _, p := range a.dl.opt {
 		mux.HandleFunc("OPTIONS "+p, func(w http.ResponseWriter, r *http.Request) { cors(w); w.WriteHeader(204) })
 	}

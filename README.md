@@ -12,8 +12,11 @@ Ein statisches Binary, die Web-Oberfläche ist eingebettet.
 - Folgentitel von TMDB/TVDB: beim Kopieren automatisch im Dateinamen (`Serie (Jahr) S01E02 - Titel - Tags.ext`) samt NFO je Folge, für vorhandene Serien per „Folgen benennen“ mit Vorschau (Mediathek und Dateimanager)
 - Fehlende Staffeln und Folgen je Serie: mit TMDB-/TVDB-ID (Ordnername oder Abgleich) gegen die ausgestrahlten Folgen, sonst Lücken zwischen den vorhandenen
 - Mediathek als Posterwand (Bilder aus dem Ordner oder von TMDB/TVDB) mit Detailansicht: Beschreibung, Staffeln mit vorhandenen und fehlenden Folgen, Dateien
-- Suchen und springen mit Strg+K (Bereiche, Aktionen, Titel), `/` fokussiert das Suchfeld, Alt+1…6 wechselt den Bereich; heller und dunkler Modus nach Systemeinstellung
+- Suchen und springen mit Strg+K (Bereiche, Aktionen, Titel), `/` fokussiert das Suchfeld, Alt+1…7 wechselt den Bereich; heller und dunkler Modus nach Systemeinstellung
 - Dateimanager (Mediathek → Dateien): Quelle und Ziel durchsuchen, Dateien und Ordner hochladen (auch per Ziehen), herunterladen (fortsetzbar, Ordner als ZIP), Ordner anlegen, umbenennen, löschen, Film oder Serie (TMDB/TVDB) zuweisen
+- Aufgaben: fehlende Passwörter, hängende Archive, fehlgeschlagene Downloads, unklare Dateien, Titel ohne ID (mit Vorschlägen) und Poster-Hinweise in einer Liste
+- Serienkalender: neue Folgen der eigenen Serien je Woche, dazu verpasste der letzten 60 Tage
+- Filmreihen: fehlende Teile angefangener Reihen, auf Knopfdruck als Sammlung in Jellyfin
 - Metadaten-Suche (TMDB, TVDB, AniList, MyAnimeList), Telegram-Meldungen, Jellyfin-Scan
 - Speicherbalken, Login (Basic Auth), Update-Knopf (Release-Asset)
 
@@ -22,6 +25,9 @@ Ein statisches Binary, die Web-Oberfläche ist eingebettet.
 
 Konfiguration über Umgebungsvariablen in `docker-compose.yml` (SOURCE_DIR, TARGET_DIR, DATA_DIR, PUBLIC_URL, AUTH_USER/AUTH_PASS, API_KEY, MIN_AGE, WATCH_INTERVAL, MOVE_AFTER, JELLYFIN_*, TMDB_KEY, TVDB_KEY).
 Einstellungen und Verlauf liegen als JSON in `./data`.
+
+### Ohne Docker (LXC oder Server mit systemd)
+`ffmpeg` installieren, `7zz` von 7-zip.org nach `/usr/local/bin` legen, das Release-Programm nach `/opt/mediabutler/mediabutler` und `deploy/mediabutler.service` nach `/etc/systemd/system/`. Die Umgebungsvariablen (auch `SOURCE_DIR=/incoming`, `TARGET_DIR=/media`, `DATA_DIR=/var/lib/mediabutler`) stehen in `/etc/mediabutler/mediabutler.env`. Der Update-Knopf funktioniert auch hier, systemd startet das Programm danach neu.
 
 ## Entwickeln
     go test ./...

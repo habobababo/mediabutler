@@ -423,7 +423,17 @@ func (a *App) metaRoutes(get, post func(string, http.HandlerFunc)) {
 		if _, ok := metaKinds[kind]; !ok {
 			kind = "all"
 		}
+		hits, only := a.metaByID(q, kind)
+		if only {
+			e := M{}
+			if len(hits) == 0 {
+				e["tmdb"] = "keinen Eintrag zu dieser ID gefunden"
+			}
+			js(w, 200, M{"results": hits, "errors": e, "names": metaNames})
+			return
+		}
 		res, errs := a.metaSearchAll(q, kind, yearOf(d["year"]))
+		res = append(hits, res...)
 		js(w, 200, M{"results": res, "errors": errs, "names": metaNames})
 	})
 }

@@ -326,7 +326,7 @@ func (a *App) libItem(cat, name string) (M, error) {
 	if err != nil {
 		return nil, err
 	}
-	id := a.folderID(cat, name, nil)
+	id := a.titleID(cat, name, nil)
 	movie := libKind(cat) == "movie"
 	have := epHave{}
 	files := []M{}
@@ -399,7 +399,7 @@ func (a *App) posterRoutes(get, post func(string, http.HandlerFunc)) {
 			}
 		}
 		if p == "" {
-			if id := a.folderID(cat, name, nil); id != "" {
+			if id := a.titleID(cat, name, nil); id != "" {
 				p = a.posterCache(posterKind(cat), id)
 			}
 		}
