@@ -466,6 +466,30 @@ kbd{font:600 11px ui-monospace,Menlo,Consolas,monospace;border:1px solid var(--l
 button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after{color:var(--brand-ink)}#rows td.t{word-break:normal;overflow-wrap:anywhere}th.chk,td.chk,#ltable th:first-child{width:44px}
 @media (max-width:720px){.table{border:0;background:none;border-radius:0;overflow:visible}}
 .card header .ico{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;padding:0;color:var(--brand)}.card header .ico .i{width:20px;height:20px;margin:0}
+
+/* Poster-Designer */
+.pd{display:grid;grid-template-columns:minmax(260px,400px) minmax(0,1fr);gap:20px;align-items:start}
+.pdl{position:sticky;top:64px;min-width:0}.pdr{min-width:0}
+.pdstage{position:relative;aspect-ratio:2/3;border-radius:12px;overflow:hidden;background:var(--soft);border:1px solid var(--line);touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pdstage img{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.pdstage .msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:var(--muted);font-size:14px}
+.pdbox{position:absolute;margin:-4px;padding:4px;box-sizing:content-box;border:1.5px dashed transparent;border-radius:6px;cursor:grab;outline:none;touch-action:none}
+.pdstage:hover .pdbox{border-color:rgba(255,255,255,.45)}
+.pdbox.on,.pdbox:focus-visible{border:1.5px solid var(--brand)!important}.pdbox.drag{cursor:grabbing}
+.pdbox b{display:none;position:absolute;right:-9px;bottom:-9px;width:18px;height:18px;border-radius:50%;background:var(--brand);border:3px solid #0b0d10;cursor:nwse-resize}.pdbox.on b{display:block}
+@media (pointer:coarse){.pdbox b{width:26px;height:26px;right:-13px;bottom:-13px}}
+.pdsnap{position:absolute;background:var(--brand);opacity:.8;pointer-events:none}.pdsnap.v{top:0;bottom:0;width:1px}.pdsnap.h{left:0;right:0;height:1px}
+.pdr .card{max-width:none}.pdr .card h2{font-size:15px}
+.pdlay{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;cursor:pointer;border:1px solid transparent}.pdlay:hover{background:var(--soft)}.pdlay.on{background:var(--soft);border-color:var(--brand)}
+.pdlay span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdlay.off span{opacity:.45;text-decoration:line-through}.pdlay button{min-height:32px;padding:4px 8px}
+.pdf{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 12px;align-items:center;font-size:14px;margin-top:10px}.pdf>label,.pdf>span.k{color:var(--muted)}
+.pdf input[type=color]{width:52px!important;height:34px;padding:2px;cursor:pointer}.pdf textarea{min-height:58px;resize:vertical}.pdf .chips .chip,.pdt .chip{--cc:var(--brand);min-height:32px;font-size:13px}
+.pdpick{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px;max-height:60vh;overflow:auto;margin-top:10px}
+.pdpick button{padding:0;border-radius:10px;overflow:hidden;aspect-ratio:2/3;position:relative;background:var(--soft)}.pdpick img{width:100%;height:100%;object-fit:cover;display:block}
+.pdpick small{position:absolute;left:6px;bottom:6px;background:rgba(0,0,0,.72);color:#fff;border-radius:6px;padding:1px 7px;font-size:11px}
+.pdwho{position:relative;flex:1 1 220px}.pdwho input{width:100%}.pdwho div{position:absolute;z-index:30;left:0;right:0;top:calc(100% + 4px);background:var(--surface);border:1px solid var(--line);border-radius:12px;max-height:300px;overflow:auto;padding:4px}
+.pdwho div button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.pdwho div button:hover,.pdwho div button.on{background:var(--soft)}
+@media (max-width:760px){.pd{grid-template-columns:minmax(0,1fr);gap:14px}.pdl{position:static}.pdstage{width:min(100%,340px);margin:0 auto}.pdf{grid-template-columns:88px minmax(0,1fr)}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol><symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></symbol><symbol id="i-inbox" viewBox="0 0 24 24"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></symbol><symbol id="i-activity" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol><symbol id="i-wind" viewBox="0 0 24 24"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></symbol><symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol><symbol id="i-package" viewBox="0 0 24 24"><line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></symbol><symbol id="i-zap" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol><symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><line x1="12" y1="20" x2="12" y2="10"/><line x1="18" y1="20" x2="18" y2="4"/><line x1="6" y1="20" x2="6" y2="16"/></symbol><symbol id="i-drive" viewBox="0 0 24 24"><line x1="22" y1="12" x2="2" y2="12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><line x1="6" y1="16" x2="6.01" y2="16"/><line x1="10" y1="16" x2="10.01" y2="16"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol><symbol id="i-edit" viewBox="0 0 24 24"><path d="M17 3a2.83 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></symbol><symbol id="i-trash" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></symbol><symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><path d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4"/></symbol><symbol id="i-tv" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17 2 12 7 7 2"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></symbol><symbol id="i-server" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></symbol><symbol id="i-arrowup" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="16 12 12 8 8 12"/><line x1="12" y1="16" x2="12" y2="8"/></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol></defs></svg>
 <main>
@@ -499,7 +523,7 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
 </header>
 <nav class="subtabs" data-g="dl" hidden><button data-t="dl"><svg class="i" aria-hidden="true"><use href="#i-download"/></svg>Downloads</button><button data-t="ext"><svg class="i" aria-hidden="true"><use href="#i-package"/></svg>Entpacken <span class="badge" id="ne" hidden></span></button></nav>
 <nav class="subtabs" data-g="run" hidden><button data-t="run"><svg class="i" aria-hidden="true"><use href="#i-zap"/></svg>Läuft</button><button data-t="hist"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Verlauf <span class="badge" id="nh" hidden></span></button></nav>
-<nav class="subtabs" data-g="lib" hidden><button data-t="lib"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Übersicht</button><button data-t="fm"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Dateien <span class="badge live" id="nfm" hidden></span></button><button data-t="dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Duplikate <span class="badge" id="nd" hidden></span></button><button data-t="lmatch"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Abgleich <span class="badge hot" id="nlm" hidden></span></button><button data-t="ana"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Analyse</button></nav>
+<nav class="subtabs" data-g="lib" hidden><button data-t="lib"><svg class="i" aria-hidden="true"><use href="#i-grid"/></svg>Übersicht</button><button data-t="fm"><svg class="i" aria-hidden="true"><use href="#i-folder"/></svg>Dateien <span class="badge live" id="nfm" hidden></span></button><button data-t="post"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Poster</button><button data-t="dup"><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg>Duplikate <span class="badge" id="nd" hidden></span></button><button data-t="lmatch"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Abgleich <span class="badge hot" id="nlm" hidden></span></button><button data-t="ana"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg>Analyse</button></nav>
 <nav class="subtabs" data-g="set" hidden><button data-t="set"><svg class="i" aria-hidden="true"><use href="#i-settings"/></svg>Einstellungen</button><button data-t="sched"><svg class="i" aria-hidden="true"><use href="#i-clock"/></svg>Zeitplan</button></nav>
 <div id="warn"></div>
 <div id="warn2"></div>
@@ -721,8 +745,33 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
     <thead><tr><th></th><th>Ordner</th><th>Folgen</th><th>Inhalt</th><th>Größe</th></tr></thead>
     <tbody id="lrows"></tbody></table></div>
   <div id="libempty" class="empty card wide" hidden><div class="big">📂</div><b id="lemptyt">Keine Ordner</b></div>
-  <div class="selbar" id="lselbar" hidden><span id="lsel"></span><button id="lmerge" class="primary"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Zusammenführen</button><button id="lepn"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>Folgen benennen</button><button id="lnone" class="ghost">Auswahl aufheben</button></div>
+  <div class="selbar" id="lselbar" hidden><span id="lsel"></span><button id="lmerge" class="primary"><svg class="i" aria-hidden="true"><use href="#i-link"/></svg>Zusammenführen</button><button id="lepn"><svg class="i" aria-hidden="true"><use href="#i-tv"/></svg>Folgen benennen</button><button id="lpost"><svg class="i" aria-hidden="true"><use href="#i-star"/></svg>Poster anwenden</button><button id="lnone" class="ghost">Auswahl aufheben</button></div>
 </section>
+
+<section id="v-post" hidden>
+  <details class="intro"><summary><svg class="i" aria-hidden="true"><use href="#i-info"/></svg>So funktioniert’s</summary><p>Lege einmal fest, wie deine Poster aussehen: Sticker für 4K, HDR, Dolby Vision und Ton, dazu eigene Texte, Verlauf und Rahmen. Alles lässt sich direkt auf dem Poster ziehen. Die Vorlage gilt für alle Titel, einzelne kannst du unter „Einzelner Titel“ abweichend gestalten. Die fertigen Bilder liegen neben deinen Medien, Jellyfin liest sie dort. Jedes Original wird vorher gesichert und lässt sich zurückholen.</p></details>
+  <div id="pdwarn"></div>
+  <div class="bar"><span class="seg" id="pdmode"><button data-m="tpl">Vorlage für alle</button><button data-m="one">Einzelner Titel</button></span>
+    <span class="pdwho"><input type="search" id="pdq" placeholder="Titel suchen …" autocomplete="off" aria-label="Titel für die Vorschau"><div id="pdql" hidden></div></span>
+    <button id="pdrand"><svg class="i" aria-hidden="true"><use href="#i-refresh"/></svg>Anderer Titel</button></div>
+  <div class="pd">
+    <div class="pdl"><div class="pdstage" id="pdstage"><div class="msg">Lade …</div></div>
+      <div id="pdinfo" class="sub" style="font-size:13px;margin-top:8px"></div>
+      <div class="bar" style="margin:12px 0 0"><button class="primary" id="pdsave"></button><button id="pdapply">Auf alle anwenden</button><button id="pdreset" class="ghost">Zurück zur Vorlage</button></div></div>
+    <div class="pdr">
+      <div class="card" id="pdprogc" hidden><div class="row"><span id="pdptxt"></span><b id="pdppct"></b></div><div class="prog run"><i id="pdpb"></i></div><button id="pdstop" class="danger">Abbrechen</button></div>
+      <div id="pdpanel"></div>
+      <div class="card"><header><div><h2>Automatik</h2></div></header>
+        <label class="opt"><input type="checkbox" id="pdauto"><span><b>Automatisch anwenden</b><small>Neue Titel gleich nach dem Kopieren, dazu einmal täglich die ganze Mediathek. Das gilt auch für alles, was schon da ist.</small></span></label>
+        <label class="opt"><input type="checkbox" id="pdfetch"><span><b>Fehlende Poster laden</b><small>Hat ein Titel kein Poster, kommt es von TMDB/TVDB. Dafür braucht er eine ID.</small></span></label>
+        <label class="opt"><input type="checkbox" id="pdseas"><span><b>Auch Staffelposter</b><small>Vorhandene Staffelposter bekommen die Sticker ihrer Staffel, ohne Texte.</small></span></label>
+        <div class="bar" style="margin:12px 0 0"><button id="pdundo" class="danger">Alle Originale zurückholen</button></div></div>
+      <div id="pdprob"></div>
+    </div></div>
+  <input type="file" id="pdfile" accept="image/jpeg,image/png" hidden>
+</section>
+
+<dialog id="pddlg" class="big"><h2 style="margin:0">Bild wählen</h2><p class="sub" id="pddm"></p><div class="pdpick" id="pdpick"></div><div class="bar" style="margin:14px 0 0;justify-content:flex-end"><button id="pddx">Schließen</button></div></dialog>
 
 <dialog id="cmdk" aria-label="Suchen und springen"><input type="search" id="cmdq" placeholder="Bereich, Aktion oder Titel suchen …" autocomplete="off" aria-controls="cmdl">
   <div id="cmdl" role="listbox"></div>
@@ -967,16 +1016,16 @@ async function copyText(t,btn){
   toast("Pfad kopiert","ok")}
 
 let view="sort",files=[],cats=[],filter="Alle",hist=[],running=false;
-const GROUPS={dl:["dl","ext"],run:["run","hist"],lib:["lib","fm","dup","lmatch","ana"],set:["set","sched"]},lastSub={};
+const GROUPS={dl:["dl","ext"],run:["run","hist"],lib:["lib","fm","post","dup","lmatch","ana"],set:["set","sched"]},lastSub={};
 const grpOf=v=>Object.keys(GROUPS).find(g=>GROUPS[g].includes(v))||v;
 const scrollPos={};
 function show(v){if(GROUPS[v]&&lastSub[v]&&!GROUPS[v].includes(view))v=lastSub[v];const g=grpOf(v);lastSub[g]=v;scrollPos[view]=window.scrollY;view=v;try{history.replaceState(null,"",v==="sort"?location.pathname+location.search:"#"+v)}catch{}
-  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","lib","fm","ana","sched","set"])$("v-"+s).hidden=s!==v;
+  for(const s of["sort","dl","run","ext","hist","clean","dup","lmatch","lib","fm","post","ana","sched","set"])$("v-"+s).hidden=s!==v;
   $("nav").querySelectorAll("button").forEach(b=>{const on=b.dataset.v===g;b.classList.toggle("on",on);b.toggleAttribute("aria-current",on);if(on)$("vtitle").textContent=b.querySelector(".lbl").textContent});
   document.querySelectorAll(".subtabs").forEach(t=>{const vis=t.dataset.g===g;t.hidden=!vis;t.querySelectorAll("button").forEach(b=>{const on=b.dataset.t===v;b.classList.toggle("on",on);if(on&&vis&&b!==t.firstElementChild)$("vtitle").textContent+=" · "+b.textContent.trim()})});
   const y=scrollPos[v]||0;window.scrollTo({top:y});if(y)setTimeout(()=>{if(view===v)window.scrollTo({top:y})},350);
   $("go").hidden=v!=="sort";$("dk-dup").hidden=v!=="dup";document.querySelector(".dock .sched").hidden=v==="dup";
-  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,lib:loadLib,fm:loadFm,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
+  ({sort:loadFiles,dl:loadDl,run:()=>api("/api/status").then(renderRun),ext:loadExt,hist:loadHist,clean:loadClean,dup:loadDup,lmatch:loadLm,lib:loadLib,fm:loadFm,post:loadPost,ana:loadAna,sched:loadSched,set:()=>{loadSched();loadDl(true)}})[v]()}
 $("nav").querySelectorAll("button").forEach(b=>b.onclick=()=>{show(b.dataset.v);navOpen(false)});
 document.querySelectorAll(".subtabs button").forEach(b=>b.onclick=()=>show(b.dataset.t));
 document.querySelectorAll(".status .stat").forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==="clarify"){filter="Klärung";show("sort");loadFiles()}else show(g)});
@@ -1624,11 +1673,12 @@ async function openItem(name){
     <div class="iinfo"><h2>${esc(title)}${year?` <small class="sub">(${esc(year)})</small>`:""}</h2>${meta?`<div class="sub">${esc(meta)}</div>`:""}
       ${inf.plot?`<p class="plot">${esc(inf.plot)}</p>`:""}
       <div class="chips" style="margin-top:8px">${idTag}<span class="tag">${esc(cat)}</span><span class="tag mono" title="Ordnername">${esc(name)}</span></div>
-      <div class="bar" style="margin:12px 0 0"><button id="iofm">${ICONS.folder}Im Dateimanager</button>${d.movie?"":`<button id="iepn">${ICONS.tv}Folgen benennen</button>`}<button id="iren">${ICONS.edit}Umbenennen</button><button id="iclose" class="ghost" style="margin-left:auto">Schließen</button></div></div>
+      <div class="bar" style="margin:12px 0 0"><button id="iofm">${ICONS.folder}Im Dateimanager</button>${d.movie?"":`<button id="iepn">${ICONS.tv}Folgen benennen</button>`}<button id="ipost">${ICONS.star}Poster gestalten</button><button id="iren">${ICONS.edit}Umbenennen</button><button id="iclose" class="ghost" style="margin-left:auto">Schließen</button></div></div>
     <button class="icon ghost ix" id="ix" aria-label="Schließen">${ICONS.x}</button></div>${seas}${files}`;
   $("iclose").onclick=$("ix").onclick=()=>$("idlg").close();
   $("iofm").onclick=()=>{$("idlg").close();openFm(cat,name)};
   if($("iepn"))$("iepn").onclick=()=>{$("idlg").close();openEpn([{cat,name}],()=>{loadLib();openItem(name)})};
+  $("ipost").onclick=()=>{$("idlg").close();pdOpen(cat,name)};
   $("iren").onclick=async()=>{const n=prompt("Neuer Ordnername:",name);if(!n||n===name)return;
     try{await api("/api/fm/rename",{root:"target",path:cat+"/"+name,name:n});toast("Umbenannt","ok");$("idlg").close();loadLib()}catch(e){toast(e.message,"bad")}}}
 $("idlg").addEventListener("click",e=>{if(e.target===$("idlg"))$("idlg").close()});
@@ -1690,11 +1740,170 @@ $("lform").onsubmit=async e=>{e.preventDefault();const target=$("lname").value.t
 $("lcancel").onclick=()=>$("ldlg").close();
 $("lmerge").onclick=()=>openMerge([...lsel]);
 $("lepn").onclick=()=>openEpn([...lsel].map(name=>({cat:lcat,name})),()=>{lsel.clear();loadLib()});
+$("lpost").onclick=async()=>{try{const r=await api("/api/poster/run",{titles:[...lsel].map(n=>lcat+"/"+n)});lsel.clear();renderLib();toast(`Poster-Vorlage wird auf ${r.n} Titel angewendet`,"ok")}catch(e){toast(e.message,"bad")}};
 $("lnone").onclick=()=>{lsel.clear();renderLib()};
 $("ldup").onclick=()=>{ldupOnly=!ldupOnly;renderLib()};
 $("lgap").onclick=()=>{lgapOnly=!lgapOnly;renderLib()};
 $("lq").addEventListener("input",renderLib);
 $("lreload").onclick=loadLib;
+
+/* Poster-Designer: der Server zeichnet die Vorschau, die Rahmen darüber lassen sich ziehen */
+const pd={conf:null,own:{},fonts:[],mode:"tpl",cat:"",name:"",tpl:null,one:null,sel:0,boxes:[],tags:[],dirty:false,busy:false,again:false,names:[],run:0,was:false};
+const PDTAG={"4k":"4K","1080p":"1080p","720p":"720p",hdr:"HDR",hdr10p:"HDR10+",dv:"Dolby Vision",atmos:"Dolby Atmos",dtsx:"DTS:X"};
+const PDSHOW=[["4k","4K"],["hd","1080p / 720p"],["hdr","HDR"],["dv","Dolby Vision"],["audio","Atmos / DTS:X"]];
+const pdClone=x=>JSON.parse(JSON.stringify(x));
+const pdStick=o=>({type:"stickers",x:.035,y:.025,align:"l",valign:"o",size:.083,style:"glas",dir:"row",show:["4k","hdr","dv","audio"],...o});
+const pdText=o=>({type:"text",x:.5,y:.95,align:"m",valign:"u",size:.1,width:.88,text:"{titel}",font:"Montserrat-ExtraBold",color:"#ffffff",upper:false,shadow:true,...o});
+const pdBase=o=>({image:"own",grad_top:0,grad_bottom:0,frame:0,frame_color:"#0b0d10",layers:[],...o});
+const PDPRE=[
+  ["Nur Sticker",()=>pdBase({layers:[pdStick()]})],
+  ["Farbige Sticker",()=>pdBase({layers:[pdStick({style:"farbe"})]})],
+  ["Dezent unten",()=>pdBase({grad_bottom:.7,layers:[pdStick({style:"schlicht",x:.5,y:.98,align:"m",valign:"u",size:.075})]})],
+  ["Textloses Bild mit Titel",()=>pdBase({image:"textless",grad_bottom:.95,layers:[pdStick(),pdText({y:.915,size:.115,font:"BebasNeue-Regular",upper:true}),pdText({y:.965,size:.036,font:"Montserrat-SemiBold",text:"{jahr} · {genre} · {laufzeit}",color:"#d5d9e2"})]})],
+  ["Kino",()=>pdBase({image:"textless",grad_bottom:1,frame:.018,frame_color:"#0b0d10",layers:[pdText({y:.89,size:.095,font:"PlayfairDisplaySC-Bold"}),pdStick({style:"schlicht",x:.5,y:.955,align:"m",valign:"u",size:.06})]})]];
+const pdCur=()=>pd.mode==="one"?(pd.one.tpl||pd.tpl):pd.tpl;
+// Änderung an der gerade bearbeiteten Vorlage; ein einzelner Titel bekommt dabei seine eigene Kopie
+function pdEdit(f,redraw=true){if(pd.mode==="one"&&!pd.one.tpl)pd.one.tpl=pdClone(pd.tpl);f(pdCur());pd.dirty=true;pdBtns();if(redraw)pdPanel();pdDraw()}
+async function loadPost(){
+  try{const r=await api("/api/poster/conf");pd.own=r.own||{};pd.fonts=r.fonts;
+    if(!pd.dirty||!pd.conf){pd.conf=r.conf;pd.tpl=pdClone(r.conf.tpl)}
+    $("pdauto").checked=r.conf.auto;$("pdfetch").checked=r.conf.fetch;$("pdseas").checked=r.conf.seasons;
+    $("pdwarn").innerHTML=(r.persist?"":'<div class="banner warn">⚠️ <span>Der Datenordner ist nicht beschreibbar. Ohne gesicherte Originale wird kein vorhandenes Poster verändert.</span></div>')+(r.ffprobe?"":'<div class="banner warn">⚠️ <span>ffprobe fehlt, die Qualität lässt sich nur aus den Dateinamen ablesen.</span></div>');
+    for(const f of pd.fonts)if(!document.querySelector(`style[data-f="${f.id}"]`)){const s=document.createElement("style");s.dataset.f=f.id;s.textContent=`@font-face{font-family:"pd-${f.id}";src:url(/api/poster/font?id=${f.id});font-display:swap}`;document.head.appendChild(s)}
+    pd.names=(await api("/api/library/names")).items.filter(x=>["Filme","Serien","Anime","Dokus"].includes(x.cat));
+    if(!pd.names.some(x=>x.cat===pd.cat&&x.name===pd.name)){pd.name="";const n=pd.names.find(x=>/\(\d{4}\)/.test(x.name))||pd.names[0];if(n)pdTitle(n.cat,n.name,true)}
+    pdMode(pd.mode);pdStatus(r.status);if(r.status.running)pdPoll()}
+  catch(e){toast(e.message,"bad")}}
+function pdOpen(cat,name){if(pd.dirty&&!confirm("Ungespeicherte Änderungen im Poster-Designer verwerfen?"))return;pd.dirty=false;pd.conf=null;pd.mode="one";pd.cat=cat;pd.name=name;pd.one=null;show("post")}
+function pdOne(){const o=pd.own[pd.cat+"/"+pd.name];pd.one=o?pdClone(o):{}}
+function pdMode(m){pd.mode=m;if(m==="one"&&(!pd.one||!pd.dirty))pdOne();pd.sel=0;
+  $("pdmode").querySelectorAll("button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("pdq").value=pd.name?ltitle(pd.name):"";pdBtns();pdPanel();pdDraw()}
+function pdBtns(){const one=pd.mode==="one";$("pdsave").textContent=one?"Speichern und anwenden":"Vorlage speichern";$("pdsave").classList.toggle("dirty",pd.dirty);$("pdapply").hidden=one;
+  $("pdreset").hidden=!one||!(pd.own[pd.cat+"/"+pd.name]||pd.dirty)}
+$("pdmode").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(b.dataset.m===pd.mode)return;if(!pdLeave())return;pdMode(b.dataset.m)});
+// Vor dem Wechsel nachfragen; verworfen heißt zurück auf den gespeicherten Stand
+function pdLeave(){if(!pd.dirty)return true;if(!confirm("Ungespeicherte Änderungen verwerfen?"))return false;pd.dirty=false;pd.tpl=pdClone(pd.conf.tpl);pd.one=null;return true}
+function pdTitle(cat,name,quiet){if(pd.mode==="one"&&!quiet&&!pdLeave())return;pd.cat=cat;pd.name=name;if(pd.mode==="one")pdOne();$("pdq").value=ltitle(name);if(!quiet){pdBtns();pdPanel();pdDraw()}}
+function pdList(){const q=$("pdq").value.trim().toLowerCase(),w=q.split(/\s+/),l=pd.names.filter(x=>{const n=ltitle(x.name).toLowerCase()+" "+x.name.toLowerCase();return w.every(y=>n.includes(y))}).slice(0,40);
+  $("pdql").innerHTML=l.map((x,i)=>`<button type="button" data-i="${i}">${ICON[x.cat]||""} ${esc(ltitle(x.name))}${pd.own[x.cat+"/"+x.name]?' <span class="tag ok">eigen</span>':""}</button>`).join("")||'<p class="sub" style="padding:8px 10px">Nichts gefunden</p>';$("pdql").hidden=false;
+  $("pdql").querySelectorAll("button").forEach(b=>b.onmousedown=e=>{e.preventDefault();$("pdql").hidden=true;$("pdq").blur();const x=l[b.dataset.i];pdTitle(x.cat,x.name)})}
+$("pdq").onfocus=()=>{$("pdq").select();const v=$("pdq").value;$("pdq").value="";pdList();$("pdq").value=v;$("pdq").select()};$("pdq").oninput=pdList;
+$("pdq").onblur=()=>{$("pdql").hidden=true;$("pdq").value=pd.name?ltitle(pd.name):""};
+$("pdq").onkeydown=e=>{if(e.key==="Enter"){const b=$("pdql").querySelector("button");if(b)b.onmousedown(e)}else if(e.key==="Escape")$("pdq").blur()};
+$("pdrand").onclick=()=>{if(!pd.names.length)return;const x=pd.names[Math.floor(Math.random()*pd.names.length)];pdTitle(x.cat,x.name)};
+
+// Vorschau: immer nur eine Anfrage unterwegs, danach gleich der neueste Stand
+async function pdDraw(){
+  if(!pd.name){$("pdstage").innerHTML='<div class="msg">Keine Titel im Ziel gefunden.</div>';return}
+  if(pd.busy){pd.again=true;return}pd.busy=true;
+  const key=pd.cat+"/"+pd.name,own=pd.mode==="one"?{...pd.one,tpl:pd.one.tpl||undefined}:null;
+  try{const r=await api("/api/poster/preview",{cat:pd.cat,name:pd.name,tpl:pd.tpl,own});
+    if(key===pd.cat+"/"+pd.name){pd.boxes=r.boxes;const first=pd.shown!==key;pd.shown=key;pd.tags=r.tags||[];
+      let im=$("pdstage").querySelector("img");if(!im){$("pdstage").innerHTML='<img alt="Vorschau">';im=$("pdstage").firstChild}im.src=r.img;$("pdstage").style.aspectRatio=r.ratio;
+      if(!pd.drag)pdBoxes();
+      $("pdinfo").innerHTML=`Erkannt: ${pd.tags.map(t=>PDTAG[t]).join(", ")||"nichts"}${r.note?`<br><span class="tag warn" style="white-space:normal">${esc(r.note)}</span>`:""}`;
+      if(first&&pd.mode==="one")pdPanel()}}
+  catch(e){if(key===pd.cat+"/"+pd.name){pd.shown=key;pd.boxes=[];pd.tags=[];$("pdstage").innerHTML=`<div class="msg">${esc(e.message)}</div>`;$("pdinfo").textContent=""}}
+  pd.busy=false;if(pd.again){pd.again=false;pdDraw()}}
+function pdBoxes(){
+  const st=$("pdstage");st.querySelectorAll(".pdbox").forEach(b=>b.remove());
+  pd.boxes.forEach((b,i)=>{if(!b)return;const d=document.createElement("div");d.className="pdbox"+(i===pd.sel?" on":"");d.dataset.i=i;d.tabIndex=0;d.setAttribute("aria-label",pdName(pdCur().layers[i])+", mit Pfeiltasten verschieben");
+    pdPlace(d,b);d.innerHTML="<b></b>";d.onpointerdown=e=>pdDown(e,i,d);
+    d.onkeydown=e=>{const s=e.shiftKey?.02:.004,m={ArrowLeft:[-s,0],ArrowRight:[s,0],ArrowUp:[0,-s],ArrowDown:[0,s]}[e.key];if(!m)return;e.preventDefault();
+      const n={...pd.boxes[i],x:pd.boxes[i].x+m[0],y:pd.boxes[i].y+m[1]};pd.sel=i;pd.boxes[i]=n;pdPlace(d,n);pdEdit(t=>pdAnchor(t.layers[i],n),false)};
+    st.appendChild(d)})}
+function pdPlace(d,b){d.style.left=b.x*100+"%";d.style.top=b.y*100+"%";d.style.width=b.w*100+"%";d.style.height=b.h*100+"%"}
+// Ankerpunkt aus dem Rahmen ableiten: oben, Mitte oder unten je nach Lage, damit längere Texte in die richtige Richtung wachsen
+function pdAnchor(l,b){const r=v=>Math.round(Math.max(0,Math.min(1,v))*1e4)/1e4,c=b.y+b.h/2;l.valign=c<.36?"o":c>.64?"u":"m";
+  l.x=r(b.x+(l.align==="m"?b.w/2:l.align==="r"?b.w:0));l.y=r(b.y+(l.valign==="m"?b.h/2:l.valign==="u"?b.h:0))}
+function pdSelect(i){pd.sel=i;$("pdstage").querySelectorAll(".pdbox").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));pdPanel()}
+function pdDown(e,i,d){
+  e.preventDefault();d.focus({preventScroll:true});if(pd.sel!==i)pdSelect(i);
+  const st=$("pdstage"),R=st.getBoundingClientRect(),b0={...pd.boxes[i]},x0=e.clientX,y0=e.clientY,size=e.target.tagName==="B",s0=pdCur().layers[i].size;
+  d.setPointerCapture(e.pointerId);d.classList.add("drag");pd.drag=true;let moved=false;
+  d.onpointermove=ev=>{const dx=(ev.clientX-x0)/R.width,dy=(ev.clientY-y0)/R.height;if(!moved&&Math.hypot(ev.clientX-x0,ev.clientY-y0)<3)return;moved=true;st.querySelectorAll(".pdsnap").forEach(x=>x.remove());
+    if(size){const text=pdCur().layers[i].type==="text",f=Math.max(.2,1+Math.max(dx/b0.w,dy/b0.h));pdEdit(t=>{t.layers[i].size=Math.max(text?.015:.03,Math.min(text?.4:.25,s0*f))},false);
+      const inp=$("pdpanel").querySelector('[data-k="size"]');if(inp)inp.value=pdCur().layers[i].size;return}
+    const n={...b0,x:Math.max(0,Math.min(1-b0.w,b0.x+dx)),y:Math.max(0,Math.min(1-b0.h,b0.y+dy))},m=.035,my=m*R.width/R.height,t=.012;
+    const line=(c,p)=>{const g=document.createElement("div");g.className="pdsnap "+c;g.style[c==="v"?"left":"top"]=p*100+"%";st.appendChild(g)};
+    for(const [p,o]of[[m,0],[.5,b0.w/2],[1-m,b0.w]])if(Math.abs(n.x+o-p)<t){n.x=p-o;line("v",p);break}
+    for(const [p,o]of[[my,0],[.5,b0.h/2],[1-my,b0.h]])if(Math.abs(n.y+o-p)<t){n.y=p-o;line("h",p);break}
+    pd.boxes[i]=n;pdPlace(d,n);pdEdit(t=>pdAnchor(t.layers[i],n),false)};
+  d.onpointerup=d.onpointercancel=()=>{d.onpointermove=d.onpointerup=d.onpointercancel=null;d.classList.remove("drag");pd.drag=false;st.querySelectorAll(".pdsnap").forEach(x=>x.remove());if(moved){pdPanel();pdDraw()}}}
+
+function pdName(l){return!l?"":l.type==="stickers"?"Sticker: "+(l.show.map(s=>(PDSHOW.find(x=>x[0]===s)||["",""])[1]).join(", ")||"keine"):"Text: "+(l.text||"leer").replace(/\n/g," / ")}
+function pdPanel(){
+  const t=pdCur(),one=pd.mode==="one";if(!t)return;if(pd.sel>=t.layers.length)pd.sel=Math.max(0,t.layers.length-1);
+  const l=t.layers[pd.sel],opt=(k,list,v)=>`<div class="chips" data-o="${k}">${list.map(([a,b,st])=>`<button type="button" class="chip${v===a?" on":""}" data-v="${a}"${st?` style="${st}"`:""}>${b}</button>`).join("")}</div>`;
+  const rng=(k,min,max,step,v)=>`<input type="range" data-k="${k}" min="${min}" max="${max}" step="${step}" value="${v}" aria-label="${k}">`;
+  let h="";
+  if(one){const cur=pd.one.tags||pd.tags;
+    h+=`<div class="card"><header><div><h2>${esc(ltitle(pd.name))}</h2><p class="sub">${pd.one.tpl?"Eigene Gestaltung, unabhängig von der Vorlage.":"Folgt noch der Vorlage. Sobald du etwas verschiebst oder änderst, bekommt der Titel seine eigene Gestaltung."}</p></div></header>
+      <div class="pdf" style="margin-top:0"><span class="k">Bild</span><div class="chips"><button class="chip" id="pdchoose">Aus TMDB/TVDB wählen</button><button class="chip" id="pdup">Eigenes hochladen</button>${pd.one.pick?'<button class="chip" id="pdunpick">Eigene Auswahl entfernen</button>':""}</div>
+      <span class="k">Sticker</span><div class="chips pdt" id="pdtags">${Object.entries(PDTAG).map(([k,v])=>`<button class="chip${cur.includes(k)?" on":""}" data-t="${k}">${v}</button>`).join("")}${pd.one.tags?'<button class="chip" id="pdautotag">Automatisch erkennen</button>':""}</div></div></div>`}
+  else h+=`<div class="card"><header><div><h2>Schnellstart</h2></div></header><div class="chips" id="pdpre">${PDPRE.map((p,i)=>`<button class="chip" data-i="${i}">${p[0]}</button>`).join("")}</div></div>`;
+  h+=`<div class="card"><header><div><h2>Ebenen</h2></div></header><div id="pdlays">${t.layers.map((x,i)=>`<div class="pdlay${i===pd.sel?" on":""}${x.off?" off":""}" data-i="${i}"><span>${esc(pdName(x))}</span><button class="ghost" data-a="off">${x.off?"Einblenden":"Ausblenden"}</button><button class="ghost" data-a="del" aria-label="Ebene löschen" title="Löschen">${ICONS.trash}</button></div>`).join("")||'<p class="sub">Noch keine Ebene.</p>'}</div>
+    <div class="bar" style="margin:10px 0 0"><button id="pdadds">${ICONS.plus}Sticker</button><button id="pdaddt">${ICONS.plus}Text</button></div>`;
+  if(l){h+=`<div class="pdf" id="pdlay" style="border-top:1px solid var(--line);padding-top:12px">`;
+    if(l.type==="stickers")h+=`<span class="k">Zeigen</span><div class="chips" id="pdshow">${PDSHOW.map(([k,v])=>`<button class="chip${l.show.includes(k)?" on":""}" data-s="${k}">${v}</button>`).join("")}</div>
+      <span class="k">Stil</span>${opt("style",[["glas","Glas"],["farbe","Farbig"],["schlicht","Schlicht"]],l.style)}<span class="k">Anordnung</span>${opt("dir",[["row","Nebeneinander"],["col","Untereinander"]],l.dir)}`;
+    else h+=`<label for="pdtx">Text</label><div><textarea id="pdtx" data-k="text">${esc(l.text||"")}</textarea><div class="chips" id="pdph" style="margin-top:6px">${["titel","jahr","genre","laufzeit","bewertung","original"].map(x=>`<button class="chip" data-p="{${x}}">{${x}}</button>`).join("")}</div></div>
+      <span class="k">Schrift</span>${opt("font",pd.fonts.map(f=>[f.id,f.name,`font-family:'pd-${f.id}';font-weight:400`]),l.font)}<span class="k">Farbe</span><input type="color" data-k="color" value="${l.color}" aria-label="Textfarbe">
+      <span class="k">Umbruch bei</span>${rng("width",.2,1,.01,l.width)}<span class="k">Wirkung</span><div class="chips"><button class="chip${l.upper?" on":""}" data-b="upper">GROSSBUCHSTABEN</button><button class="chip${l.shadow?" on":""}" data-b="shadow">Schatten</button></div>`;
+    h+=`<span class="k">Größe</span>${l.type==="text"?rng("size",.015,.4,.001,l.size):rng("size",.03,.25,.001,l.size)}<span class="k">Ausrichtung</span>${opt("align",[["l","Links"],["m","Mitte"],["r","Rechts"]],l.align)}</div>`}
+  h+=`</div><div class="card" id="pdbg"><header><div><h2>Bild, Verlauf und Rahmen</h2></div></header><div class="pdf" style="margin-top:0"><span class="k">Ausgangsbild</span>${opt("image",[["own","Vorhandenes Poster"],["textless","Bild ohne Text"]],t.image)}
+    ${t.image==="textless"?'<span></span><small class="sub">Wird von TMDB/TVDB geladen, braucht eine ID. Gibt es keins, bleibt das normale Poster und die Texte entfallen, damit der Titel nicht doppelt steht.</small>':""}
+    <span class="k">Verlauf oben</span>${rng("grad_top",0,1,.05,t.grad_top)}<span class="k">Verlauf unten</span>${rng("grad_bottom",0,1,.05,t.grad_bottom)}<span class="k">Rahmen</span>${rng("frame",0,.05,.002,t.frame)}${t.frame>0?`<span class="k">Rahmenfarbe</span><input type="color" data-k="frame_color" value="${t.frame_color}" aria-label="Rahmenfarbe">`:""}</div></div>`;
+  const P=$("pdpanel");P.innerHTML=h;
+  const bind=(root,get)=>{if(!root)return;
+    root.querySelectorAll("[data-k]").forEach(x=>{x.oninput=()=>pdEdit(t=>{get(t)[x.dataset.k]=x.type==="range"?+x.value:x.value},false);x.onchange=()=>{if(x.dataset.k==="frame"||x.dataset.k==="text")pdPanel()}});
+    root.querySelectorAll("[data-o] button").forEach(b=>b.onclick=()=>pdEdit(t=>{const o=get(t),k=b.parentNode.dataset.o;o[k]=b.dataset.v;if(k==="align"&&pd.boxes[pd.sel])pdAnchor(o,pd.boxes[pd.sel])}))};
+  bind($("pdlay"),t=>t.layers[pd.sel]);bind($("pdbg"),t=>t);
+  P.querySelectorAll("[data-b]").forEach(b=>b.onclick=()=>pdEdit(t=>{const o=t.layers[pd.sel];o[b.dataset.b]=!o[b.dataset.b]}));
+  P.querySelectorAll(".pdlay[data-i]").forEach(r=>r.onclick=e=>{const i=+r.dataset.i,a=e.target.closest("button")?.dataset.a;
+    if(a==="off")pdEdit(t=>{t.layers[i].off=!t.layers[i].off});else if(a==="del")pdEdit(t=>{t.layers.splice(i,1)});else pdSelect(i)});
+  const add=o=>()=>pdEdit(t=>{t.layers.push(o());pd.sel=t.layers.length-1});
+  $("pdadds").onclick=add(()=>pdStick({y:.15}));$("pdaddt").onclick=add(()=>pdText());
+  if($("pdshow"))$("pdshow").querySelectorAll("button").forEach(b=>b.onclick=()=>pdEdit(t=>{const s=t.layers[pd.sel].show,k=b.dataset.s;t.layers[pd.sel].show=PDSHOW.map(x=>x[0]).filter(x=>x===k?!s.includes(k):s.includes(x))}));
+  if($("pdph"))$("pdph").querySelectorAll("button").forEach(b=>b.onclick=()=>{const x=$("pdtx"),a=x.selectionStart??x.value.length,z=x.selectionEnd??a;const v=x.value.slice(0,a)+b.dataset.p+x.value.slice(z);pdEdit(t=>{t.layers[pd.sel].text=v})});
+  if($("pdpre"))$("pdpre").querySelectorAll("button").forEach(b=>b.onclick=()=>{if(pd.dirty&&!confirm("Aktuelle Vorlage durch diese ersetzen?"))return;pd.tpl=PDPRE[b.dataset.i][1]();pd.sel=0;pdEdit(()=>{})});
+  if(one){const tags=f=>{pd.one.tags=f;pd.dirty=true;pdBtns();pdPanel();pdDraw()};
+    $("pdtags").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const c=pd.one.tags||pd.tags,k=b.dataset.t;tags(c.includes(k)?c.filter(x=>x!==k):[...c,k])});
+    if($("pdautotag"))$("pdautotag").onclick=()=>tags(undefined);
+    $("pdchoose").onclick=pdChoose;$("pdup").onclick=()=>{$("pdfile").value="";$("pdfile").click()};
+    if($("pdunpick"))$("pdunpick").onclick=()=>{delete pd.one.pick;delete pd.one.pick_tl;pd.dirty=true;pdBtns();pdPanel();pdDraw()}}}
+function pdPicked(sha,tl){pd.one.pick=sha;pd.one.pick_tl=tl;pd.dirty=true;pdBtns();pdPanel();pdDraw()}
+async function pdChoose(){
+  const key=pd.cat+"/"+pd.name;$("pdpick").innerHTML="";$("pddm").textContent="Lade Bilder …";$("pddlg").showModal();
+  try{const r=await api(`/api/poster/choices?cat=${encodeURIComponent(pd.cat)}&name=${encodeURIComponent(pd.name)}`);$("pddm").textContent=r.items.length?"Bilder ohne Text eignen sich, wenn die Vorlage den Titel selbst schreibt.":"Keine Bilder gefunden.";
+    $("pdpick").innerHTML=r.items.map((x,i)=>`<button data-i="${i}"><img loading="lazy" src="${esc(x.thumb)}" alt="Poster ${i+1}"><small>${x.lang===""?"ohne Text":x.lang==="de"?"Deutsch":x.lang==="en"?"Englisch":esc(x.lang)}</small></button>`).join("");
+    $("pdpick").querySelectorAll("button").forEach(b=>b.onclick=async()=>{const x=r.items[b.dataset.i];$("pddm").textContent="Lade das Bild in voller Größe …";
+      try{const g=await api("/api/poster/pick",{url:x.url});$("pddlg").close();if(key===pd.cat+"/"+pd.name&&pd.mode==="one")pdPicked(g.pick,x.lang==="")}catch(e){$("pddm").textContent=e.message}})}
+  catch(e){$("pddm").textContent=e.message}}
+$("pddx").onclick=()=>$("pddlg").close();
+$("pdfile").onchange=async()=>{const f=$("pdfile").files[0];if(!f)return;const key=pd.cat+"/"+pd.name;
+  try{const r=await fetch("/api/poster/upload",{method:"POST",body:f}),j=await r.json();if(!r.ok)throw new Error(j.error||"Hochladen fehlgeschlagen");if(key===pd.cat+"/"+pd.name&&pd.mode==="one")pdPicked(j.pick,true)}catch(e){toast(e.message,"bad")}};
+async function pdSaveTpl(){const r=await api("/api/poster/conf",{tpl:pd.tpl});pd.conf=r.conf;pd.tpl=pdClone(r.conf.tpl);pd.dirty=false;pdBtns()}
+$("pdsave").onclick=async()=>{$("pdsave").disabled=true;try{
+  if(pd.mode==="tpl"){await pdSaveTpl();toast("Vorlage gespeichert","ok")}
+  else{const r=await api("/api/poster/title",{cat:pd.cat,name:pd.name,own:pd.one});pd.own[pd.cat+"/"+pd.name]=r.own;pd.one=pdClone(r.own);pd.dirty=false;pdBtns();toast("Gespeichert und angewendet","ok")}}
+  catch(e){toast(e.message,"bad")}finally{$("pdsave").disabled=false}};
+$("pdreset").onclick=async()=>{const key=pd.cat+"/"+pd.name;if(pd.own[key]){if(!confirm("Eigene Gestaltung löschen und wieder die Vorlage benutzen?"))return;
+    try{await api("/api/poster/title",{cat:pd.cat,name:pd.name,own:null})}catch(e){toast(e.message,"bad")}delete pd.own[key]}
+  pd.dirty=false;pdOne();pdBtns();pdPanel();pdDraw()};
+$("pdapply").onclick=async()=>{if(!confirm(`Vorlage auf alle ${pd.names.length} Titel anwenden?\n\nVorhandene Poster werden vorher gesichert und lassen sich jederzeit zurückholen. Einzeln gestaltete Titel behalten ihr Aussehen.`))return;
+  try{if(pd.dirty)await pdSaveTpl();await api("/api/poster/run",{all:true});pd.was=true;pdPoll()}catch(e){toast(e.message,"bad")}};
+$("pdundo").onclick=async()=>{if(!confirm("Bei allen Titeln das ursprüngliche Poster zurückholen? Von MediaButler angelegte Poster werden gelöscht, die Automatik wird ausgeschaltet. Vorlage und eigene Gestaltungen bleiben gespeichert."))return;
+  try{await api("/api/poster/run",{all:true,remove:true});$("pdauto").checked=false;pd.was=true;pdPoll()}catch(e){toast(e.message,"bad")}};
+$("pdstop").onclick=()=>api("/api/poster/cancel",{}).then(()=>toast("Wird abgebrochen…"));
+for(const [id,k]of[["pdauto","auto"],["pdfetch","fetch"],["pdseas","seasons"]])$(id).onchange=async()=>{try{await api("/api/poster/conf",{[k]:$(id).checked});toast("Gespeichert","ok")}catch(e){$(id).checked=!$(id).checked;toast(e.message,"bad")}};
+let pdT;function pdPoll(){clearTimeout(pdT);(async()=>{try{const s=await api("/api/poster/status");pdStatus(s);if(s.running){pd.was=true;if(view==="post")pdT=setTimeout(pdPoll,1000)}else if(pd.was){pd.was=false;toast(`Poster fertig: ${s.made} geändert, ${s.same} unverändert`,"ok")}}catch{pdT=setTimeout(pdPoll,3000)}})()}
+function pdStatus(s){
+  $("pdprogc").hidden=!s.running;$("pdapply").disabled=$("pdundo").disabled=s.running;
+  if(s.running){const p=s.total?Math.round(s.done/s.total*100):0;$("pdptxt").textContent=`${s.mode==="entfernen"?"Hole Originale zurück":"Gestalte Poster"}: ${s.done} von ${s.total} · ${ltitle(s.cur.split("/").slice(1).join("/"))}`;$("pdppct").textContent=p+" %";$("pdpb").style.width=p+"%"}
+  if(s.running||!s.total){if(!s.running)$("pdprob").innerHTML="";return}
+  $("pdprob").innerHTML=`<div class="card"><header><div><h2>Letzter Durchgang</h2><p class="sub">${s.made} geändert, ${s.same} unverändert${s.problems.length?`, ${s.problems.length} mit Hinweis`:""}</p></div></header>${s.problems.length?`<details class="ifiles"><summary>Hinweise anzeigen</summary>${s.problems.slice(0,300).map((x,i)=>`<div class="if" style="display:block"><a href="#" data-i="${i}">${esc(ltitle(x.name))}</a><div class="sub">${esc(x.msg)}</div></div>`).join("")}${s.problems.length>300?`<p class="sub">… ${s.problems.length-300} weitere</p>`:""}</details>`:""}</div>`;
+  $("pdprob").querySelectorAll("a").forEach(a=>a.onclick=e=>{e.preventDefault();const x=s.problems[a.dataset.i];if(pdLeave()){pd.cat=x.cat;pd.name=x.name;pd.one=null;pdMode("one");window.scrollTo({top:0,behavior:"smooth"})}})}
 
 /* Dateien */
 let fmroot="target",fmpath="",fm={entries:[],roots:[]},fmsel=new Set(),fmups=[],fmBusy=false;
@@ -2247,7 +2456,7 @@ $("fupd").onclick=async()=>{const b=$("fupd");b.disabled=true;
   b.disabled=false};
 setTimeout(()=>updProbe(true),4000);setInterval(()=>updProbe(true),6*3600*1000);
 
-const HV={dl:"dl",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",lib:"lib",fm:"fm",ana:"ana",sched:"sched",set:"set"};
+const HV={dl:"dl",post:"post",lmatch:"lmatch",clarify:"sort",sort:"sort",run:"run",ext:"ext",hist:"hist",clean:"clean",dup:"dup",lib:"lib",fm:"fm",ana:"ana",sched:"sched",set:"set"};
 function route(){const h=location.hash.slice(1);if(h==="clarify")filter="Klärung";show(HV[h]||"sort")}
 window.addEventListener("hashchange",route);
 const dockEl=document.querySelector(".dock");

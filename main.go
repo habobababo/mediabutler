@@ -41,6 +41,7 @@ func main() {
 	go a.watcher()
 	go a.autoLoop()
 	go a.tgPoller()
+	go a.posterLoop()
 	a.dl = a.dlInit()
 	a.dl.cnlServer()
 	port := env("PORT", "8080")
@@ -137,6 +138,7 @@ func (a *App) routes() http.Handler {
 	a.assignRoutes(post)
 	a.epNameRoutes(post)
 	a.posterRoutes(get, post)
+	a.designRoutes(get, post)
 	for _, p := range a.dl.opt {
 		mux.HandleFunc("OPTIONS "+p, func(w http.ResponseWriter, r *http.Request) { cors(w); w.WriteHeader(204) })
 	}

@@ -379,6 +379,10 @@ func (a *App) libItem(cat, name string) (M, error) {
 	return out, nil
 }
 
+func globEsc(s string) string {
+	return strings.NewReplacer(`\`, `\\`, "[", `\[`, "*", `\*`, "?", `\?`).Replace(s)
+}
+
 func (a *App) posterRoutes(get, post func(string, http.HandlerFunc)) {
 	get("/api/library/poster", func(w http.ResponseWriter, r *http.Request) {
 		q := r.URL.Query()
@@ -389,6 +393,11 @@ func (a *App) posterRoutes(get, post func(string, http.HandlerFunc)) {
 			return
 		}
 		p := localPoster(dir)
+		if p == "" && posterKind(cat) == "movie" { // Film in einem Unterordner
+			if subs, _ := filepath.Glob(filepath.Join(globEsc(dir), "*", "poster.jpg")); len(subs) > 0 {
+				p = subs[0]
+			}
+		}
 		if p == "" {
 			if id := a.folderID(cat, name, nil); id != "" {
 				p = a.posterCache(posterKind(cat), id)
@@ -401,7 +410,7 @@ func (a *App) posterRoutes(get, post func(string, http.HandlerFunc)) {
 		}
 		defer f.Close()
 		st, _ := f.Stat()
-		w.Header().Set("Cache-Control", "private, max-age=86400")
+		w.Header().Set("Cache-Control", "private, no-cache")
 		http.ServeContent(w, r, filepath.Base(p), st.ModTime(), f)
 	})
 	get("/api/library/names", func(w http.ResponseWriter, r *http.Request) { // für die Suche: nur Namen, ohne Zählen

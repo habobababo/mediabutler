@@ -363,6 +363,11 @@ func (a *App) runJob(items []item, source string) {
 		a.scanDue = true
 	}
 	a.mu.Unlock()
+	var okDst []string
+	for _, it := range ok {
+		okDst = append(okDst, it.dst)
+	}
+	a.posterAfterCopy(okDst)
 	for _, it := range ok {
 		if _, err := os.Stat(a.abs(it.src)); err != nil {
 			moved[it.src] = true

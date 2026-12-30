@@ -83,6 +83,7 @@ type App struct {
 
 	eps     epStore
 	posters posterQueue
+	design  designState
 	detail  detailCache
 	seasons seasonCache
 	diskMu  sync.Mutex
