@@ -125,6 +125,7 @@ input[type=range]{accent-color:var(--brand);height:36px;cursor:pointer}
 @media (pointer:coarse){input[type=range]{height:44px}input[type=range]::-webkit-slider-thumb{width:26px;height:26px}}
 .pk{display:flex;gap:8px;align-items:center;cursor:pointer}
 #v-lmatch .chip{--cc:var(--brand)}
+button.tag{border:0;min-height:26px;box-shadow:none;cursor:pointer;text-align:left}button.tag:hover{text-decoration:underline}
 .amit{padding:8px 0;border-top:1px solid var(--line)}.amit .chips{margin-top:6px}
 .tag.ok{background:var(--okbg);color:var(--ok)}.tag.warn{background:var(--warnbg);color:var(--warn)}.tag.bad{background:var(--badbg);color:var(--bad)}
 .empty{padding:40px 20px;text-align:center;color:var(--muted)}
@@ -608,6 +609,18 @@ button.dirty::after{content:" ●";color:var(--warn)}button.primary.dirty::after
   <p class="sub" id="merr" role="alert" style="margin-top:10px"></p>
   <p class="sub" style="margin-top:10px">Wird pro Serie gemerkt und gilt auch für künftige Folgen und den Zeitplan. Nicht geänderte Serien bleiben unberührt.</p>
   <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="mcancel">Abbrechen</button><button class="primary" type="submit">Speichern</button></div>
+</form></dialog>
+
+<dialog id="kdlg"><form method="dialog" id="kform">
+  <h2 style="margin:0 0 4px">Titel festlegen</h2>
+  <p class="sub" id="kdet" style="margin:0 0 12px;overflow-wrap:anywhere"></p>
+  <label class="l" for="ksrc">Suchen nach</label>
+  <select id="ksrc"><option value="imdb">IMDb-ID</option><option value="tvdb">TVDB-ID</option><option value="tmdb">TMDB-ID</option><option value="name">Name</option></select>
+  <label class="l" for="kq" id="kql">ID oder Link</label>
+  <input type="text" id="kq" autocomplete="off" autocapitalize="off" spellcheck="false">
+  <div class="mpick"><button type="submit" class="primary" id="kgo">Suchen</button><span class="sub" id="kmsg" role="status"></span></div><div class="mres" id="kres"></div>
+  <p class="sub" style="margin-top:10px">Ein Klick auf den Treffer legt ihn fest. Das gilt für alle Dateien dieses Titels, auch für künftige.</p>
+  <div class="bar" style="margin-top:14px;justify-content:flex-end"><button type="button" id="kcancel">Schließen</button></div>
 </form></dialog>
 
 <dialog id="adlg"><form method="dialog" id="aform">
@@ -1331,11 +1344,36 @@ async function loadFiles(){
   $("bchips").querySelectorAll("button").forEach(b=>b.onclick=()=>assign(files.filter(checked),b.dataset.c));
   $("grp").classList.toggle("on",grouped);$("sgrp").classList.toggle("on",sgrouped);
   loadAuto();tabs();render()}
+// Titel selbst festlegen: per IMDb-, TVDB-, TMDB-ID, Link oder Name
+let amPend=[],kcur=null;
+function openFix(key){
+  const f=files.find(f=>f.auto&&f.auto.key===key),p=amPend.find(x=>x.key===key),a=f&&f.auto;if(!a&&!p)return;
+  kcur=a?{key,kind:a.kind,det:a.det,year:a.dyear}:{key,kind:p.kind,det:p.detected,year:p.year};
+  $("kdet").textContent=`Erkannt als „${kcur.det}“${kcur.year?` (${kcur.year})`:""}, gesucht wird ${kcur.kind==="movie"?"ein Film":"eine Serie"}.`;
+  $("ksrc").querySelector("[value=tvdb]").hidden=$("ksrc").querySelector("[value=tvdb]").disabled=kcur.kind==="movie"; // TVDB kennt hier nur Serien
+  if(kcur.kind==="movie"&&$("ksrc").value==="tvdb")$("ksrc").value="imdb";
+  $("kq").value="";kSrc();$("kdlg").showModal();$("kq").focus()}
+function kSrc(){const s=$("ksrc").value;$("kql").textContent=s==="name"?"Name":"ID oder Link";$("kq").placeholder={imdb:"tt0944947",tvdb:"81189",tmdb:"1399",name:""}[s];
+  if(s==="name"&&!$("kq").value)$("kq").value=kcur.det;else if(s!=="name"&&$("kq").value===kcur.det)$("kq").value="";$("kres").innerHTML="";$("kmsg").textContent=""}
+$("ksrc").onchange=()=>{kSrc();$("kq").focus()};$("kcancel").onclick=()=>$("kdlg").close();
+$("kform").onsubmit=async e=>{e.preventDefault();const s=$("ksrc").value,cur=kcur;let q=$("kq").value.trim();if(!q){$("kq").focus();return}
+  if(s!=="name"&&/^\d+$/.test(q))q=s==="imdb"?"tt"+q.padStart(7,"0"):s+":"+q;
+  $("kres").innerHTML="";
+  if(s!=="name"&&!/^(tt\d{6,10}|(tmdb|tvdb)(id)?\s*[:\-_ ]\s*\d+)$/i.test(q)&&!/(imdb\.com\/|themoviedb\.org\/|thetvdb\.com\/)/i.test(q)){$("kmsg").textContent="⚠️ Das ist keine gültige ID und kein passender Link.";return}
+  $("kmsg").textContent="Suche …";$("kgo").disabled=true;
+  try{const r=await api("/api/meta/search",{q,kind:cur.kind,year:""});if(kcur!==cur)return;
+    $("kmsg").textContent=r.results.length?"":s==="name"?"Keine Treffer.":`Zu dieser ID gibt es ${cur.kind==="movie"?"keinen Film":"keine Serie"}.`;
+    $("kres").innerHTML=r.results.map((m,i)=>`<button type="button" class="mhit" data-i="${i}"><span class="mt"><b>${esc(m.title)}</b>${m.year?` (${esc(m.year)})`:""} <span class="tag">${esc(r.names[m.src])}</span> <span class="tag">${esc(m.kind)}</span>${m.idval?"":' <span class="tag warn">ohne ID</span>'}</span>${m.overview?`<span class="sub">${esc(m.overview)}</span>`:""}</button>`).join("");
+    $("kres").querySelectorAll(".mhit").forEach(b=>b.onclick=async()=>{const m=r.results[+b.dataset.i];b.disabled=true;
+      try{await api("/api/automatch/assign",{key:cur.key,name:m.title,year:m.year||"",id:m.idval||""});$("kdlg").close();toast(`Festgelegt: ${m.title}${m.year?` (${m.year})`:""}`,"ok");await reloadKeep()}
+      catch(x){b.disabled=false;$("kmsg").textContent="⚠️ "+x.message}})
+  }catch(x){$("kmsg").textContent="⚠️ "+x.message}finally{$("kgo").disabled=false}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-fix]");if(b){e.preventDefault();e.stopPropagation();openFix(b.dataset.fix)}},true);
 async function loadAuto(){try{const r=await api("/api/automatch"),b=$("ambar");
-  const p=r.enabled?r.pending:[];b.hidden=!p.length;if(!p.length){b.innerHTML="";return}
-  b.innerHTML=`<b>🔎 ${p.length} Titel bitte prüfen</b><span class="sub">Kein eindeutiger Treffer bei den Metadaten-Quellen</span>`+p.map(it=>`<div class="amit"><div><b>${esc(it.detected)}</b>${it.year?" ("+esc(it.year)+")":""} <span class="tag ${it.status==="abweichend"?"warn":"bad"}">${it.status==="abweichend"?"⚠️ abweichend":"❓ nicht gefunden"}</span></div>
+  const p=r.enabled?r.pending:[];amPend=p;b.hidden=!p.length;if(!p.length){b.innerHTML="";return}
+  b.innerHTML=`<b>🔎 ${p.length} Titel bitte prüfen</b><span class="sub">Kein eindeutiger Treffer bei den Metadaten-Quellen</span>`+p.map(it=>`<div class="amit"><div><b>${esc(it.detected)}</b>${it.year?" ("+esc(it.year)+")":""} <button type="button" class="tag ${it.status==="abweichend"?"warn":"bad"}" data-fix="${esc(it.key)}" title="Titel selbst festlegen">${it.status==="abweichend"?"⚠️ abweichend":"❓ nicht gefunden"}</button></div>
     <div class="chips">${(it.cands||[]).map((c,i)=>`<button class="chip" data-ak="${esc(it.key)}" data-ai="${i}">${esc(c.title)}${c.year?" ("+esc(c.year)+")":""} <small>${esc(c.src)} · ${esc(c.kind)}</small></button>`).join("")}
-    <button class="chip" data-aretry="${esc(it.key)}">↻ Neu suchen</button><button class="chip" data-adis="${esc(it.key)}">Ignorieren</button></div></div>`).join("");
+    <button class="chip" data-fix="${esc(it.key)}">🔎 ID oder Name angeben</button><button class="chip" data-aretry="${esc(it.key)}">↻ Neu suchen</button><button class="chip" data-adis="${esc(it.key)}">Ignorieren</button></div></div>`).join("");
   const gone=x=>{const e=x.closest(".amit");if(e)e.remove();const n=b.querySelectorAll(".amit").length;b.hidden=!n;const t=b.querySelector("b");if(t)t.textContent=`🔎 ${n} Titel bitte prüfen`};
   b.querySelectorAll("[data-ai]").forEach(x=>x.onclick=async()=>{try{await api("/api/automatch/apply",{key:x.dataset.ak,idx:+x.dataset.ai});gone(x);toast("Zugeordnet","ok");loadFiles()}catch(e){toast(e.message,"bad")}});
   b.querySelectorAll("[data-adis]").forEach(x=>x.onclick=async()=>{await api("/api/automatch/dismiss",{key:x.dataset.adis});gone(x);loadFiles()});
@@ -1483,10 +1521,11 @@ function drawRules(){
     try{rulesCache=(await api("/api/rules/delete",{key:rulesCache[b.dataset.r].key})).rules;drawRules();toast("Entfernt","ok")}catch(e){toast(e.message,"bad")}})}
 const dupN=()=>files.filter(f=>f.dup&&f.dup.n).length;
 const autoTag=f=>{const a=f.auto;if(!a)return"";
-  if(a.status==="zugeordnet")return `<span class="tag ok" title="${a.src==="automatisch"?"automatisch zugeordnet":"Regel"}">🔗 ${esc(a.name)}${a.year?" ("+esc(a.year)+")":""}${a.id?" · "+esc(a.id.replace(/^tvdb:/,"TVDB "))+(/^tvdb:/.test(a.id)?"":" TMDB"):""}</span>`;
-  if(a.status==="abweichend")return `<span class="tag warn">⚠️ abweichend${a.n?" · "+a.n+" Vorschläge":""}</span>`;
-  if(a.status==="nicht gefunden")return `<span class="tag bad">❓ nicht gefunden</span>`;
-  return `<span class="tag">ignoriert</span>`};
+  const t=(cl,h,txt)=>`<button type="button" class="tag ${cl}" data-fix="${esc(a.key)}" title="${h}">${txt}</button>`,own="Titel selbst festlegen (IMDb, TVDB, TMDB oder Name)";
+  if(a.status==="zugeordnet")return t("ok",(a.src==="automatisch"?"automatisch zugeordnet":"Regel")+", klicken zum Ändern",`🔗 ${esc(a.name)}${a.year?" ("+esc(a.year)+")":""}${a.id?" · "+esc(a.id.replace(/^tvdb:/,"TVDB "))+(/^tvdb:/.test(a.id)?"":" TMDB"):""}`);
+  if(a.status==="abweichend")return t("warn",own,`⚠️ abweichend${a.n?" · "+a.n+" Vorschläge":""}`);
+  if(a.status==="nicht gefunden")return t("bad",own,"❓ nicht gefunden");
+  return t("",own,"ignoriert")};
 const autoOf=fs=>{const l=fs.map(f=>f.auto).filter(Boolean);if(!l.length)return null;return fs.find(f=>f.auto&&f.auto.status!=="zugeordnet")||fs.find(f=>f.auto)};
 const dupTags=f=>{const d=f.dup;if(!d||!d.n)return"";const ex=d.level==="exakt";
   return `<div class="dupl"><span class="tag ${ex?"bad":"warn"}">${ex?"👯 Duplikat: schon in der Bibliothek":"≈ Ähnliches vorhanden"}</span>`

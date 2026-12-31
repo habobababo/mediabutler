@@ -6,11 +6,12 @@ import (
 	"strings"
 )
 
-// Suche nach einer ID statt nach dem Titel: 12609, tmdb:12609, tvdb:81189, tt0944947 oder ein Link von TMDB/IMDb.
+// Suche nach einer ID statt nach dem Titel: 12609, tmdb:12609, tvdb:81189, tt0944947 oder ein Link von TMDB, IMDb oder TVDB.
 
 var (
 	reQID   = regexp.MustCompile(`(?i)^(?:(tmdb|tvdb)(?:id)?\s*[:\-_ ]\s*)?(\d{1,10})$`)
 	reQIMDB = regexp.MustCompile(`(?i)(?:^|imdb\.com/(?:\w+/)?title/)(tt\d{6,10})\b`)
+	reQTVDB = regexp.MustCompile(`(?i)thetvdb\.com/(?:dereferrer/)?series/([\w-]+)`)
 	reQTMDB = regexp.MustCompile(`(?i)themoviedb\.org/(tv|movie)/(\d+)`)
 )
 
@@ -27,6 +28,9 @@ func parseIDQuery(q string) (idQuery, bool) {
 	}
 	if m := reQIMDB.FindStringSubmatch(q); m != nil {
 		return idQuery{"imdb", strings.ToLower(m[1]), "", true}, true
+	}
+	if m := reQTVDB.FindStringSubmatch(q); m != nil { // Nummer oder Kurzname ("breaking-bad")
+		return idQuery{"tvdb", strings.ToLower(m[1]), "tv", true}, true
 	}
 	if m := reQID.FindStringSubmatch(q); m != nil {
 		return idQuery{firstNonEmpty(strings.ToLower(m[1]), "tmdb"), m[2], "", m[1] != ""}, true
@@ -92,11 +96,16 @@ func (a *App) metaByID(q, kind string) ([]M, bool) {
 			break
 		}
 		hdr := map[string]string{"Authorization": "Bearer " + tok}
-		j, err := httpJSON(tvdbAPI+"/series/"+x.id, nil, hdr)
+		p := x.id
+		if _, num := toInt(p); !num {
+			p = "slug/" + url.PathEscape(p)
+		}
+		j, err := httpJSON(tvdbAPI+"/series/"+p, nil, hdr)
 		d := mm(j["data"])
 		if err != nil || fstr(d["id"]) == "" {
 			break
 		}
+		x.id = fstr(d["id"])
 		name, ov := fstr(d["name"]), fstr(d["overview"])
 		if g, err := httpJSON(tvdbAPI+"/series/"+x.id+"/translations/deu", nil, hdr); err == nil {
 			name, ov = firstNonEmpty(fstr(mm(g["data"])["name"]), name), firstNonEmpty(fstr(mm(g["data"])["overview"]), ov)

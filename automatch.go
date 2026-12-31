@@ -106,10 +106,10 @@ func (a *App) autoInfo(sub autoSubject, st autoFile) M {
 		if it, ok := st.Items[sub.key]; ok && it.Status == "zugeordnet" {
 			src = "automatisch"
 		}
-		return M{"status": "zugeordnet", "name": firstNonEmpty(r.Name, sub.title), "year": r.Year, "id": r.TMDB, "src": src}
+		return M{"status": "zugeordnet", "name": firstNonEmpty(r.Name, sub.title), "year": r.Year, "id": r.TMDB, "src": src, "key": sub.key, "kind": sub.kind, "det": sub.title, "dyear": sub.year}
 	}
 	if it, ok := st.Items[sub.key]; ok && it.Status != "zugeordnet" {
-		return M{"status": it.Status, "n": len(it.Cands)}
+		return M{"status": it.Status, "n": len(it.Cands), "key": sub.key, "kind": sub.kind, "det": sub.title, "dyear": sub.year}
 	}
 	return nil
 }
@@ -343,6 +343,43 @@ func (a *App) autoRoutes(get, post func(string, http.HandlerFunc)) {
 		c := it.Cands[idx]
 		a.autoAddRule(it, c.Title, c.Year, c.IDVal)
 		it.Status, it.Name, it.RYear, it.IDVal, it.Src = "zugeordnet", c.Title, c.Year, c.IDVal, c.Src
+		st.Items[key] = it
+		a.save("autometa.json", st)
+		js(w, 200, M{"ok": true})
+	})
+	// Von Hand festlegen: Treffer aus der Suche nach Name, IMDb-, TVDB- oder TMDB-ID
+	post("/api/automatch/assign", func(w http.ResponseWriter, r *http.Request) {
+		d := body(r)
+		key, name, id := str(d["key"]), strings.TrimSpace(str(d["name"])), strings.TrimSpace(str(d["id"]))
+		if safe(pretty(name)) == "" || id != "" && idNorm(id) == "" {
+			js(w, 400, M{"error": "Name fehlt oder die ID ist ungültig."})
+			return
+		}
+		autoMu.Lock()
+		defer autoMu.Unlock()
+		st := a.autoLoad()
+		it, ok := st.Items[key]
+		old := a.ruleByKey(key)
+		if !ok {
+			if old == nil {
+				js(w, 400, M{"error": "Eintrag nicht gefunden, bitte die Liste neu laden."})
+				return
+			}
+			it = AutoItem{Key: key, Detected: old.Detected}
+		}
+		year := yearOf(d["year"])
+		a.autoAddRule(it, name, year, id)
+		if old != nil && old.Category != "" { // gewählte Kategorie behalten
+			rules := append([]Rule{}, a.getRules()...)
+			for i := range rules {
+				if rules[i].Key == key {
+					rules[i].Category = old.Category
+				}
+			}
+			a.setRules(rules)
+		}
+		it.Status, it.Name, it.RYear, it.IDVal, it.Src, it.Cands = "zugeordnet", name, year, idNorm(id), "hand", nil
+		it.T = time.Now().Format("2006-01-02 15:04:05")
 		st.Items[key] = it
 		a.save("autometa.json", st)
 		js(w, 200, M{"ok": true})
